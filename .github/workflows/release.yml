@@ -64,10 +64,25 @@ jobs:
         with:
           name: distributions
           path: dist
+      - name: Wait for the PyPI release files
+        timeout-minutes: 5
+        run: |
+          url="https://pypi.org/pypi/docs4context/$VERSION/json"
+          while true; do
+            status=$(curl --silent --show-error --max-time 15 --output "$RUNNER_TEMP/pypi.json" --write-out '%{http_code}' "$url") || status=000
+            case "$status" in
+              200)
+                count=$(jq -e '.urls | arrays | length' "$RUNNER_TEMP/pypi.json")
+                if (( count >= 2 )); then break; fi
+                echo "PyPI lists $count of the two release files."
+                ;;
+              000|404|408|429|5??) echo "PyPI release metadata unavailable (HTTP $status)." ;;
+              *) echo "Unexpected HTTP $status from $url" >&2; exit 1 ;;
+            esac
+            sleep 10
+          done
       - name: Check PyPI file hashes and use the published package
         run: |
-          curl --fail --silent --show-error --retry 5 --retry-all-errors \
-            "https://pypi.org/pypi/docs4context/$VERSION/json" > "$RUNNER_TEMP/pypi.json"
           jq -r '.urls[] | "\(.digests.sha256)  dist/\(.filename)"' "$RUNNER_TEMP/pypi.json" | sort > "$RUNNER_TEMP/pypi.sha256"
           sha256sum dist/* | sort | diff - "$RUNNER_TEMP/pypi.sha256"
           pipx install uv
