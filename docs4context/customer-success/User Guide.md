@@ -156,10 +156,10 @@ Git checks the staged documentation before each commit, including code-only comm
 
 One local hook covers one documentation set per Git hooks directory. Run `docs4context hook disable` from the same parent and environment to remove it before switching documentation directories or moving the installation. Linked worktrees share Git's default hooks directory. The kit respects existing hooks and a custom `core.hooksPath`.
 
-Release maintainers set the Python package version in the `[project]` table of [pyproject.toml](../../pyproject.toml). The integer `format` in `inventory.yaml` identifies the inventory schema and can span multiple package releases. After a release tag has been published, consumers can install that version from the repository’s HTTPS clone URL.
+Release maintainers set the Python package version in the `[project]` table of [pyproject.toml](../../pyproject.toml). The integer `format` in `inventory.yaml` identifies the inventory schema and can span multiple package releases. To install a tagged release into an active Python environment, use `python -m pip install "git+<https-clone-url>@<published-tag>"`. With SSH access to the repository, run the released CLI from your project root. The generated README records the resolved commit for future checks.
 
 ```sh
-python -m pip install "git+<https-clone-url>@<published-tag>"
+uvx --from git+ssh://git@github.com/MalekSmida/docs4context.git@v0.1.0 docs4context init
 ```
 
 ## Troubleshooting

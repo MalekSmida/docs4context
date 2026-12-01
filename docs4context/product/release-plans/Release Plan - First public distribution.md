@@ -14,7 +14,7 @@ What is included in this release, and which customers are eligible?
 
 ### Content
 
-The repository, Python distribution and command use `docs4context`. A public source checkout supports installation with pip. PyPI is the proposed channel for one-command installation and version-pinned validation. See the [installation guide](<../../customer-success/User Guide.md#getting-started>).
+The repository, Python distribution and command use `docs4context`. The first [GitHub release](https://github.com/MalekSmida/docs4context/releases/tag/v0.1.0) is available to consumers with access to the private repository. Public GitHub distribution still requires the anonymous installation check below. PyPI is the proposed channel for one-command installation and version-pinned validation. See the [installation guide](<../../customer-success/User Guide.md#getting-started>).
 
 ## Milestones
 

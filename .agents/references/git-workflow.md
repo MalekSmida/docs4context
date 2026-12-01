@@ -22,3 +22,11 @@ Mark a breaking change with `!` before the colon, as in `feat(cli)!: require an 
 - **Deliver the change.** After verification, commit the task changes. For a task branch, push it and open or update its pull request against `main`.
 - **Verify the PR before handoff.** Confirm the PR is open against `main` and its head SHA matches the verified local commit. Include the PR link and check results in your reply, identify any pending checks, and leave the PR open for review.
 - **Merge and clean up.** When the user asks to merge, merge the PR and confirm it is merged. In the primary checkout, run `git pull --ff-only` on local `main` to bring in the merged change. From the primary checkout, remove the clean task worktree, then delete its local and remote task branches. If GitHub already deleted the remote branch, only local cleanup is needed. Preserve any uncommitted work and report anything that prevented cleanup.
+
+## Releases
+
+When changes to the CLI, catalog, seeded examples or other package contents are ready for consumers, prepare a release. Maintainer-only changes can go through the usual PR workflow on their own.
+
+1. In the release PR, set `[project].version` in [pyproject.toml](../../pyproject.toml) to the intended unused version and update the [release notes](<../../docs4context/engineering/Release Notes.md>).
+2. After merge, verify the exact `main` commit using [Release and Rollback](<../../docs4context/platform/Release and Rollback.md#release-and-verification>). Tag that commit as `v<version>` using the version declared in that commit’s `pyproject.toml`. Keep published tags fixed.
+3. Publish the GitHub Release with the verified wheel and source archive. Install from its tag in a fresh consumer repository and run the validation command in the generated README.
