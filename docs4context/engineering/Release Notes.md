@@ -14,7 +14,7 @@ Which revisions have been released, and where is the release record?
 
 ### Content
 
-- [v0.1.0 on GitHub](https://github.com/MalekSmida/docs4context/releases/tag/v0.1.0) is the first tagged release. It contains the initial CLI, catalog and fakebnb examples. The tag matches the package version in [pyproject.toml](../../pyproject.toml).
+- The initial CLI, catalog and fakebnb examples are awaiting release. The candidate version is declared in [pyproject.toml](../../pyproject.toml).
 
 ## User-visible changes
 
