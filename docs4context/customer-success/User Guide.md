@@ -14,29 +14,20 @@ How can a new user reach their first observable result?
 
 ### Content
 
-1. Install the kit from its checkout with Python 3.10 or later.
+1. From the project directory, initialize using the released package on [PyPI](https://pypi.org/project/docs4context/). For development, use the [editable setup](<../engineering/Development Guide.md#setup>).
 
    ```sh
-   python3 -m venv /tmp/docs4context-env
-   . /tmp/docs4context-env/bin/activate
-   python -m pip install .
+   uvx docs4context init
    ```
 
-2. Switch to the directory where you want your documentation. Run `docs4context init` to create the `docs4context/` folder. Git supplies staged checks and commit hooks.
-
-   ```sh
-   cd /path/to/consumer-repository
-   docs4context init
-   docs4context check
-   ```
-
-3. Open the README printed by `init` and follow **How to edit the documentation**. Use the inventory to pick the first page to adopt.
+2. Open `docs4context/README.md` and run its version-pinned check from the same directory.
+3. Use the inventory to pick the first page to adopt. For repeated CLI use or a commit hook, install that version persistently with `uv tool install "docs4context==<version>"`.
 
 Point your coding agent to **How to edit the documentation** in the generated README and have it run the validation command there. For GitHub sources it records the full commit and uses the transport you selected. For an installation from a package index it records the installed version. Local source and wheel-file installations keep the ordinary CLI command.
 
 While editing, run `docs4context check` to check saved files. Enable the optional local Git hook to validate what you stage on each commit. Catalog pages belong at their prescribed locations. They may link to regular files anywhere in the same repository. Web URLs and heading anchors are outside the local file-existence check.
 
-For automatic checking in one clone, use `docs4context hook enable` from the directory containing `docs4context/`. If your team already manages its hooks, use the [hook setup](#administration).
+After installing the matching version persistently, enable automatic checking in one clone with `docs4context hook enable` from the directory containing `docs4context/`. If your team already manages its hooks, use the [hook setup](#administration).
 
 Initialization writes only inside `docs4context/`. A repeat run preserves existing documentation. If a populated destination lacks a valid inventory, initialization reports the problem and preserves its contents. Commit the `docs4context/` folder.
 
@@ -156,11 +147,7 @@ Git checks the staged documentation before each commit, including code-only comm
 
 One local hook covers one documentation set per Git hooks directory. Run `docs4context hook disable` from the same parent and environment to remove it before switching documentation directories or moving the installation. Linked worktrees share Git's default hooks directory. The kit respects existing hooks and a custom `core.hooksPath`.
 
-Release maintainers set the Python package version in the `[project]` table of [pyproject.toml](../../pyproject.toml). The integer `format` in `inventory.yaml` identifies the inventory schema and can span multiple package releases. After a release tag has been published, consumers can install that version from the repository’s HTTPS clone URL.
-
-```sh
-python -m pip install "git+<https-clone-url>@<published-tag>"
-```
+Release maintainers set the Python package version in the `[project]` table of [pyproject.toml](../../pyproject.toml). The integer `format` in `inventory.yaml` identifies the inventory schema and can span multiple package releases. After publication, use the package version recorded in your generated README to select the matching CLI.
 
 ## Troubleshooting
 
@@ -182,5 +169,7 @@ What can a user do about each symptom they see?
 Where can users get support, and which service commitments apply?
 
 ### Content
+
+Report a reproducible bug through [GitHub Issues](https://github.com/MalekSmida/docs4context/issues) with a redacted diagnostic. Compare the working tree with the staged files if a commit fails. For suspected vulnerabilities follow [security reporting](../../SECURITY.md).
 
 [CLI error reference](<../engineering/interfaces/Command-Line Interface (CLI) or Module Contract.md#errors-and-compatibility>) · [Getting started](#getting-started)

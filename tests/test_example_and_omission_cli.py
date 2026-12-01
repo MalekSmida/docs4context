@@ -35,7 +35,7 @@ class ExampleAndOmissionCliTests(unittest.TestCase):
                 self.assertFalse((self.repo / root / "LICENSE").exists())
         self.cli("check")
 
-    def test_legacy_inventory_never_overwrites_authored_files(self):
+    def test_init_preserves_authored_files(self):
         for name in ("README.md", "AGENTS.md"):
             (self.repo / name).write_text("Team instructions")
         self.cli("init")
@@ -43,23 +43,12 @@ class ExampleAndOmissionCliTests(unittest.TestCase):
             self.assertEqual((self.repo / name).read_text(), "Team instructions")
         root = self.repo / "docs4context"
         inventory = root / "inventory.yaml"
-        legacy = root / "handbook.yaml"
+        inventory.unlink()
         page = root / "product/Current Product Specification.md"
-        page.write_text(page.read_text() + "\nLocal project evidence.\n")
-        authored = page.read_bytes()
-        entries = inventory.read_bytes()
-        inventory.rename(legacy)
-        for command in (["init"], ["check"], ["refresh-definitions", "--write"]):
-            result = self.cli(*command, status=1)
-            self.assertIn("Rename docs4context/handbook.yaml to docs4context/inventory.yaml", result)
-            self.assertFalse(inventory.exists())
-            self.assertEqual(legacy.read_bytes(), entries)
-            self.assertEqual(page.read_bytes(), authored)
-        inventory.write_bytes(entries)
-        self.assertIn("Reconcile their entries", self.cli("check", status=1))
-        self.assertEqual(legacy.read_bytes(), entries)
-        legacy.unlink()
-        self.cli("check")
+        page.write_text("Authored content")
+        self.assertIn("Conflicting destinations", self.cli("init", status=1))
+        self.assertFalse(inventory.exists())
+        self.assertEqual(page.read_text(), "Authored content")
 
     def test_packaged_example_survives_documentation_edits(self):
         name = "engineering/Test Plan.md"

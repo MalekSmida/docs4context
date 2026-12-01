@@ -29,7 +29,7 @@ Which requirements are enforceable, and what evidence demonstrates compliance?
 | Source and package contents | Review the staged diff and confirm the pull request head matches the verified commit before handoff. | [Git workflow](../../.agents/references/git-workflow.md) |
 | Consumer working files | Preflight initialization destinations and preserve existing content. Verify changes to this behavior with conflict and reinitialization tests. | [Initialization contract](<../product/capabilities/Capability Specification - Initialize.md>) |
 | Distributed hook and CLI | Test a packaged revision in a disposable repository before recommending its pin. Verify a real staged failure and its repair. | [Release and Rollback](<../platform/Release and Rollback.md>) |
-| Research and issue evidence | Use a synthetic or redacted excerpt when reproducing a consumer problem. Review the scope before attaching any documentation content. | [Support intake](<../customer-success/Support Playbook.md#intake>) |
+| Research and issue evidence | Use a synthetic or redacted excerpt when reproducing a consumer problem. Review the scope before attaching any documentation content. | [Issue intake](../../CONTRIBUTING.md#choose-a-contribution) |
 
 ## Exceptions and review
 

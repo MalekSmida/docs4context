@@ -32,7 +32,6 @@ Which reproducible check covers each material risk, what result is expected, whe
 | --- | --- | --- | --- |
 | Local hook management disrupts team tooling | Repeat enable and disable, edit the hook, and try a custom hook directory and a symlink. | CLI maintainer | [Repository command tests](../../tests/test_repository_commands.py) |
 | Published template attributions drift from the catalog | Render the source guide offline, compare it with the committed page, and resolve its local file and heading links. | Catalog maintainer | [Source guide regression test](../../tests/test_template_sources.py) |
-| An existing project loses its inventory or authored pages | Try init, check and definition refresh with only the legacy inventory. Each must explain the rename and preserve the files. With both filenames present, report the conflict. | CLI maintainer | [Migration regression](../../tests/test_example_and_omission_cli.py) |
 | Edited managed instructions pass a commit check | Change the README or agent pointer without breaking its links. Stage the change and repair the working copy. Only the staged check should report the edit. | CLI maintainer | [Snapshot regressions](../../tests/test_validation.py) |
 | Deleting the agent pointer breaks the documentation | Remove only the pointer from a fresh scaffold. Both checks pass. Add a dangling link to it or stage a pointer with a broken link and verify the appropriate snapshot fails. | CLI maintainer | [Regression suite](../../tests/test_validation.py) |
 | An agent runs a different validator from the generator | Initialize from a GitHub distribution and an indexed package. Verify the generated check command selects the resolved commit or package version. | CLI maintainer | [Regression suite](../../tests/test_validation.py) |
@@ -69,7 +68,7 @@ python -m unittest discover -s tests -v
 python scripts/check-diagrams.py
 ```
 
-Run these checks locally before opening a pull request. For a release candidate, build and verify both distributions, then run the suite with the installed wheel. [Release and Rollback](<../platform/Release and Rollback.md#release-and-verification>)
+Run these checks locally before opening a pull request. The [Verify package check](../../.github/workflows/ci.yml) runs on pull requests and pushes to main. It validates the checkout, renders diagrams and runs the suite against the installed wheel on Python 3.10. For a release candidate, build and verify both distributions, then run the suite with the installed wheel. [Release and Rollback](<../platform/Release and Rollback.md#release-and-verification>)
 
 For a change to CLI behavior, also run the [consumer smoke check](<Development Guide.md#run-and-verify>). Test from a repository root and a nested directory. Run `docs4context init` in each parent and verify that each contains only its own `docs4context/` scaffold. Exercise the [installed hook](<../customer-success/User Guide.md#administration>) in a disposable Git repository.
 

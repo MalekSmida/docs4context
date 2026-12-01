@@ -4,20 +4,15 @@ Docs4Context is an opinionated toolkit for maintaining company documentation in 
 
 Start with the fictional fakebnb marketplace, replace its answers with your own, and check the structure and local references offline.
 
-## Try it from this checkout
+## Getting started
 
-With Python 3.10 or later, install the kit from its checkout. In the directory where you want your documentation, run `docs4context init` to create the `docs4context/` folder.
+To initialize with the [PyPI distribution](https://pypi.org/project/docs4context/), run the following command from the project directory with [uv](https://docs.astral.sh/uv/) installed.
 
 ```sh
-python3 -m venv /tmp/docs4context-env
-. /tmp/docs4context-env/bin/activate
-python -m pip install .
-cd /path/to/consumer-repository
-docs4context init
-docs4context check
+uvx docs4context init
 ```
 
-Open the index printed by `init`. As you adopt the examples, run `docs4context check` from the same directory. To validate each proposed commit, enable the optional local hook with `docs4context hook enable`.
+Open the generated `docs4context/README.md` and run its version-pinned check command as you edit. For a persistent CLI and optional Git hook, install the same published version with `uv tool install "docs4context==<version>"` (substitute the version from the generated README), then run `docs4context hook enable`. Contributors can [install the checkout](https://github.com/MalekSmida/docs4context/blob/main/CONTRIBUTING.md).
 
 - [User Guide](https://github.com/MalekSmida/docs4context/blob/main/docs4context/customer-success/User%20Guide.md) for installation, editing and commit hooks
 - [Example docs](https://github.com/MalekSmida/docs4context/blob/main/src/docs4context/example/README.md) for the fictional fakebnb marketplace

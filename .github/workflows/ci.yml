@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.verify.outputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify package
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.10'
+      - name: Validate the checkout
+        run: |
+          python -m pip install -e '.[dev]' build tomli
+          docs4context check
+          python scripts/check-diagrams.py
+      - name: Build the source archive and the wheel from that archive
+        run: |
+          python -m build
+          python scripts/check-package-licenses.py dist
+      - name: Test the wheel in a clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel-env"
+          . "$RUNNER_TEMP/wheel-env/bin/activate"
+          python -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          python -m unittest discover -s "$GITHUB_WORKSPACE/tests" -v
+          mkdir consumer
+          cd consumer
+          git init -q
+          docs4context init
+          docs4context check
+      - name: Check distribution versions against pyproject.toml
+        id: metadata
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import tomli
+
+          version = tomli.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          expected = {f"docs4context-{version}.tar.gz", f"docs4context-{version}-py3-none-any.whl"}
+          if {p.name for p in Path("dist").iterdir()} != expected:
+              raise ValueError("Distribution names must match the declared version")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as outputs:
+              print(f"version={version}", file=outputs)
+          PY
+      - name: Retain verified files for this release
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error

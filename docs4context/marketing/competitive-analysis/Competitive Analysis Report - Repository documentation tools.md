@@ -26,7 +26,7 @@ What was observed, by which method, under what conditions and from which dated s
 
 | Source | Date | Method | Scope |
 | --- | --- | --- | --- |
-| H · [Product specification](<../../product/Current Product Specification.md>) and [regression suite](../../../tests/test_validation.py) | Reviewed 1 Dec 2026 at 5bab812 | Inspected the kit’s shipped behavior and the cases for moved diagrams, staged inputs and omissions. | This checkout, including its worked example. |
+| H · [Product specification](<../../product/Current Product Specification.md>) and [regression suite](../../../tests/test_validation.py) | Reviewed 1 Dec 2026 at 3443810 | Inspected the kit’s shipped behavior and the cases for moved diagrams, staged inputs and omissions. | This checkout, including its worked example. |
 | D · [docs-as-code README](https://github.com/simple-agent-docs/docs-as-code/blob/f6e863b2441b9386e3d0684548fd5369b4e2f427/README.md) | Reviewed 1 Dec 2026 | Read the maintainers’ feature layout, phase gates and validation description. | Documented defaults. |
 | O · [OpenSpec README](https://github.com/Fission-AI/OpenSpec/blob/144692617240da9d96ccbb41eae320833e910074/README.md) | Reviewed 1 Dec 2026 | Followed the documented proposal, specification delta, implementation tasks and archive workflow. | Documented change lifecycle. |
 | M · [markdownlint MD043](https://github.com/DavidAnson/markdownlint/blob/92992da11c2da77f8c4261378563098f3dc77f80/doc/md043.md) | Reviewed 1 Dec 2026 | Read the rule’s required and optional heading examples. | This individual rule paired with a team-owned template. |

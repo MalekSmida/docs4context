@@ -8,7 +8,7 @@ from importlib import metadata
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .omissions import check_legacy_inventory, read_inventory
+from .omissions import read_inventory
 from .repository import EXAMPLES, DOCS_DIR, INVENTORY, PACKAGE, Snapshot, safe_relative, write_new_files
 
 
@@ -82,7 +82,6 @@ def validation_command():
 
 def initialize(parent):
     snapshot = Snapshot(parent, staged=False)
-    check_legacy_inventory(snapshot, DOCS_DIR / INVENTORY)
     if snapshot.exists(DOCS_DIR / INVENTORY):
         read_inventory(snapshot, DOCS_DIR / INVENTORY)
         return f"{DOCS_DIR} already initialized. Existing content preserved. Run docs4context check to verify."

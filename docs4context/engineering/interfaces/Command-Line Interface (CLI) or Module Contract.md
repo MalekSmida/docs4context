@@ -20,7 +20,7 @@ The installed `docs4context` command operates in the caller’s working director
 | --- | --- |
 | `docs4context init` | Create a worked documentation set in the consumer repository. |
 | `docs4context hook enable/disable/status` | Install, remove or inspect the local pre-commit hook in a Git working tree. Status prints the path and ownership. |
-| `docs4context refresh-definitions [--write]` | Print a unified diff for existing catalog headings. Pass `--write` to apply the catalog questions in the working tree. Remove any hidden definition comments before refreshing. |
+| `docs4context refresh-definitions [--write]` | Print a unified diff for existing catalog headings. Pass `--write` to apply the catalog questions in the working tree. Each section needs its Definition and Content headings before refreshing. |
 | `docs4context check [--show-omissions]` | Validate the documentation and its references. On success, the optional report lists omitted documents and sections of existing pages with their reasons. |
 | `docs4context example PATH` | Print the packaged Markdown page at the given collection-relative path. |
 | `docs4context example --all --output DIR` | Export the complete worked documentation and its supporting files to a new or empty directory relative to the caller, or to an absolute path. |

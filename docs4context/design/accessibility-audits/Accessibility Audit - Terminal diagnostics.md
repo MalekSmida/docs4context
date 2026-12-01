@@ -14,7 +14,7 @@ Which user tasks were assessed, in what environment, and by what method?
 
 ### Content
 
-On 1 December 2026, exercised revision 5bab812 on Linux with Python 3.14.4 in a disposable Git repository. Set `TERM=dumb`, `NO_COLOR=1` and `COLUMNS=80`, captured stdout, stderr and exit codes, and ran help, initialization and validation. In the seeded Domain Glossary changed the H2 `Vocabulary` to `Words`, checked, then restored it. This is an inspection of the text interface. Screen-reader navigation, speech rendering of paths and diagrams, and Windows terminal behavior still need user testing.
+On 1 December 2026, exercised revision 3443810 on Linux with Python 3.14.4 in a disposable Git repository. Set `TERM=dumb`, `NO_COLOR=1` and `COLUMNS=80`, captured stdout, stderr and exit codes, and ran help, initialization and validation. In the seeded Domain Glossary changed the H2 `Vocabulary` to `Words`, checked, then restored it. This is an inspection of the text interface. Screen-reader navigation, speech rendering of paths and diagrams, and Windows terminal behavior still need user testing.
 
 ## Findings
 
@@ -27,7 +27,7 @@ What barriers were observed, who was affected, and how severe were they?
 | Finding | Impact | Priority |
 | --- | --- | --- |
 | Help, initialization and a successful check emitted usable plain text with exit code 0. The failing check returned 1 and printed text on stderr without ANSI escapes. | A user can capture the result in a file or distinguish failure in a script without seeing color or an icon. | Preserve in later reviews. |
-| The failure named the file, the missing heading and the unexpected replacement on two separate lines. The longest line was 113 characters with an 80-column setting. | The correction survives redirection. A narrow terminal must wrap or scroll for the full file and remedy. The effect on speech navigation is unknown. | Investigate with terminal and screen-reader users before changing the output format. |
+| The failure named the file, the missing heading and the unexpected replacement on two separate lines. The longest line was 195 characters with an 80-column setting. | The correction survives redirection. A narrow terminal must wrap or scroll for the full file and remedy. The effect on speech navigation is unknown. | Investigate with terminal and screen-reader users before changing the output format. |
 
 ## Remediation and retest
 

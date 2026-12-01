@@ -14,7 +14,7 @@ Which revisions have been released, and where is the release record?
 
 ### Content
 
-- Initial company documentation package. The release number is maintained in [pyproject.toml](../../pyproject.toml).
+- The initial CLI, catalog and fakebnb examples are awaiting release. The candidate version is declared in [pyproject.toml](../../pyproject.toml).
 
 ## User-visible changes
 
@@ -37,8 +37,7 @@ Which changes require existing consumers to adapt?
 
 ### Content
 
-- The inventory is now `inventory.yaml`. The README and optional AGENTS.md inside the documentation folder are kit-managed. Follow the [migration steps](<../platform/Release and Rollback.md#migration-and-compatibility>) to preserve existing adoption decisions and custom guidance.
-- This is the first Docs4Context release candidate. Run the CLI from the directory containing `docs4context/`. The [documentation editing procedure](../README.md#how-to-edit-the-documentation) covers the format 1 inventory and adopted pages.
+- This is the initial format 1 contract. [Editing procedure](../README.md#how-to-edit-the-documentation)
 
 ## Supported versions
 
