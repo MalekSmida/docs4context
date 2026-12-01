@@ -133,4 +133,4 @@ Which dependencies, release gates and decisions still need attention?
 
 ### Content
 
-The CLI and optional commit hook are available from the repository. The [test plan](<../../engineering/Test Plan.md>) records executable acceptance checks. A proposed public rename has its own [release plan](<../release-plans/Release Plan - First public distribution.md>). Independent adoption and sustained authoring effort remain open.
+The CLI and optional commit hook are available from the repository. The [test plan](<../../engineering/Test Plan.md>) records executable acceptance checks. PyPI publication has its own [release plan](<../release-plans/Release Plan - First public distribution.md>). Independent adoption and sustained authoring effort remain open.

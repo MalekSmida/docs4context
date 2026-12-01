@@ -2,7 +2,7 @@
 
 ## Choose a contribution
 
-Open a pull request directly for a correction, a clearer worked example, or a focused bug fix. To report a bug, include the command or page, what you expected, and what happened.
+Small corrections, clearer worked examples and focused bug fixes can start with a fork and pull request. You can skip opening an issue first. For a bug report, include the version, command, exit code, exact diagnostic, and whether the change was staged. Use a minimal synthetic example and redact private paths. Report security concerns through the [security policy](SECURITY.md).
 
 For a new document type, start with an issue. Tell us who owns the document, what decision it helps them make, and where the existing catalog falls short. A concrete example from your field is enough to start the discussion.
 
@@ -21,7 +21,7 @@ Keep `format: 1` during initial development. Once other projects depend on the s
 
 1. Fork the repository, clone your fork, and start a task branch from an up-to-date `main`. Follow the [development guide](<docs4context/engineering/Development Guide.md#setup>) to install the checkout.
 2. Run the checks below from the checkout root. Stage the intended changes together. The optional local hook checks the staged snapshot on commit. The [test plan](<docs4context/engineering/Test Plan.md#running-checks>) explains the checks and when to exercise the installed CLI.
-3. Push the branch to your fork and open a pull request against this project’s `main`. Use a descriptive [Conventional Commit title](.agents/references/git-workflow.md#naming), such as `docs: clarify the worked PRD`. Describe what improved and which checks you ran.
+3. Push the branch to your fork and open a pull request against this project’s `main`. Use a descriptive [Conventional Commit title](.agents/references/git-workflow.md#naming), such as `docs: clarify the worked PRD`. Describe what improved and which checks you ran. The maintainer reviews incoming changes and squash-merges after the Verify package check passes.
 
 ```sh
 docs4context check

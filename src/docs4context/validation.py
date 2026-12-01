@@ -29,10 +29,6 @@ def is_subheading(block, name):
     return block.type == "heading" and block.tag == "h3" and plain(block) == name
 
 
-def is_legacy_definition(block):
-    return block.type == "html_block" and block.content.lstrip().startswith("<!-- docs4context:definition")
-
-
 def links(blocks, images=False):
     for block in blocks:
         for node in block.walk():
@@ -307,15 +303,12 @@ class Document:
             if spec is None:
                 self.error(heading, "Use a level-two heading from the catalog for this document.")
                 continue
-            if any(is_legacy_definition(block) for block in blocks):
-                self.error(heading, "Remove the hidden definition comment and use ### Definition and ### Content.")
-                continue
             if (len(blocks) < 3 or not is_subheading(blocks[0], "Definition")
                     or blocks[1].type != "paragraph"
                     or blocks[1].children[0].content != spec["definition"]
                     or not is_subheading(blocks[2], "Content")):
                 self.error(heading, f"Use ### Definition with the catalog question: {spec['definition']} "
-                                    "Follow it with ### Content. Run refresh-definitions to preview a repair.")
+                                    "Follow it with ### Content.")
                 continue
             blocks = blocks[3:]
             if any(block.type == "heading" for block in blocks):

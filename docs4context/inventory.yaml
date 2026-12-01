@@ -31,9 +31,6 @@ applicable:
   - path: marketing/Positioning & Messaging.md
     definition: Defines the audience, alternatives and evidence behind customer-facing claims.
     state: current
-  - path: marketing/battlecards/Competitive Battlecard - docs-as-code.md
-    definition: Guides a buyer conversation about an alternative using verifiable claims and limits.
-    state: current
   - path: marketing/market-research/Market Research Report - Repository documentation.md
     definition: Records a market study, the evidence for demand across segments and the limits on decisions drawn from it.
     state: current
@@ -42,9 +39,6 @@ applicable:
     state: current
   - path: design/Customer Journey Map.md
     definition: Traces a user outcome across steps, actors, and handoffs.
-    state: current
-  - path: design/research-plans/User Experience (UX) Research Plan - Documentation adoption.md
-    definition: Documents ux research plan for researchers planning a study.
     state: current
   - path: design/accessibility-audits/Accessibility Audit - Terminal diagnostics.md
     definition: Documents accessibility audit for designers reviewing accessibility evidence.
@@ -85,9 +79,6 @@ applicable:
   - path: engineering/technical-designs/Technical Design Document (TDD) - Staged documentation validation.md
     definition: Documents technical design document (tdd) for engineers designing an implementation.
     state: current
-  - path: engineering/defects/Defect Report - Document index labels.md
-    definition: Records a reported software defect, the observed evidence, its disposition and verification.
-    state: current
   - path: data/Database Design.md
     definition: Describes stored entities, their relationships, and integrity constraints.
     state: current
@@ -96,6 +87,9 @@ applicable:
     state: current
   - path: data/Data Lifecycle.md
     definition: Traces data from collection through processing, retention, and deletion.
+    state: current
+  - path: security/Secrets and Audit.md
+    definition: Documents credential handling and audit records for sensitive operations.
     state: current
   - path: security/Threat Model.md
     definition: Identifies assets, trust boundaries, threats, and mitigations.
@@ -117,9 +111,6 @@ applicable:
     state: current
   - path: customer-success/User Guide.md
     definition: Guides users and administrators through common tasks and troubleshooting.
-    state: current
-  - path: customer-success/Support Playbook.md
-    definition: Guides support staff through evidence collection, triage, escalation and closure.
     state: current
 not_applicable:
   files:
@@ -153,9 +144,6 @@ not_applicable:
   - path: legal/Privacy and Controls.md
     definition: Documents customer data handling and privacy or contractual controls.
     reason: The kit operates on local repository files and runs no customer data service or processor.
-  - path: security/Secrets and Audit.md
-    definition: Documents credential handling and audit records for sensitive operations.
-    reason: The CLI requires no credentials and maintains no audit log.
   - path: platform/Service Catalog.md
     definition: Defines service ownership, objectives, and support commitments.
     reason: The kit is a locally executed tool with no hosted service or on-call support commitment.
@@ -173,7 +161,7 @@ not_applicable:
     reason: Consumers retain their documentation in their own repositories. The kit operates no backup store or recoverable service.
   - path: design/research-reports/User Experience (UX) Research Report - *.md
     definition: Documents ux research report for researchers reporting a completed study.
-    reason: The adoption study is proposed. The project has no completed participant sessions or observations to report.
+    reason: The project has no completed participant sessions or observations to report.
   - path: design/personas/User Persona - *.md
     definition: Documents user persona for designers defining a research-backed user profile.
     reason: Public desk research does not establish a recurring user profile across independent participants.
@@ -185,7 +173,7 @@ not_applicable:
     reason: The CLI runs on consumer machines and operates no hosted service or on-call rotation.
   - path: platform/postmortems/Incident Postmortem - *.md
     definition: Documents incident postmortem for responders reviewing a customer-impacting incident.
-    reason: There is no identified customer-impacting operational incident to reconstruct for this locally executed tool. The index-label regression is a software defect.
+    reason: There is no identified customer-impacting operational incident to reconstruct for this locally executed tool.
   - path: data/Metrics Dictionary.md
     definition: Documents metrics dictionary for analysts maintaining shared business definitions.
     reason: Check-summary counters and benchmark timings are technical outputs. The project collects no shared business metrics or adoption time series.
@@ -194,7 +182,7 @@ not_applicable:
     reason: The project publishes check results per invocation. It operates no shared reporting dashboard.
   - path: data/experiments/Experiment Report - *.md
     definition: Documents experiment report for analysts evaluating a product experiment.
-    reason: There is no completed controlled product experiment. The adoption research plan describes a proposed observational study.
+    reason: There is no completed controlled product experiment.
   - path: legal/dpias/Data Protection Impact Assessment (DPIA) - *.md
     definition: Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.
     reason: The current CLI and package distribution introduce no identified customer-data processing change for a project impact assessment.
@@ -209,7 +197,7 @@ not_applicable:
     reason: Local installation has no service account, hosted workspace or customer service terms administered by the project.
   - path: legal/Privacy Notice.md
     definition: Documents privacy notice for privacy owners explaining personal data use.
-    reason: The CLI transmits no usage telemetry and the project runs no registration or participant intake. Review this scope before recruiting for the proposed study.
+    reason: The CLI transmits no usage telemetry and the project runs no registration or participant intake. Review this scope if participant recruitment begins.
   - path: executive/Company Vision & Strategy Memo.md
     definition: Defines the company promise, intended customers, strategic bets and evidence for investment.
     reason: The maintainer sets direction for one tool in Product Strategy. There is no separate company portfolio or executive investment decision in scope.
@@ -218,7 +206,7 @@ not_applicable:
     reason: The project is evaluating the first adopter workflow. It has made no acquisition-channel investment or choice across planning periods.
   - path: marketing/plans/Marketing Plan - *.md
     definition: Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.
-    reason: There is no committed marketing campaign with an owner, activities and a measurement window. The proposed adoption study belongs to Design & Research.
+    reason: There is no committed marketing campaign with an owner, activities and a measurement window.
   - path: marketing/procedures/Standard Operating Procedure (SOP) - *.md
     definition: Specifies how to perform, verify and record a recurring marketing operation.
     reason: The kit has no recurring marketing operations or marketing publishing accounts.
@@ -240,6 +228,18 @@ not_applicable:
   - path: platform/transitions/Transition Checklist - *.md
     definition: Records the scope, readiness evidence, exceptions and acceptance of an operational handover.
     reason: The CLI has no operated service being handed between production support teams.
+  - path: marketing/battlecards/Competitive Battlecard - *.md
+    definition: Guides a buyer conversation about an alternative using verifiable claims and limits.
+    reason: The project has no sales process that uses a battlecard. The competitive analysis records the alternatives considered for product positioning.
+  - path: engineering/defects/Defect Report - *.md
+    definition: Records a reported software defect, the observed evidence, its disposition and verification.
+    reason: There is no current discrepancy to investigate or retest in a defect report. Maintainers track incoming bugs in GitHub Issues.
+  - path: customer-success/Support Playbook.md
+    definition: Guides support staff through evidence collection, triage, escalation and closure.
+    reason: The maintainer triages GitHub Issues directly using the contributor intake instructions and the User Guide. There is no separate support handoff.
+  - path: design/research-plans/User Experience (UX) Research Plan - *.md
+    definition: Documents ux research plan for researchers planning a study.
+    reason: Participant recruitment and a moderated study are deferred. Product Strategy records the open adoption question.
   sections:
   - path: engineering/Configuration Reference.md
     section: Feature flags

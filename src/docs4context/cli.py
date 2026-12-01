@@ -8,7 +8,7 @@ from pathlib import Path, PurePosixPath
 from .definitions import refresh_definitions
 from .examples import example_page, export_examples, initialize
 from .hooks import local_hook
-from .omissions import check_legacy_inventory, load_inventory
+from .omissions import load_inventory
 from .repository import DOCS_DIR, INVENTORY, Snapshot, repository_root
 from .validation import check
 
@@ -89,7 +89,6 @@ def main(argv=None):
             return 0
         snapshot, root = documentation_snapshot()
         if args.command == "refresh-definitions":
-            check_legacy_inventory(snapshot, root / INVENTORY)
             if not snapshot.exists(root / INVENTORY):
                 raise ValueError(f"{root / INVENTORY}: missing document inventory.")
             count = refresh_definitions(snapshot, root, args.write)

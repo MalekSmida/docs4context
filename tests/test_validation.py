@@ -522,11 +522,11 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "extra material"):
             refresh_definitions(snapshot, root.relative_to(self.repo), True)
         self.assertEqual(path.read_bytes(), ambiguous.encode())
-        hidden = old.replace("Previous catalog question?", "<!-- docs4context:definition Old question? -->")
-        path.write_bytes(hidden.encode())
-        with self.assertRaisesRegex(ValueError, "Remove hidden definition comments"):
+        unstructured = old.replace("### Definition", "").replace("### Content", "")
+        path.write_bytes(unstructured.encode())
+        with self.assertRaisesRegex(ValueError, "Use ### Definition followed by ### Content"):
             refresh_definitions(snapshot, root.relative_to(self.repo), True)
-        self.assertEqual(path.read_bytes(), hidden.encode())
+        self.assertEqual(path.read_bytes(), unstructured.encode())
 
     def test_owning_heading_requires_both_visible_definition_and_evidence(self):
         self.git("init", "-q")
@@ -554,7 +554,6 @@ class ValidationTests(unittest.TestCase):
         for broken, diagnostic in [
             (section.split("### Content")[0] + "### Content\n\n", "Expected"),
             (section.replace("### Definition", "### Content", 1), "Use ### Definition"),
-            (section + "<!-- docs4context:definition Old question? -->\n\n", "Remove the hidden definition"),
             (section + "### Definition\n\n", "Keep exactly one"),
             (section.replace(question, "<!-- " + question + " -->"), "Use ### Definition"),
         ]:

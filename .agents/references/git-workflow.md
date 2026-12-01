@@ -28,5 +28,5 @@ Mark a breaking change with `!` before the colon, as in `feat(cli)!: require an 
 When changes to the CLI, catalog, seeded examples or other package contents are ready for consumers, prepare a release. Maintainer-only changes can go through the usual PR workflow on their own.
 
 1. In the release PR, set `[project].version` in [pyproject.toml](../../pyproject.toml) to the intended unused version and update the [release notes](<../../docs4context/engineering/Release Notes.md>).
-2. After merge, verify the exact `main` commit using [Release and Rollback](<../../docs4context/platform/Release and Rollback.md#release-and-verification>). Tag that commit as `v<version>` using the version declared in that commit’s `pyproject.toml`. Keep published tags fixed.
-3. Publish the GitHub Release with the verified wheel and source archive. Install from its tag in a fresh consumer repository and run the validation command in the generated README.
+2. After merge, verify the exact `main` commit using [Release and Rollback](<../../docs4context/platform/Release and Rollback.md#release-and-verification>). The release workflow creates `v<version>` from that commit’s `pyproject.toml`. Keep published tags fixed.
+3. Dispatch the release workflow on merged `main`. It builds and tests the distributions, stages a draft, publishes the files to PyPI, verifies their hashes and a clean installation, then publishes the immutable GitHub release.

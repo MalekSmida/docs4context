@@ -99,14 +99,6 @@ def require_definition(entry, expected, where):
         raise ValueError(f"{where}: use the catalog definition: {expected}")
 
 
-def check_legacy_inventory(snapshot, path):
-    legacy = path.with_name("handbook.yaml")
-    if snapshot.exists(legacy):
-        if snapshot.exists(path):
-            raise ValueError(f"Both {legacy} and {path} exist. Reconcile their entries in {path} before removing {legacy}.")
-        raise ValueError(f"Rename {legacy} to {path}. Keep the existing format 1 entries and run docs4context check.")
-
-
 def read_inventory(snapshot, path):
     if not snapshot.exists(path):
         raise ValueError(f"{path}: missing document inventory.")
@@ -125,7 +117,6 @@ def read_inventory(snapshot, path):
 
 def load_inventory(snapshot, root):
     path = root / INVENTORY
-    check_legacy_inventory(snapshot, path)
     data = read_inventory(snapshot, path)
     applicable = data["applicable"]
     omitted = data["not_applicable"]

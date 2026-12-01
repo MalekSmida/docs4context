@@ -37,8 +37,7 @@ Which changes require existing consumers to adapt?
 
 ### Content
 
-- The inventory is now `inventory.yaml`. The README and optional AGENTS.md inside the documentation folder are kit-managed. Follow the [migration steps](<../platform/Release and Rollback.md#migration-and-compatibility>) to preserve existing adoption decisions and custom guidance.
-- Run the CLI from the directory containing `docs4context/`. The [documentation editing procedure](../README.md#how-to-edit-the-documentation) covers the format 1 inventory and adopted pages.
+- This is the initial format 1 contract. [Editing procedure](../README.md#how-to-edit-the-documentation)
 
 ## Supported versions
 

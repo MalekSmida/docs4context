@@ -29,7 +29,7 @@ What stages does a release pass through, and what lets it proceed?
 
 ```mermaid
 flowchart LR
-    source[Select revision] --> install[Install in clean environment] --> init[Initialize disposable consumer] --> hook[Verify a commit] --> pin[Pin verified revision]
+    source[Merged commit] --> build[Verify distributions] --> draft[Attach to draft] --> upload[Publish on PyPI] --> init[Test published CLI] --> release[Publish immutable release]
 ```
 
 ## Release and verification
@@ -40,11 +40,11 @@ What are the deployment steps, and how does the operator know each step succeede
 
 ### Content
 
-1. Set `version` in the `[project]` table of [pyproject.toml](../../pyproject.toml). From a clean checkout, run `python -m build --sdist`. Unpack the source archive in a temporary directory. Run `python -m build --wheel` there and collect both distributions in an empty output directory. The source archive contains the build inputs, license and README. Tests and maintenance tools live in the repository.
-2. Install this wheel into a clean environment. Run the checkout’s test suite with that environment’s Python from outside the source tree. Compare the exported examples against the checkout and inspect both distribution file lists. Confirm its metadata version matches the declared package version. Run `python scripts/check-package-licenses.py dist` to verify that both distributions declare `License-Expression: MIT` and contain the exact root `LICENSE`. Run `docs4context init` and `docs4context check` in a disposable Git repository.
-3. Run the [installed-hook checks](<../engineering/Test Plan.md#running-checks>) for top-level and nested documentation. Verify real commits reject a broken staged page and a staged deletion, and accept the staged repair. Record the verified commit SHA.
-4. Read `[project].version` from that commit’s [pyproject.toml](../../pyproject.toml). Create a Git tag named `v<version>` on the verified commit and push it. Publish the GitHub Release for that tag with the verified wheel, source archive and consumer-facing notes. For example, package version `0.1.0` produces tag `v0.1.0`. If a published tag already exists, use a new version for changed contents.
-5. Confirm the remote tag resolves to the verified SHA. With an empty uv cache and a fresh Git repository, run `uvx --from git+ssh://git@github.com/MalekSmida/docs4context.git@<tag> docs4context init` using an account with repository access. In the generated README, check that the validation command pins the full SHA and run it. It must report `structurally valid`.
+1. Set an unused `[project].version` in [pyproject.toml](../../pyproject.toml), review the release notes, and merge the PR. Confirm immutable releases are enabled in repository settings. From Actions, manually start [Release](../../.github/workflows/release.yml) on `main`. The run uses the selected commit and derives its tag as `v<version>`.
+2. The [verification workflow](../../.github/workflows/ci.yml) builds the source distribution and builds the wheel from it. It checks package metadata and licenses, tests the installed wheel, and exercises the minimum supported Python. Before releasing, complete the [installed-hook and consumer checks](<../engineering/Test Plan.md#running-checks>) on the claimed platforms.
+3. The release workflow attaches the verified files to a GitHub draft. The PyPI job uses Trusted Publishing with the `pypi` environment restricted to `main`.
+4. The workflow compares the PyPI and draft file hashes with the build. It initializes a clean consumer using the published version and checks the command in its generated README. Only a successful check permits publication of the immutable GitHub release.
+5. After the first upload, update the release notes with the verified PyPI version and GitHub release.
 
 ## Migration and compatibility
 
@@ -53,8 +53,6 @@ What are the deployment steps, and how does the operator know each step succeede
 Which compatibility constraints apply, and what migration steps are required?
 
 ### Content
-
-For a pre-release installation using `handbook.yaml`, rename it to `inventory.yaml` inside `docs4context/` and update links to its filename. Keep the recorded states, omissions and reasons. Run `docs4context check` and update the README entry’s definition to the wording in its diagnostic. Move any team-specific index or pointer instructions into an authored page or the repository-root files. Generate a fresh scaffold in a temporary directory with the same installation and copy its README and, if used, AGENTS.md into place. Update old links to the editing heading to `README.md#how-to-edit-the-documentation`. Run the check again before committing.
 
 The local hook uses the Python environment and kit installation that enabled it. During initial development, coordinate schema edits across the project and example inventories, the reader and its tests under `format: 1`. After external adoption, an incompatible change requires a format increment in both the [seed inventory](../../src/docs4context/example/inventory.yaml) and the [project inventory](../inventory.yaml). Update the [inventory reader](../../src/docs4context/omissions.py) and its tests in the same PR. Document how to update an existing inventory and verify the result with `docs4context check`.
 
@@ -66,6 +64,7 @@ How can the operator restore a known working state?
 
 ### Content
 
-1. Restore the previously approved source revision and matching consumer snapshot.
-2. Reinstall the matching package and enable its local hook.
-3. Verify both the working-tree and staged checks before committing the recovery.
+1. For a failed publication, retain the draft and original build artifacts. Inspect the failed job and both registries. Retry failed jobs from the same run after correcting an external failure. If upload was partial, verify the existing file hashes against the original build before completing the upload.
+2. For a defective published version, yank it on PyPI when appropriate and ship a corrected version. Restore the consumer’s previously approved version and matching documentation snapshot.
+3. Reinstall the matching package and enable its local hook.
+4. Verify both the working-tree and staged checks before committing the recovery.
