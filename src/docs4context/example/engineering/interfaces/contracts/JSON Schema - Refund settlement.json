@@ -1,0 +1,41 @@
+{
+  "title": "Refund settlement event",
+  "type": "object",
+  "required": [
+    "type",
+    "event_id",
+    "booking_id",
+    "charge_id",
+    "refund_id",
+    "amount_minor",
+    "currency"
+  ],
+  "properties": {
+    "type": {
+      "const": "refund.settled.v1"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "booking_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "charge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refund_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amount_minor": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "currency": {
+      "const": "EUR"
+    }
+  }
+}

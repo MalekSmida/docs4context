@@ -1,0 +1,4 @@
+source_id,observed_on,alternative,booking_method,check_in,check_out,guests,nightly_eur,nights,cleaning_eur,guest_fee_eur,total_eur,total_visible_without_contact,refund_status_visible_without_contact,recovery_observation
+F01,2026-05-09,fakebnb,Marketplace checkout,2026-05-12,2026-05-16,2,120,4,60,54,594,yes,yes,Guest receipt showed pending and settled against the original charge
+A01,2026-05-09,Alder Stays,Marketplace checkout,2026-05-12,2026-05-16,2,120,4,60,66,606,yes,no,Test guest had to contact support for the refund status
+D01,2026-05-09,Harbor Host Direct,Written quote,2026-05-12,2026-05-16,2,120,4,60,0,540,no,no,Host supplied the full quote and answered the refund question by email

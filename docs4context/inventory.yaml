@@ -1,0 +1,275 @@
+format: 1
+applicable:
+  files:
+  - path: README.md
+    definition: Points readers to the document inventory and explains how to edit and validate the documentation.
+    state: current
+  - path: product/Current Product Specification.md
+    definition: Describes the shipped product, its users, boundaries and measurable capabilities.
+    state: current
+  - path: product/capabilities/Capability Specification - Check.md
+    definition: Defines the actors, rules, and observable outcomes of a product capability.
+    state: current
+  - path: product/capabilities/Capability Specification - Initialize.md
+    definition: Defines the actors, rules, and observable outcomes of a product capability.
+    state: current
+  - path: product/Domain Glossary.md
+    definition: Defines domain vocabulary and distinctions used by the team.
+    state: current
+  - path: product/Product Strategy.md
+    definition: Documents product strategy for product leadership choosing customers and investments.
+    state: current
+  - path: product/prds/Product Requirements Document (PRD) - Adopting repository documentation.md
+    definition: Documents product requirements document (prd) for product teams proposing a material capability.
+    state: current
+  - path: product/Product Roadmap.md
+    definition: Documents product roadmap for product sequencing investments across horizons.
+    state: current
+  - path: product/release-plans/Release Plan - First public distribution.md
+    definition: Documents release plan for product coordinating a customer release.
+    state: current
+  - path: marketing/Positioning & Messaging.md
+    definition: Defines the audience, alternatives and evidence behind customer-facing claims.
+    state: current
+  - path: marketing/battlecards/Competitive Battlecard - docs-as-code.md
+    definition: Guides a buyer conversation about an alternative using verifiable claims and limits.
+    state: current
+  - path: marketing/market-research/Market Research Report - Repository documentation.md
+    definition: Records a market study, the evidence for demand across segments and the limits on decisions drawn from it.
+    state: current
+  - path: marketing/competitive-analysis/Competitive Analysis Report - Repository documentation tools.md
+    definition: Compares direct competitors and substitutes using dated evidence and common criteria to inform a strategic decision.
+    state: current
+  - path: design/Customer Journey Map.md
+    definition: Traces a user outcome across steps, actors, and handoffs.
+    state: current
+  - path: design/research-plans/User Experience (UX) Research Plan - Documentation adoption.md
+    definition: Documents ux research plan for researchers planning a study.
+    state: current
+  - path: design/accessibility-audits/Accessibility Audit - Terminal diagnostics.md
+    definition: Documents accessibility audit for designers reviewing accessibility evidence.
+    state: current
+  - path: engineering/architecture/System Architecture Document (SAD).md
+    definition: Explains system boundaries, building blocks, critical interactions and design constraints.
+    state: current
+  - path: engineering/architecture/Runtime Interactions.md
+    definition: Describes the order of interactions and their failure behavior.
+    state: current
+  - path: engineering/architecture/Quality Attributes and Risks.md
+    definition: Defines quality goals, trade-offs, and measurable responses.
+    state: current
+  - path: engineering/architecture/decisions/Architecture Decision Record (ADR) - 001 - Central applicability.md
+    definition: Records a consequential design decision and its rationale.
+    state: current
+  - path: engineering/architecture/Domain Model.md
+    definition: Explains domain concepts, their responsibilities, relationships and invariants.
+    state: current
+  - path: engineering/interfaces/External Integrations.md
+    definition: Documents external dependencies, exchanged data, and failure behavior.
+    state: current
+  - path: engineering/interfaces/Command-Line Interface (CLI) or Module Contract.md
+    definition: Specifies public commands or module entry points, inputs, outputs, and errors.
+    state: current
+  - path: engineering/Development Guide.md
+    definition: Explains how to prepare, run and verify the local development environment.
+    state: current
+  - path: engineering/Configuration Reference.md
+    definition: Documents settings and how to apply and verify them.
+    state: current
+  - path: engineering/Test Plan.md
+    definition: Documents critical behaviors, risk coverage and how to run checks.
+    state: current
+  - path: engineering/Release Notes.md
+    definition: Records user-visible changes and compatibility across versions.
+    state: current
+  - path: engineering/technical-designs/Technical Design Document (TDD) - Staged documentation validation.md
+    definition: Documents technical design document (tdd) for engineers designing an implementation.
+    state: current
+  - path: engineering/defects/Defect Report - Document index labels.md
+    definition: Records a reported software defect, the observed evidence, its disposition and verification.
+    state: current
+  - path: data/Database Design.md
+    definition: Describes stored entities, their relationships, and integrity constraints.
+    state: current
+  - path: data/Data Dictionary.md
+    definition: Defines the fields and values shared by data producers and consumers.
+    state: current
+  - path: data/Data Lifecycle.md
+    definition: Traces data from collection through processing, retention, and deletion.
+    state: current
+  - path: security/Threat Model.md
+    definition: Identifies assets, trust boundaries, threats, and mitigations.
+    state: current
+  - path: security/Information Security Policy.md
+    definition: Documents information security policy for teams protecting information assets.
+    state: current
+  - path: security/Vulnerability Management Policy.md
+    definition: Documents vulnerability management policy for security teams tracking software exposure.
+    state: current
+  - path: security/Incident Response Plan (IRP).md
+    definition: Documents security incident response plan for security responders handling suspected compromise.
+    state: current
+  - path: platform/Release and Rollback.md
+    definition: Describes how to package, verify, distribute, and recover a release.
+    state: current
+  - path: platform/Capacity and Cost.md
+    definition: Documents capacity limits, scaling decisions, and operating costs.
+    state: current
+  - path: customer-success/User Guide.md
+    definition: Guides users and administrators through common tasks and troubleshooting.
+    state: current
+  - path: customer-success/Support Playbook.md
+    definition: Guides support staff through evidence collection, triage, escalation and closure.
+    state: current
+not_applicable:
+  files:
+  - path: engineering/rfcs/Request for Comments (RFC) - *.md
+    definition: Documents request for comments (rfc) for engineers seeking feedback on a proposed change.
+    reason: No engineering proposal is currently open for comment.
+  - path: product/Pricing & Packaging.md
+    definition: Documents pricing units, entitlements, and billing rules.
+    reason: The kit implements no billing, subscriptions, metering, or plan entitlements.
+  - path: design/User Experience (UX) Design Specification.md
+    definition: Documents the graphical interface owned by the product.
+    reason: Docs4Context exposes terminal commands and ships no graphical interface.
+  - path: engineering/architecture/Deployment Topology.md
+    definition: Describes provisioned infrastructure, environments, and network topology.
+    reason: The CLI runs in the caller’s environment and provisions no infrastructure.
+  - path: engineering/architecture/Tenant Architecture.md
+    definition: Describes how tenant identities, resources, and operations are isolated.
+    reason: A process checks one local repository and has no tenant identity or shared tenant resources.
+  - path: engineering/interfaces/Application Programming Interface (API) Specification.md
+    definition: Specifies a synchronous service API and its consumer contract.
+    reason: The supported interface is a local CLI. The kit serves no network API.
+  - path: engineering/interfaces/Events and Messaging.md
+    definition: Specifies events, queues, or webhooks and their delivery guarantees.
+    reason: The kit runs commands synchronously and has no queues, event subscribers, or webhook endpoints.
+  - path: data/Event Tracking Plan.md
+    definition: Defines tracked events, derived metrics, and their lineage.
+    reason: The CLI prints per-run counts and maintains no analytics events, metric store, or dashboards.
+  - path: security/Identity and Access Management (IAM).md
+    definition: Documents application principals, permissions, and access provisioning.
+    reason: Repository permissions are supplied by the operating system. The kit manages no identities or application roles.
+  - path: legal/Privacy and Controls.md
+    definition: Documents customer data handling and privacy or contractual controls.
+    reason: The kit operates on local repository files and runs no customer data service or processor.
+  - path: security/Secrets and Audit.md
+    definition: Documents credential handling and audit records for sensitive operations.
+    reason: The CLI requires no credentials and maintains no audit log.
+  - path: platform/Service Catalog.md
+    definition: Defines service ownership, objectives, and support commitments.
+    reason: The kit is a locally executed tool with no hosted service or on-call support commitment.
+  - path: platform/Observability.md
+    definition: Documents service monitoring signals, alerts, and dashboards.
+    reason: Commands report status to the caller. The project operates no monitored workload.
+  - path: platform/runbooks/Operator Runbook - *.md
+    definition: Gives an operator a repeatable procedure for a recurring or urgent operation.
+    reason: Maintainers package and verify releases using Release and Rollback. The project operates no separate production workload requiring an operator procedure.
+  - path: platform/Incident Response.md
+    definition: Defines the response to incidents affecting customers of a service.
+    reason: Consumers execute the package locally. There is no operated customer service with an incident rotation.
+  - path: platform/Backup and Recovery Plan.md
+    definition: Defines backup and restoration procedures for owned state or services.
+    reason: Consumers retain their documentation in their own repositories. The kit operates no backup store or recoverable service.
+  - path: design/research-reports/User Experience (UX) Research Report - *.md
+    definition: Documents ux research report for researchers reporting a completed study.
+    reason: The adoption study is proposed. The project has no completed participant sessions or observations to report.
+  - path: design/personas/User Persona - *.md
+    definition: Documents user persona for designers defining a research-backed user profile.
+    reason: Public desk research does not establish a recurring user profile across independent participants.
+  - path: design/Design System.md
+    definition: Documents design system for designers maintaining shared interface conventions.
+    reason: The CLI uses standard terminal output and the documentation uses Markdown. The project maintains no shared UI component, token or interaction library.
+  - path: platform/Service Level Objectives (SLOs).md
+    definition: Documents service level objectives (slos) for operators maintaining a service-level target.
+    reason: The CLI runs on consumer machines and operates no hosted service or on-call rotation.
+  - path: platform/postmortems/Incident Postmortem - *.md
+    definition: Documents incident postmortem for responders reviewing a customer-impacting incident.
+    reason: There is no identified customer-impacting operational incident to reconstruct for this locally executed tool. The index-label regression is a software defect.
+  - path: data/Metrics Dictionary.md
+    definition: Documents metrics dictionary for analysts maintaining shared business definitions.
+    reason: Check-summary counters and benchmark timings are technical outputs. The project collects no shared business metrics or adoption time series.
+  - path: data/Dashboard Specification.md
+    definition: Documents dashboard specification for analysts publishing a shared operational report.
+    reason: The project publishes check results per invocation. It operates no shared reporting dashboard.
+  - path: data/experiments/Experiment Report - *.md
+    definition: Documents experiment report for analysts evaluating a product experiment.
+    reason: There is no completed controlled product experiment. The adoption research plan describes a proposed observational study.
+  - path: legal/dpias/Data Protection Impact Assessment (DPIA) - *.md
+    definition: Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.
+    reason: The current CLI and package distribution introduce no identified customer-data processing change for a project impact assessment.
+  - path: legal/Record of Processing Activities (RoPA).md
+    definition: Documents record of processing activities for privacy owners maintaining a processing inventory.
+    reason: The local tool runs inside each consumer repository. There is no operated customer-data processing activity or recruited research cohort in this project.
+  - path: legal/Data Processing Agreement (DPA).md
+    definition: Documents data processing agreement for legal documenting customer processing arrangements.
+    reason: The project distributes a local tool and has no identified agreement to process a customer’s data on their behalf.
+  - path: legal/Terms of Service (ToS).md
+    definition: Documents terms of service for legal maintaining customer service terms.
+    reason: Local installation has no service account, hosted workspace or customer service terms administered by the project.
+  - path: legal/Privacy Notice.md
+    definition: Documents privacy notice for privacy owners explaining personal data use.
+    reason: The CLI transmits no usage telemetry and the project runs no registration or participant intake. Review this scope before recruiting for the proposed study.
+  - path: executive/Company Vision & Strategy Memo.md
+    definition: Defines the company promise, intended customers, strategic bets and evidence for investment.
+    reason: The maintainer sets direction for one tool in Product Strategy. There is no separate company portfolio or executive investment decision in scope.
+  - path: marketing/Marketing Strategy.md
+    definition: Defines the audiences, channel choices and measures guiding investment in demand.
+    reason: The project is evaluating the first adopter workflow. It has made no acquisition-channel investment or choice across planning periods.
+  - path: marketing/plans/Marketing Plan - *.md
+    definition: Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.
+    reason: There is no committed marketing campaign with an owner, activities and a measurement window. The proposed adoption study belongs to Design & Research.
+  - path: marketing/procedures/Standard Operating Procedure (SOP) - *.md
+    definition: Specifies how to perform, verify and record a recurring marketing operation.
+    reason: The kit has no recurring marketing operations or marketing publishing accounts.
+  - path: marketing/Decision Log.md
+    definition: Records marketing decisions, their evidence, accountable owners and superseding decisions.
+    reason: The comparison supports a product demonstration. The project has no sequence of channel, campaign or budget decisions to track.
+  - path: marketing/progress-reports/Progress Report - *.md
+    definition: Reports work completed in a defined period, observed results, blockers and the next decisions.
+    reason: There is no marketing delivery program with reporting periods or a sponsor.
+  - path: marketing/audits/Audit Report - *.md
+    definition: Records the scope, criteria, evidence, findings and follow-up of a marketing audit.
+    reason: The project publishes no marketing channel assets evaluated against campaign or content criteria.
+  - path: legal/Cookie Notice.md
+    definition: Explains device storage, its purposes, duration, providers and the choices available to visitors.
+    reason: The CLI runs locally and sets no browser cookies or other website storage.
+  - path: executive/Risk Register.md
+    definition: Tracks material risks, exposure, accountable owners, responses and review decisions.
+    reason: The kit records technical risks with its quality attributes. It has no executive cross-function risk review.
+  - path: platform/transitions/Transition Checklist - *.md
+    definition: Records the scope, readiness evidence, exceptions and acceptance of an operational handover.
+    reason: The CLI has no operated service being handed between production support teams.
+  sections:
+  - path: engineering/Configuration Reference.md
+    section: Feature flags
+    definition: "Which flags enable or disable behavior at runtime?"
+    reason: Feature flags would switch product behavior through configuration. The available command options select the operation, root or snapshot.
+  - path: engineering/architecture/decisions/Architecture Decision Record (ADR) - 001 - Central applicability.md
+    section: Related decisions
+    definition: "Which recorded decisions are relevant here?"
+    reason: This is the first decision recorded in this project documentation.
+  - path: data/Data Lifecycle.md
+    section: Export
+    definition: "How can data be exported?"
+    reason: The documentation already consists of repository files. The kit exposes no data export operation.
+  - path: engineering/architecture/System Architecture Document (SAD).md
+    section: C4 component diagram
+    definition: "Which components make up the container, and how are their responsibilities divided?"
+    reason: The building-block and runtime views already describe the modules of this single-process CLI.
+  - path: product/capabilities/Capability Specification - Check.md
+    section: State machine diagram
+    definition: "How does the object change state, what triggers each transition, and what happens if an action expires, is cancelled or is repeated?"
+    reason: This command completes synchronously and owns no persistent lifecycle.
+  - path: marketing/market-research/Market Research Report - Repository documentation.md
+    section: Market size and assumptions
+    definition: "Does the evidence support a size estimate? If so, what are the unit, calculation, inputs, assumptions and sensitivity?"
+    reason: The three purposively selected workflows supply neither a population count nor a representative adoption rate for a market-size estimate.
+  - path: marketing/market-research/Market Research Report - Repository documentation.md
+    section: Market ecosystem map
+    definition: "Which relationships among buyers, suppliers and intermediaries explain demand, and which exchanges influence the decision?"
+    reason: The study compares internal authoring workflows. It does not investigate buying channels, suppliers or exchanges between market participants.
+  - path: marketing/competitive-analysis/Competitive Analysis Report - Repository documentation tools.md
+    section: Positioning map
+    definition: "Where do at least two alternatives fall on the two labeled axes, how is each scale defined, and which comparable observations support each placement?"
+    reason: The sources describe different workflows. Comparable measurements on two positioning dimensions would require a matched trial.

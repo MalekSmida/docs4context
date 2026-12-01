@@ -1,0 +1,83 @@
+openapi: 3.1.0
+info: {title: fakebnb booking API, version: 1.0.0}
+paths:
+  /bookings/{id}/host-cancellation:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    post:
+      operationId: cancelByHost
+      responses:
+        '200':
+          description: Booking cancelled and existing or new refund reference returned
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [booking_id, status, refund_id, refund_status, amount_minor, currency]
+                properties:
+                  booking_id: {type: string}
+                  status: {const: cancelled}
+                  refund_id: {type: string}
+                  refund_status: {enum: [pending, settled]}
+                  amount_minor: {type: integer, minimum: 0}
+                  currency: {const: EUR}
+        '403': {description: Caller does not control listing}
+        '409': {description: Booking has reached check-in}
+  /listings/{id}/holds:
+    post:
+      operationId: createListingHold
+      description: Claim every requested night on the listing's owning placement. A guest can pay only after a successful hold.
+      security: [{guestSession: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string, minLength: 1}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [check_in, check_out]
+              properties:
+                check_in: {type: string, format: date, description: First occupied night}
+                check_out: {type: string, format: date, description: Departure date after the last occupied night}
+      responses:
+        '201':
+          description: New ten-minute hold committed
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Hold'}
+        '200':
+          description: Original hold and original expiry for a matching retry
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Hold'}
+        '401': {description: Guest session required}
+        '409':
+          description: A requested night is unavailable or the guest reused a key with different input
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code]
+                properties:
+                  code: {enum: [dates_unavailable, key_reused]}
+        '503':
+          description: Owning placement unavailable or commit outcome uncertain. Retry with the same key.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [code]
+                properties:
+                  code: {const: placement_unavailable}
+components:
+  securitySchemes:
+    guestSession: {type: apiKey, in: cookie, name: session}
+  schemas:
+    Hold:
+      type: object
+      required: [hold_id, expires_at]
+      properties:
+        hold_id: {type: string}
+        expires_at: {type: string, format: date-time}

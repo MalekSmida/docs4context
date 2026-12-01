@@ -1,0 +1,277 @@
+format: 1
+applicable:
+  files:
+  - path: README.md
+    definition: Points readers to the document inventory and explains how to edit and validate the documentation.
+    state: example
+  - path: product/Current Product Specification.md
+    definition: Describes the shipped product, its users, boundaries and measurable capabilities.
+    state: example
+  - path: product/capabilities/Capability Specification - Guest booking.md
+    definition: Defines the actors, rules, and observable outcomes of a product capability.
+    state: example
+  - path: product/capabilities/Capability Specification - Host cancellation.md
+    definition: Defines the actors, rules, and observable outcomes of a product capability.
+    state: example
+  - path: product/capabilities/Capability Specification - Direct booking blocks.md
+    definition: Defines the actors, rules, and observable outcomes of a product capability.
+    state: example
+  - path: product/capabilities/Capability Specification - Listing publication.md
+    definition: Defines the actors, rules, and observable outcomes of a product capability.
+    state: example
+  - path: design/Customer Journey Map.md
+    definition: Traces a user outcome across steps, actors, and handoffs.
+    state: example
+  - path: product/Pricing & Packaging.md
+    definition: Documents pricing units, entitlements, and billing rules.
+    state: example
+  - path: design/User Experience (UX) Design Specification.md
+    definition: Documents the graphical interface owned by the product.
+    state: example
+  - path: product/Domain Glossary.md
+    definition: Defines domain vocabulary and distinctions used by the team.
+    state: example
+  - path: engineering/architecture/System Architecture Document (SAD).md
+    definition: Explains system boundaries, building blocks, critical interactions and design constraints.
+    state: example
+  - path: engineering/architecture/Runtime Interactions.md
+    definition: Describes the order of interactions and their failure behavior.
+    state: example
+  - path: engineering/architecture/Deployment Topology.md
+    definition: Describes provisioned infrastructure, environments, and network topology.
+    state: example
+  - path: engineering/architecture/Tenant Architecture.md
+    definition: Describes how tenant identities, resources, and operations are isolated.
+    state: example
+  - path: engineering/architecture/Quality Attributes and Risks.md
+    definition: Defines quality goals, trade-offs, and measurable responses.
+    state: example
+  - path: engineering/architecture/decisions/Architecture Decision Record (ADR) - 001 - Refund outbox.md
+    definition: Records a consequential design decision and its rationale.
+    state: example
+  - path: engineering/architecture/Domain Model.md
+    definition: Explains domain concepts, their responsibilities, relationships and invariants.
+    state: example
+  - path: data/Database Design.md
+    definition: Describes stored entities, their relationships, and integrity constraints.
+    state: example
+  - path: data/Data Dictionary.md
+    definition: Defines the fields and values shared by data producers and consumers.
+    state: example
+  - path: data/Data Lifecycle.md
+    definition: Traces data from collection through processing, retention, and deletion.
+    state: example
+  - path: engineering/interfaces/Application Programming Interface (API) Specification.md
+    definition: Specifies a synchronous service API and its consumer contract.
+    state: example
+  - path: engineering/interfaces/Events and Messaging.md
+    definition: Specifies events, queues, or webhooks and their delivery guarantees.
+    state: example
+  - path: engineering/interfaces/External Integrations.md
+    definition: Documents external dependencies, exchanged data, and failure behavior.
+    state: example
+  - path: engineering/interfaces/Command-Line Interface (CLI) or Module Contract.md
+    definition: Specifies public commands or module entry points, inputs, outputs, and errors.
+    state: example
+  - path: data/Event Tracking Plan.md
+    definition: Defines tracked events, derived metrics, and their lineage.
+    state: example
+  - path: security/Identity and Access Management (IAM).md
+    definition: Documents application principals, permissions, and access provisioning.
+    state: example
+  - path: security/Threat Model.md
+    definition: Identifies assets, trust boundaries, threats, and mitigations.
+    state: example
+  - path: legal/Privacy and Controls.md
+    definition: Documents customer data handling and privacy or contractual controls.
+    state: example
+  - path: security/Secrets and Audit.md
+    definition: Documents credential handling and audit records for sensitive operations.
+    state: example
+  - path: engineering/Development Guide.md
+    definition: Explains how to prepare, run and verify the local development environment.
+    state: example
+  - path: engineering/Configuration Reference.md
+    definition: Documents settings and how to apply and verify them.
+    state: example
+  - path: engineering/Test Plan.md
+    definition: Documents critical behaviors, risk coverage and how to run checks.
+    state: example
+  - path: platform/Release and Rollback.md
+    definition: Describes how to package, verify, distribute, and recover a release.
+    state: example
+  - path: engineering/Release Notes.md
+    definition: Records user-visible changes and compatibility across versions.
+    state: example
+  - path: platform/Service Catalog.md
+    definition: Defines service ownership, objectives, and support commitments.
+    state: example
+  - path: platform/Observability.md
+    definition: Documents service monitoring signals, alerts, and dashboards.
+    state: example
+  - path: platform/runbooks/Operator Runbook - Booking reconciliation.md
+    definition: Gives an operator a repeatable procedure for a recurring or urgent operation.
+    state: example
+  - path: platform/runbooks/Operator Runbook - Refund submission.md
+    definition: Gives an operator a repeatable procedure for a recurring or urgent operation.
+    state: example
+  - path: platform/runbooks/Operator Runbook - Peak booking contention.md
+    definition: Gives an operator a repeatable procedure for a recurring or urgent operation.
+    state: example
+  - path: platform/Incident Response.md
+    definition: Defines the response to incidents affecting customers of a service.
+    state: example
+  - path: platform/Backup and Recovery Plan.md
+    definition: Defines backup and restoration procedures for owned state or services.
+    state: example
+  - path: platform/Capacity and Cost.md
+    definition: Documents capacity limits, scaling decisions, and operating costs.
+    state: example
+  - path: product/Product Strategy.md
+    definition: Documents product strategy for product leadership choosing customers and investments.
+    state: example
+  - path: product/prds/Product Requirements Document (PRD) - Host calendar pilot.md
+    definition: Documents product requirements document (prd) for product teams proposing a material capability.
+    state: example
+  - path: product/prds/Product Requirements Document (PRD) - Refund visibility.md
+    definition: Documents product requirements document (prd) for product teams proposing a material capability.
+    state: example
+  - path: product/Product Roadmap.md
+    definition: Documents product roadmap for product sequencing investments across horizons.
+    state: example
+  - path: product/release-plans/Release Plan - Refund visibility.md
+    definition: Documents release plan for product coordinating a customer release.
+    state: example
+  - path: design/research-plans/User Experience (UX) Research Plan - Refund visibility.md
+    definition: Documents ux research plan for researchers planning a study.
+    state: example
+  - path: design/research-reports/User Experience (UX) Research Report - Refund visibility.md
+    definition: Documents ux research report for researchers reporting a completed study.
+    state: example
+  - path: design/personas/User Persona - Disrupted guest.md
+    definition: Documents user persona for designers defining a research-backed user profile.
+    state: example
+  - path: design/Design System.md
+    definition: Documents design system for designers maintaining shared interface conventions.
+    state: example
+  - path: design/accessibility-audits/Accessibility Audit - Refund status.md
+    definition: Documents accessibility audit for designers reviewing accessibility evidence.
+    state: example
+  - path: engineering/rfcs/Request for Comments (RFC) - Refund receipts.md
+    definition: Documents request for comments (rfc) for engineers seeking feedback on a proposed change.
+    state: example
+  - path: engineering/technical-designs/Technical Design Document (TDD) - Refund receipts.md
+    definition: Documents technical design document (tdd) for engineers designing an implementation.
+    state: example
+  - path: platform/Service Level Objectives (SLOs).md
+    definition: Documents service level objectives (slos) for operators maintaining a service-level target.
+    state: example
+  - path: platform/postmortems/Incident Postmortem - Delayed refunds.md
+    definition: Documents incident postmortem for responders reviewing a customer-impacting incident.
+    state: example
+  - path: data/Metrics Dictionary.md
+    definition: Documents metrics dictionary for analysts maintaining shared business definitions.
+    state: example
+  - path: data/Dashboard Specification.md
+    definition: Documents dashboard specification for analysts publishing a shared operational report.
+    state: example
+  - path: data/experiments/Experiment Report - Host calendar pilot.md
+    definition: Documents experiment report for analysts evaluating a product experiment.
+    state: example
+  - path: data/experiments/Experiment Report - Refund visibility.md
+    definition: Documents experiment report for analysts evaluating a product experiment.
+    state: example
+  - path: security/Information Security Policy.md
+    definition: Documents information security policy for teams protecting information assets.
+    state: example
+  - path: security/Vulnerability Management Policy.md
+    definition: Documents vulnerability management policy for security teams tracking software exposure.
+    state: example
+  - path: security/Incident Response Plan (IRP).md
+    definition: Documents security incident response plan for security responders handling suspected compromise.
+    state: example
+  - path: legal/dpias/Data Protection Impact Assessment (DPIA) - Refund status.md
+    definition: Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.
+    state: example
+  - path: legal/Record of Processing Activities (RoPA).md
+    definition: Documents record of processing activities for privacy owners maintaining a processing inventory.
+    state: example
+  - path: legal/Data Processing Agreement (DPA).md
+    definition: Documents data processing agreement for legal documenting customer processing arrangements.
+    state: example
+  - path: legal/Terms of Service (ToS).md
+    definition: Documents terms of service for legal maintaining customer service terms.
+    state: example
+  - path: legal/Privacy Notice.md
+    definition: Documents privacy notice for privacy owners explaining personal data use.
+    state: example
+  - path: customer-success/User Guide.md
+    definition: Guides users and administrators through common tasks and troubleshooting.
+    state: example
+  - path: executive/Company Vision & Strategy Memo.md
+    definition: Defines the company promise, intended customers, strategic bets and evidence for investment.
+    state: example
+  - path: marketing/Positioning & Messaging.md
+    definition: Defines the audience, alternatives and evidence behind customer-facing claims.
+    state: example
+  - path: marketing/battlecards/Competitive Battlecard - Direct booking.md
+    definition: Guides a buyer conversation about an alternative using verifiable claims and limits.
+    state: example
+  - path: customer-success/Support Playbook.md
+    definition: Guides support staff through evidence collection, triage, escalation and closure.
+    state: example
+  - path: marketing/market-research/Market Research Report - Independent host demand.md
+    definition: Records a market study, the evidence for demand across segments and the limits on decisions drawn from it.
+    state: example
+  - path: marketing/competitive-analysis/Competitive Analysis Report - Short-stay booking alternatives.md
+    definition: Compares direct competitors and substitutes using dated evidence and common criteria to inform a strategic decision.
+    state: example
+  - path: marketing/Marketing Strategy.md
+    definition: Defines the audiences, channel choices and measures guiding investment in demand.
+    state: example
+  - path: marketing/plans/Marketing Plan - Organic search.md
+    definition: Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.
+    state: example
+  - path: marketing/procedures/Standard Operating Procedure (SOP) - Campaign attribution.md
+    definition: Specifies how to perform, verify and record a recurring marketing operation.
+    state: example
+  - path: marketing/Decision Log.md
+    definition: Records marketing decisions, their evidence, accountable owners and superseding decisions.
+    state: example
+  - path: marketing/progress-reports/Progress Report - Organic search pilot.md
+    definition: Reports work completed in a defined period, observed results, blockers and the next decisions.
+    state: example
+  - path: marketing/audits/Audit Report - Destination prices.md
+    definition: Records the scope, criteria, evidence, findings and follow-up of a marketing audit.
+    state: example
+  - path: legal/Cookie Notice.md
+    definition: Explains device storage, its purposes, duration, providers and the choices available to visitors.
+    state: example
+  - path: engineering/defects/Defect Report - Receipt status after refresh.md
+    definition: Records a reported software defect, the observed evidence, its disposition and verification.
+    state: example
+  - path: executive/Risk Register.md
+    definition: Tracks material risks, exposure, accountable owners, responses and review decisions.
+    state: example
+  - path: platform/transitions/Transition Checklist - Refund worker support.md
+    definition: Records the scope, readiness evidence, exceptions and acceptance of an operational handover.
+    state: example
+not_applicable:
+  files: []
+  sections:
+  - path: engineering/architecture/decisions/Architecture Decision Record (ADR) - 001 - Refund outbox.md
+    section: Related decisions
+    definition: "Which recorded decisions are relevant here?"
+    reason: This is the first recorded decision.
+  - path: engineering/Configuration Reference.md
+    section: Feature flags
+    definition: "Which flags enable or disable behavior at runtime?"
+    reason: Refund eligibility follows the same rules in every environment. The worker uses configuration thresholds.
+  - path: engineering/Release Notes.md
+    section: Breaking changes
+    definition: "Which changes require existing consumers to adapt?"
+    reason: The receipt adds optional fields to the existing booking contract.
+  - path: product/Pricing & Packaging.md
+    section: Subscription lifecycle
+    definition: "What states can a subscription enter, and what triggers each transition?"
+    reason: Hosts and guests pay per stay. Listing publication has its own capability lifecycle.

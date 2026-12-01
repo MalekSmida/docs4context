@@ -1,0 +1,1262 @@
+{
+  "diagrams": {
+    "journey": ["flowchart", "graph", "journey"],
+    "navigation": ["flowchart", "graph"],
+    "context": ["flowchart", "graph", "C4Context"],
+    "containers": ["flowchart", "graph", "C4Container"],
+    "deployment": ["flowchart", "graph", "C4Deployment"],
+    "boundary": ["flowchart", "graph"],
+    "data-flow": ["flowchart", "graph"],
+    "actor-goal": ["flowchart", "graph"],
+    "package-dependency": ["flowchart", "graph"],
+    "positioning": ["quadrantChart"],
+    "activity": ["flowchart", "graph"],
+    "sequence": ["sequenceDiagram"],
+    "state": ["stateDiagram-v2", "stateDiagram"],
+    "schedule": ["gantt", "timeline"],
+    "component": ["flowchart", "graph", "C4Component"],
+    "causality": ["flowchart", "graph"],
+    "decision-tree": ["flowchart", "graph"],
+    "timeline": ["timeline"],
+    "class": ["classDiagram"],
+    "ecosystem": ["flowchart", "graph"]
+  },
+  "evidence_extensions": [".mmd", ".sql", ".json", ".yaml", ".yml", ".graphql", ".graphqls", ".gql", ".proto", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".svg"],
+  "agent_pointer": "AGENTS.md",
+  "license_file": "LICENSE",
+  "structure_source": {"title": "Docs4Context authoring guide", "url": "docs4context/README.md#how-to-edit-the-documentation", "note": "Docs4Context introduced the shared Definition and Content subsections so authors can see the catalog question alongside their project’s answer."},
+  "documents": [
+    {
+      "path": "README.md",
+      "definition": "Points readers to the document inventory and explains how to edit and validate the documentation.",
+      "title": "Company documentation",
+      "owner": "Documentation maintainer",
+      "applies": "Every documentation set",
+      "reference": "https://diataxis.fr/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/README.md", "note": "Docs4Context maintains a common entry point to the inventory and the editing procedure."},
+      "required": true,
+      "managed": true,
+      "sections": {
+        "Document inventory": {"definition": "Where are the documents and adoption decisions recorded?", "content": {"link": "inventory.yaml"}},
+        "How to edit the documentation": {"definition": "How do authors update documentation pages and the inventory, and verify their changes?", "content": "procedure"}
+      }
+    },
+    {
+      "path": "product/Current Product Specification.md",
+      "definition": "Describes the shipped product, its users, boundaries and measurable capabilities.",
+      "title": "Current Product Specification",
+      "owner": "Product",
+      "applies": "Every product",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/product/Current Product Specification.md", "note": "Docs4Context organized this outline around what has shipped. Scope, capability links, measures and limitations let a reviewer check what a user can do today."},
+      "sections": {
+        "Purpose": {"definition": "What problem does the shipped product solve?", "content": "prose"},
+        "Users and needs": {"definition": "Who uses the product, and what do they need?", "content": {"table": ["Actor", "Need"]}},
+        "Scope": {"definition": "Which outcomes are in scope, and which are excluded?", "content": {"table": ["Included", "Excluded"]}},
+        "Current capabilities": {"definition": "Which capabilities are available, and where is each one specified?", "content": {"table": ["Capability", "Outcome", "Specification"]}},
+        "Success measures": {"definition": "How are product outcomes measured, and where do the measurements come from?", "content": {"table": ["Metric", "Definition", "Source"]}},
+        "Limitations": {"definition": "What limitations can users encounter today?", "content": "list"}
+      }
+    },
+    {
+      "path": "product/capabilities/Capability Specification - *.md",
+      "title": "Capability Specification",
+      "owner": "Product",
+      "definition": "Defines the actors, rules, and observable outcomes of a product capability.",
+      "applies": "Each material capability",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/product/capabilities/Capability Specification - Direct booking blocks.md", "note": "Docs4Context pairs a successful scenario with decision tables, exceptions and worked examples so a reader can trace one capability to observable behavior."},
+      "sections": {
+        "Actors": {"definition": "Who participates in this capability?", "content": "list"},
+        "Preconditions": {"definition": "What must be true before the capability can be used?", "content": "list"},
+        "Normal behavior": {"definition": "What happens, step by step, when the capability succeeds?", "content": "procedure"},
+        "Business rules": {"definition": "What outcome follows from each business condition?", "content": {"table": ["Condition", "Outcome"]}},
+        "Exceptions": {"definition": "What happens when the normal path cannot finish?", "content": {"table": ["Condition", "Outcome"]}},
+        "Examples": {"definition": "What result can a user observe for a concrete input?", "content": "example"},
+        "Evidence": {"definition": "What evidence supports the documented behavior?", "content": "reference"},
+        "State machine diagram": {"definition": "How does the object change state, what triggers each transition, and what happens if an action expires, is cancelled or is repeated?", "content": {"diagram": "state"}, "optional": true}
+      }
+    },
+    {
+      "path": "design/Customer Journey Map.md",
+      "title": "Customer Journey Map",
+      "owner": "Design & Research",
+      "definition": "Traces a user outcome across steps, actors, and handoffs.",
+      "applies": "Multi-step outcomes",
+      "reference": "https://www.nngroup.com/articles/journey-mapping-101/",
+      "structure_source": {"title": "Journey Mapping 101", "note": "Nielsen Norman Group’s actor, scenario and journey phases inform the actors, goals and stages. Docs4Context adds handoffs and recovery paths to expose who helps when a step fails."},
+      "sections": {
+        "Actors and goals": {"definition": "Who participates in the journey, and what outcome does each participant want?", "content": {"table": ["Actor", "Goal"]}},
+        "Stages": {"definition": "What happens between the initial trigger and the outcome?", "content": {"diagram": "journey"}},
+        "Handoffs": {"definition": "Where does responsibility pass from one participant to another?", "content": {"table": ["Stage", "Actor", "Outcome"]}},
+        "Recovery paths": {"definition": "How can a participant resume a blocked journey?", "content": {"table": ["Condition", "Recovery"]}}
+      }
+    },
+    {
+      "path": "product/Pricing & Packaging.md",
+      "title": "Pricing & Packaging",
+      "owner": "Product",
+      "definition": "Documents pricing units, entitlements, and billing rules.",
+      "applies": "Metering, plans or entitlements",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/product/Pricing & Packaging.md", "note": "Docs4Context designed this outline to connect the unit a customer buys to their entitlements, billing rules and what happens when the subscription changes."},
+      "sections": {
+        "Commercial units": {"definition": "What do customers buy or consume?", "content": {"table": ["Unit", "Definition"]}},
+        "Entitlements": {"definition": "What does each plan include, and what allowance applies?", "content": {"table": ["Plan", "Entitlement", "Allowance"]}},
+        "Billing rules": {"definition": "How does each billable condition affect the customer?", "content": {"table": ["Condition", "Effect"]}},
+        "Subscription lifecycle": {"definition": "What states can a subscription enter, and what triggers each transition?", "content": {"diagram": "state"}, "optional": true},
+        "Changes and failures": {"definition": "What happens to the customer when a plan changes or fails?", "content": {"table": ["Scenario", "Outcome"]}},
+        "Price and policy sources": {"definition": "Which terms govern prices and entitlements?", "content": "reference"}
+      }
+    },
+    {
+      "path": "design/User Experience (UX) Design Specification.md",
+      "title": "User Experience (UX) Design Specification",
+      "owner": "Design & Research",
+      "definition": "Documents the graphical interface owned by the product.",
+      "applies": "Product-owned graphical UI",
+      "reference": "https://handbook.gitlab.com/handbook/product/ux/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/design/User Experience (UX) Design Specification.md", "note": "Docs4Context starts with navigation and screens, then asks what changes during interaction and how a reader can verify design and accessibility decisions."},
+      "sections": {
+        "Navigation": {"definition": "How do users reach the principal screens?", "content": {"any": [{"diagram": "navigation"}, "tree"]}},
+        "Principal screens": {"definition": "Which wireframe or prototype defines the interface?", "content": {"any": ["reference", "visual"]}},
+        "Interaction states": {"definition": "What does the user see in each interaction state?", "content": {"table": ["State", "Behavior"]}},
+        "Design system": {"definition": "Which design patterns do these screens use?", "content": "reference"},
+        "Accessibility and limitations": {"definition": "Which accessibility requirements apply, and what evidence supports the assessment?", "content": {"table": ["Requirement", "Evidence"]}}
+      }
+    },
+    {
+      "path": "product/Domain Glossary.md",
+      "title": "Domain Glossary",
+      "owner": "Product",
+      "definition": "Defines domain vocabulary and distinctions used by the team.",
+      "applies": "Domain vocabulary",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/product/Domain Glossary.md", "note": "Docs4Context gives each term a meaning and an example, then reserves a separate place for aliases and easily confused terms."},
+      "sections": {
+        "Vocabulary": {"definition": "What do the domain terms mean, and what is an example of each?", "content": {"table": ["Term", "Meaning", "Example"]}},
+        "Aliases and distinctions": {"definition": "How do similar terms differ, and which names are aliases?", "content": {"table": ["Terms", "Distinction"]}}
+      }
+    },
+    {
+      "path": "engineering/architecture/System Architecture Document (SAD).md",
+      "definition": "Explains system boundaries, building blocks, critical interactions and design constraints.",
+      "title": "System Architecture Document (SAD)",
+      "owner": "Engineering",
+      "applies": "Every documentation set",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "arc42 template overview", "note": "From arc42 the kit takes system context, building blocks, constraints and solution strategy. It adds an ownership table and links to the separate runtime and deployment pages."},
+      "sections": {
+        "Purpose and boundary": {"definition": "What does the system do, and where does its ownership end?", "content": "prose"},
+        "System context diagram in the C4 model": {
+          "structure_source": {"title": "C4 system context diagram", "url": "https://c4model.com/diagrams/system-context", "note": "C4 defines this view around one system, the people who use it and the other systems it interacts with."},
+          "definition": "Who uses the system, and which external systems interact with it?", "content": {"diagram": "context"}
+        },
+        "C4 container diagram": {
+          "structure_source": {"title": "C4 container diagram", "url": "https://c4model.com/diagrams/container", "note": "C4 uses containers to show the applications and data stores inside a system and how they communicate."},
+          "definition": "Which applications and data stores are inside the system, what does each do, and how do they communicate?", "content": {"diagram": "containers"}
+        },
+        "Responsibilities": {"definition": "Who owns each building block, and where is its source?", "content": {"table": ["Building block", "Owner", "Source"]}},
+        "Constraints and strategy": {"definition": "Which constraints and decisions shape the architecture?", "content": {"all": ["prose", "reference"]}},
+        "Package dependency diagram": {
+          "structure_source": {"title": "OMG UML specification", "url": "https://www.omg.org/spec/UML/2.5.1/", "note": "UML supplies the package and dependency concepts. The kit pairs the diagram with a rule explaining where a change belongs."},
+          "definition": "Which packages or modules depend on each other, in which direction, and what rule determines where a change belongs?", "content": {"all": [{"diagram": "package-dependency"}, "prose"]}, "optional": true
+        },
+        "C4 component diagram": {
+          "structure_source": {"title": "C4 component diagram", "url": "https://c4model.com/diagrams/component", "note": "C4 narrows this view to the components inside a single container."},
+          "definition": "Which components make up the container, and how are their responsibilities divided?", "content": {"diagram": "component"}, "optional": true
+        },
+        "Runtime and deployment": {"definition": "Where are the system’s interaction sequences and physical topology documented?", "content": "reference"}
+      }
+    },
+    {
+      "path": "engineering/architecture/Runtime Interactions.md",
+      "title": "Runtime Interactions",
+      "owner": "Engineering",
+      "definition": "Describes the order of interactions and their failure behavior.",
+      "applies": "Ordered or asynchronous work",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "arc42 runtime view", "url": "https://docs.arc42.org/section-6/", "note": "The starting point is arc42’s runtime view of architecturally significant scenarios. The kit asks authors to trace one exchange and record what survives a failure or retry."},
+      "sections": {
+        "Critical scenarios": {"definition": "In which scenarios does the order of events matter?", "content": "reference"},
+        "Sequence diagram": {"definition": "In what order do participants exchange messages, and when do a durable write, acknowledgment or asynchronous handoff affect what the caller sees?", "content": {"diagram": "sequence"}},
+        "Failure handling": {"definition": "How is each material failure detected, what has already taken effect, and how does recovery work? How can an operator tell whether the first attempt succeeded before retrying?", "content": {"table": ["Failure", "Detection", "Outcome"]}},
+        "Consistency and timing": {"definition": "What timing and consistency guarantees apply, and where do they hold?", "content": {"table": ["Guarantee", "Scope"]}}
+      }
+    },
+    {
+      "path": "engineering/architecture/Deployment Topology.md",
+      "title": "Deployment Topology",
+      "owner": "Engineering",
+      "definition": "Describes provisioned infrastructure, environments, and network topology.",
+      "applies": "Running or provisioned infrastructure",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "arc42 deployment view", "url": "https://docs.arc42.org/section-7/", "note": "The arc42 deployment view maps software to infrastructure. The kit adds resource ownership, network paths and environment differences so an operator can locate a running component."},
+      "sections": {
+        "Environments": {"definition": "Which environments are used to deliver the service?", "content": {"table": ["Environment", "Purpose"]}},
+        "Deployment diagram": {"definition": "Where do workloads and data stores run, which failure boundaries contain them, and which connections survive a partial outage?", "content": {"diagram": "deployment"}},
+        "Resources": {"definition": "Who provisions each resource and owns its state?", "content": {"table": ["Resource", "Provisioner", "State owner"]}},
+        "Network paths": {"definition": "Which connections are permitted between network locations?", "content": {"table": ["Source", "Destination", "Purpose"]}},
+        "Environment differences": {"definition": "Which differences between deployment environments affect the service?", "content": {"table": ["Environment", "Difference"]}, "optional": true}
+      }
+    },
+    {
+      "path": "engineering/architecture/Tenant Architecture.md",
+      "title": "Tenant Architecture",
+      "owner": "Engineering",
+      "definition": "Describes how tenant identities, resources, and operations are isolated.",
+      "applies": "Distinct tenant boundaries",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/architecture/Tenant Architecture.md", "note": "Docs4Context follows a tenant from identification through isolation, use of shared resources and eventual removal. The cross-tenant operations table records where exceptions are allowed."},
+      "sections": {
+        "Tenant identity": {"definition": "How does a request identify its tenant?", "content": "prose"},
+        "Isolation": {"definition": "Where are tenant boundaries enforced?", "content": {"diagram": "boundary"}},
+        "Shared resources": {"definition": "How are tenants isolated when they share resources?", "content": {"table": ["Resource", "Isolation"]}},
+        "Tenant lifecycle": {"definition": "How are tenants created, changed and removed?", "content": {"any": ["procedure", {"diagram": "state"}]}},
+        "Cross-tenant operations": {"definition": "Which controls govern privileged operations across tenants, and what evidence shows they work?", "content": {"table": ["Operation", "Control", "Evidence"]}}
+      }
+    },
+    {
+      "path": "engineering/architecture/Quality Attributes and Risks.md",
+      "title": "Quality Attributes and Risks",
+      "owner": "Engineering",
+      "definition": "Defines quality goals, trade-offs, and measurable responses.",
+      "applies": "Quality commitments",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "arc42 template overview", "note": "The outline combines arc42’s quality requirements, quality scenarios and risks. The kit links each trade-off to a decision and asks for a measurable response to each stimulus."},
+      "sections": {
+        "Drivers": {"definition": "Which qualities have the greatest influence on design decisions?", "content": "list"},
+        "Quality scenarios": {"definition": "What measurable response is expected under representative conditions?", "content": {"table": ["Stimulus", "Response", "Measure"]}},
+        "Trade-offs": {"definition": "Which decisions balance competing qualities?", "content": "reference"},
+        "Risks": {"definition": "What risks remain, what could happen, and how are they mitigated?", "content": {"table": ["Risk", "Consequence", "Mitigation"]}}
+      }
+    },
+    {
+      "path": "engineering/architecture/decisions/Architecture Decision Record (ADR) - *.md",
+      "title": "Architecture Decision Record (ADR)",
+      "owner": "Engineering",
+      "definition": "Records a consequential design decision and its rationale.",
+      "applies": "Each consequential decision",
+      "reference": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+      "structure_source": {"title": "Michael Nygard’s ADR format", "note": "Adapted from Michael Nygard’s Status, Context, Decision and Consequences. Docs4Context adds the optional Related decisions section for links to other records."},
+      "sections": {
+        "Status": {"definition": "What is the current status of this decision?", "content": {"enum": ["accepted", "superseded", "deprecated", "proposed"]}},
+        "Context": {"definition": "What circumstances require a decision?", "content": "prose"},
+        "Decision": {"definition": "Which approach was chosen?", "content": "prose"},
+        "Consequences": {"definition": "What benefits, costs and obligations follow from the decision?", "content": {"any": ["list", "prose"]}},
+        "Related decisions": {"definition": "Which recorded decisions are relevant here?", "content": "reference", "optional": true}
+      }
+    },
+    {
+      "path": "engineering/architecture/Domain Model.md",
+      "title": "Domain Model",
+      "owner": "Engineering",
+      "definition": "Explains domain concepts, their responsibilities, relationships and invariants.",
+      "applies": "Business behavior depends on distinct concepts with shared rules",
+      "reference": "https://www.omg.org/spec/UML/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/engineering/architecture/Domain Model.md", "note": "Docs4Context connects each concept’s responsibility to a business invariant and the mechanism that enforces it. The optional class diagram expresses relationships among those concepts."},
+      "sections": {
+        "Domain concepts and responsibilities": {"definition": "What decisions does each domain concept own, and where does responsibility pass to another concept?", "content": {"table": ["Concept", "Responsibility"]}},
+        "Unified Modeling Language (UML) class diagram": {
+          "structure_source": {"title": "OMG UML specification", "url": "https://www.omg.org/spec/UML/2.5.1/", "note": "UML supplies associations and multiplicities. The kit asks authors to use them to explain one business rule."},
+          "definition": "Which associations and multiplicities among a bounded set of concepts explain the domain rule?", "content": {"diagram": "class"}, "optional": true
+        },
+        "Business invariants": {"definition": "What must remain true across operations, and which contract, storage constraint or test enforces each rule?", "content": {"table": ["Invariant", "Enforcement"]}}
+      }
+    },
+    {
+      "path": "data/Database Design.md",
+      "title": "Database Design",
+      "owner": "Data & Analytics",
+      "definition": "Describes stored entities, their relationships, and integrity constraints.",
+      "applies": "Persistent structured data",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/data/Database Design.md", "note": "Docs4Context puts a model of the stored data alongside ownership, integrity rules, access patterns and links to the actual schema so readers can check the design against implementation."},
+      "sections": {
+        "Entity–relationship diagram (ERD) or document schema": {"definition": "How are relational entities connected, or how are records typed in another kind of store?", "content": "data-model"},
+        "Storage": {"definition": "What is each store for, and who owns it?", "content": {"table": ["Store", "Purpose", "Owner"]}},
+        "Integrity": {
+          "structure_source": {"title": "PostgreSQL constraints", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html", "note": "PostgreSQL illustrates the keys, uniqueness and referential constraints this section asks authors to identify in their own store."},
+          "definition": "Which keys, uniqueness rules and consistency constraints apply? Which writes share a transaction, and what do concurrent writers observe?", "content": {"table": ["Key", "Constraint"]}
+        },
+        "Access patterns": {"definition": "How does the physical design support important queries?", "content": {"table": ["Query", "Physical design"]}},
+        "Schema and migrations": {"definition": "Where are the authoritative schema and migrations?", "content": "reference"}
+      }
+    },
+    {
+      "path": "data/Data Dictionary.md",
+      "title": "Data Dictionary",
+      "owner": "Data & Analytics",
+      "definition": "Defines the fields and values shared by data producers and consumers.",
+      "applies": "Shared field definitions",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/data/Data Dictionary.md", "note": "Docs4Context separates dataset ownership from field meanings, allowed values and derivations so a data consumer can interpret a value without reading the producer’s code."},
+      "sections": {
+        "Datasets": {"definition": "Which datasets exist, and who owns them?", "content": {"table": ["Dataset", "Owner"]}},
+        "Fields": {"definition": "What does each field mean, what are its type and unit, and can it be null?", "content": {"any": [{"table": ["Field", "Meaning", "Type", "Unit", "Nullable"]}, "reference"]}},
+        "Enumerations": {"definition": "What does each enumerated value mean?", "content": {"table": ["Value", "Meaning"]}},
+        "Derivations": {"definition": "How are calculated field values derived?", "content": "example", "optional": true}
+      }
+    },
+    {
+      "path": "data/Data Lifecycle.md",
+      "title": "Data Lifecycle",
+      "owner": "Data & Analytics",
+      "definition": "Traces data from collection through processing, retention, and deletion.",
+      "applies": "Collection, processing or transfers",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/data/Data Lifecycle.md", "note": "Docs4Context follows data across boundaries from collection to deletion. It asks authors to account for retained copies and exceptions alongside the main processing path."},
+      "sections": {
+        "Sources and destinations": {"definition": "Where is information collected and stored, and which boundaries does it cross?", "content": {"diagram": "data-flow"}},
+        "Processing": {"definition": "What is each processing stage for, and who owns it?", "content": {"table": ["Stage", "Purpose", "Owner"]}},
+        "Retention and deletion": {"definition": "What triggers retention or deletion, after how long, and with what action?", "content": {"table": ["Trigger", "Period", "Action"]}},
+        "Export": {"definition": "How can data be exported?", "content": {"any": ["procedure", "reference"]}, "optional": true},
+        "Copies and exceptions": {"definition": "How are copies and exceptions to retention rules handled?", "content": {"table": ["Copy", "Handling"]}}
+      }
+    },
+    {
+      "path": "engineering/interfaces/Application Programming Interface (API) Specification.md",
+      "title": "Application Programming Interface (API) Specification",
+      "owner": "Engineering",
+      "definition": "Specifies a synchronous service API and its consumer contract.",
+      "applies": "Synchronous APIs",
+      "reference": "https://spec.openapis.org/oas/latest.html",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/interfaces/Application Programming Interface (API) Specification.md", "note": "Docs4Context puts the machine-readable contract alongside its consumers, failure responses, compatibility promises and a worked interaction so a client developer can use the contract."},
+      "sections": {
+        "Consumers and access": {"definition": "Who consumes the API, and how do they authenticate?", "content": {"table": ["Consumer", "Authentication"]}},
+        "Application programming interface (API) contract": {
+          "structure_source": {"title": "OpenAPI Specification", "url": "https://spec.openapis.org/oas/latest.html", "note": "OpenAPI defines the HTTP API description format accepted here. The kit also accepts a link to a supported contract."},
+          "definition": "Where is the machine-readable API contract?", "content": "api-contract"
+        },
+        "Errors and limits": {"definition": "Which response does the API return for each failure condition or usage limit?", "content": {"table": ["Condition", "Response"]}},
+        "Compatibility": {"definition": "What compatibility guarantees do clients receive?", "content": "list"},
+        "Worked interaction": {"definition": "What do a representative request and its response look like?", "content": "example"},
+        "Request sequence": {"definition": "How does a critical interaction cross the boundary between the client and the service?", "content": {"diagram": "sequence"}}
+      }
+    },
+    {
+      "path": "engineering/interfaces/Events and Messaging.md",
+      "title": "Events and Messaging",
+      "owner": "Engineering",
+      "definition": "Specifies events, queues, or webhooks and their delivery guarantees.",
+      "applies": "Events, queues or webhooks",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/interfaces/Events and Messaging.md", "note": "Docs4Context follows a message from producer to consumer, then asks what delivery promises hold and how to recover a failed delivery."},
+      "sections": {
+        "Producers and consumers": {"definition": "Who produces and consumes each message, and in what order are messages delivered?", "content": {"diagram": "sequence"}},
+        "Channels and messages": {
+          "structure_source": {"title": "AsyncAPI document", "url": "https://www.asyncapi.com/docs/concepts/asyncapi-document", "note": "AsyncAPI supplies a model for describing channels and messages. The kit asks for a reference to the authoritative definitions."},
+          "definition": "Where are the authoritative channel and message definitions?", "content": "reference"
+        },
+        "Delivery guarantees": {"definition": "What guarantees apply to ordering, duplication and delivery?", "content": {"table": ["Property", "Guarantee"]}},
+        "Payloads": {"definition": "What does a representative message payload look like?", "content": "example"},
+        "Replay and failures": {"definition": "How can a failed delivery be recovered or replayed?", "content": "procedure"}
+      }
+    },
+    {
+      "path": "engineering/interfaces/External Integrations.md",
+      "title": "External Integrations",
+      "owner": "Engineering",
+      "definition": "Documents external dependencies, exchanged data, and failure behavior.",
+      "applies": "External dependencies",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/interfaces/External Integrations.md", "note": "Docs4Context groups each outside dependency with the data it receives, its authentication mechanism, its contract and the customer impact of an outage."},
+      "sections": {
+        "Dependencies": {"definition": "Which external providers are used, for what purpose, and who owns each relationship?", "content": {"table": ["Provider", "Purpose", "Owner"]}},
+        "Data exchanged": {"definition": "What information is exchanged in each direction?", "content": {"table": ["Data", "Direction"]}},
+        "Authentication": {"definition": "How does each integration authenticate, and where are its credentials referenced?", "content": {"table": ["Mechanism", "Reference"]}},
+        "Degraded behavior": {"definition": "How does each dependency failure affect customers?", "content": {"table": ["Dependency", "Customer impact"]}},
+        "Contracts": {"definition": "Which interfaces and terms govern the integration?", "content": "reference"}
+      }
+    },
+    {
+      "path": "engineering/interfaces/Command-Line Interface (CLI) or Module Contract.md",
+      "title": "Command-Line Interface (CLI) or Module Contract",
+      "owner": "Engineering",
+      "definition": "Specifies public commands or module entry points, inputs, outputs, and errors.",
+      "applies": "Commands, modules or SDKs",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/interfaces/Command-Line Interface (CLI) or Module Contract.md", "note": "Docs4Context designed one outline for commands and callable modules. Readers can trace an entry point from accepted inputs to effects, errors and a runnable example."},
+      "sections": {
+        "Entry points": {"definition": "Which entry points can callers use, and what does each do?", "content": {"table": ["Entry point", "Purpose"]}},
+        "Inputs": {"definition": "What inputs are accepted, with which types, defaults and constraints?", "content": {"any": [{"table": ["Input", "Type", "Default", "Constraint"]}, "reference"]}},
+        "Outputs and effects": {"definition": "What values are returned, and what side effects can callers observe?", "content": {"table": ["Output", "Effect"]}},
+        "Usage": {"definition": "What does a representative invocation look like, and what result should it produce?", "content": "example"},
+        "Errors and compatibility": {"definition": "Which errors and exit behaviors can callers observe, and what compatibility can they expect?", "content": {"table": ["Condition", "Result"]}}
+      }
+    },
+    {
+      "path": "data/Event Tracking Plan.md",
+      "title": "Event Tracking Plan",
+      "owner": "Data & Analytics",
+      "definition": "Defines tracked events, derived metrics, and their lineage.",
+      "applies": "Derived metrics or tracked events",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/data/Event Tracking Plan.md", "note": "Docs4Context traces an emitted event through metric calculation and quality checks to the dashboard that uses it."},
+      "sections": {
+        "Events": {"definition": "What triggers each event, and which properties are recorded?", "content": {"table": ["Event", "Trigger", "Properties"]}},
+        "Metrics": {"definition": "How is each metric calculated, over which window, and with which exclusions?", "content": {"table": ["Metric", "Formula", "Window", "Exclusions"]}},
+        "Data lineage": {"definition": "How does a source event become the reported metric through identity resolution, deduplication, transformation and aggregation? Where is the transformation defined?", "content": {"any": [{"diagram": "data-flow"}, "reference"]}},
+        "Quality checks": {"definition": "Which thresholds apply to data quality checks, and who owns them?", "content": {"table": ["Check", "Threshold", "Owner"]}},
+        "Dashboards": {"definition": "Which reports help readers interpret the measures?", "content": "reference"}
+      }
+    },
+    {
+      "path": "security/Identity and Access Management (IAM).md",
+      "title": "Identity and Access Management (IAM)",
+      "owner": "Security",
+      "definition": "Documents application principals, permissions, and access provisioning.",
+      "applies": "Human or machine permissions",
+      "reference": "https://www.nist.gov/cyberframework",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/security/Identity and Access Management (IAM).md", "note": "Docs4Context organized this page around the life of an identity, from authentication and permission checks to revocation and emergency access."},
+      "sections": {
+        "Principals": {"definition": "Who needs an identity, and which provider supplies it?", "content": {"table": ["Principal", "Identity provider"]}},
+        "Authentication (AuthN)": {"definition": "How is identity verified across the participants in the exchange?", "content": {"diagram": "sequence"}},
+        "Authorization (AuthZ) and permissions": {"definition": "Which actions can each actor perform on a resource?", "content": {"table": ["Actor", "Resource", "Action"]}},
+        "Provisioning and revocation": {"definition": "How is access granted and revoked?", "content": "procedure"},
+        "Emergency access": {"definition": "How is emergency access obtained and controlled?", "content": {"any": ["reference", "procedure"]}, "optional": true}
+      }
+    },
+    {
+      "path": "security/Threat Model.md",
+      "title": "Threat Model",
+      "owner": "Security",
+      "definition": "Identifies assets, trust boundaries, threats, and mitigations.",
+      "applies": "Assets and trust boundaries",
+      "reference": "https://owasp.org/www-community/Threat_Modeling",
+      "structure_source": {"title": "OWASP threat modeling", "note": "OWASP’s threat-modeling questions guide the sequence from system modeling to threats, mitigations and verification. The kit adds a place for an owner to record residual risk."},
+      "sections": {
+        "Assets and assumptions": {"definition": "Which assets need protection, and what assumptions govern their use?", "content": {"table": ["Asset", "Assumption"]}},
+        "Data flow diagram (DFD) and trust boundaries": {"definition": "What data crosses each trust boundary, who sends and receives it, and where are access or integrity checks performed?", "content": {"diagram": "boundary"}},
+        "Threats and mitigations": {"definition": "Which assets does each threat affect, and which controls mitigate it?", "content": {"table": ["Threat", "Asset", "Control"]}},
+        "Residual risks": {"definition": "Who owns the remaining risks, and how has each been addressed?", "content": {"table": ["Risk", "Owner", "Status"]}},
+        "Verification": {"definition": "What evidence demonstrates that the controls work?", "content": "reference"}
+      }
+    },
+    {
+      "path": "legal/Privacy and Controls.md",
+      "title": "Privacy and Controls",
+      "owner": "Legal & Privacy",
+      "definition": "Documents customer data handling and privacy or contractual controls.",
+      "applies": "Customer data or control commitments",
+      "reference": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/legal/Privacy and Controls.md", "note": "Docs4Context connects each data use to a commitment, an accountable control and evidence. The final sections cover third parties and requests that cross those boundaries."},
+      "sections": {
+        "Data classes and purposes": {"definition": "Which classes of data are processed, and why?", "content": {"table": ["Data class", "Purpose"]}},
+        "Commitments": {"definition": "Which commitments apply, what is their scope, and where are they recorded?", "content": {"table": ["Source", "Scope"]}},
+        "Controls": {"definition": "Who owns each control, and what evidence supports it?", "content": {"table": ["Control", "Owner", "Evidence"]}},
+        "Third parties and locations": {"definition": "Who processes the data, and where does processing take place?", "content": {"any": [{"table": ["Processor", "Location"]}, "reference"]}},
+        "Requests and exceptions": {"definition": "How are requests and exceptions handled?", "content": {"any": ["procedure", "reference"]}}
+      }
+    },
+    {
+      "path": "security/Secrets and Audit.md",
+      "title": "Secrets and Audit",
+      "owner": "Security",
+      "definition": "Documents credential handling and audit records for sensitive operations.",
+      "applies": "Credentials or sensitive actions",
+      "reference": "https://www.nist.gov/cyberframework",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/security/Secrets and Audit.md", "note": "Docs4Context pairs credential ownership and rotation with an audit trail so operators can explain who can revoke access and who can review its use."},
+      "sections": {
+        "Credential classes": {"definition": "Who owns each credential, and where is its storage location documented?", "content": {"table": ["Class", "Owner", "Storage reference"]}},
+        "Rotation and revocation": {"definition": "How are credentials replaced or invalidated?", "content": "procedure"},
+        "Audited actions": {"definition": "Which event records each audited action, and where is the event sent?", "content": {"table": ["Action", "Event", "Destination"]}},
+        "Audit access and retention": {"definition": "Who can read audit data, and how long is it retained?", "content": {"table": ["Control", "Policy"]}}
+      }
+    },
+    {
+      "path": "engineering/Development Guide.md",
+      "definition": "Explains how to prepare, run and verify the local development environment.",
+      "title": "Development Guide",
+      "owner": "Engineering",
+      "applies": "Every maintained code repository",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/Development Guide.md", "note": "Docs4Context follows a contributor’s first successful change through setup, verification and review. Troubleshooting pairs each observed symptom with a remedy."},
+      "sections": {
+        "Prerequisites": {"definition": "Which tools and versions are required for local development?", "content": {"table": ["Tool", "Version"]}},
+        "Layout": {"definition": "Where are the main components of the repository?", "content": "tree"},
+        "Setup": {"definition": "Which steps prepare a working development environment?", "content": "procedure"},
+        "Run and verify": {"definition": "Which command runs the project locally, and what result confirms it works? For a web application, which local URL should a contributor open and what should appear there?", "content": "example"},
+        "Troubleshooting": {"definition": "What causes each common symptom, and how can a contributor resolve it?", "content": {"table": ["Symptom", "Cause", "Remedy"]}},
+        "Change and review workflow": {"definition": "Who proposes, reviews, authorizes and integrates changes, and how do contributors verify completion?", "content": "prose", "optional": true}
+      }
+    },
+    {
+      "path": "engineering/Configuration Reference.md",
+      "title": "Configuration Reference",
+      "owner": "Engineering",
+      "definition": "Documents settings and how to apply and verify them.",
+      "applies": "Configurable behavior",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/Configuration Reference.md", "note": "Docs4Context starts with precedence because the same setting can have several sources. The remaining sections explain the winning value, its effect and how to verify a change."},
+      "sections": {
+        "Sources and precedence": {"definition": "In what order do configuration sources take effect?", "content": "procedure"},
+        "Settings": {"definition": "Which keys can be configured, and what are their defaults, scopes and effects?", "content": {"any": [{"table": ["Key", "Type", "Default", "Scope", "Effect"]}, "reference"]}},
+        "Feature flags": {"definition": "Which flags enable or disable behavior at runtime?", "content": {"table": ["Flag", "Behavior", "Owner"]}, "optional": true},
+        "Apply and verify": {"definition": "How are settings applied, and how can someone confirm the result?", "content": "procedure"}
+      }
+    },
+    {
+      "path": "engineering/Test Plan.md",
+      "definition": "Documents critical behaviors, risk coverage and how to run checks.",
+      "title": "Test Plan",
+      "owner": "Engineering",
+      "applies": "Every maintained product or component",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/Test Plan.md", "note": "Docs4Context starts with potential failures, maps them to tests and owners, and asks what a passing run leaves unverified."},
+      "sections": {
+        "Critical behaviors": {"definition": "Which behaviors create material risk if they fail?", "content": {"table": ["Behavior", "Risk"]}},
+        "Coverage": {"definition": "Which reproducible check covers each material risk, what result is expected, where is the evidence, and who owns it?", "content": {"table": ["Risk", "Test", "Owner", "Evidence"]}},
+        "Data and environments": {"definition": "Which environments and data are used for verification?", "content": "reference"},
+        "Running checks": {"definition": "How are checks run, and how should their results be interpreted?", "content": "example"},
+        "Coverage gaps": {"definition": "Which important behaviors still lack coverage?", "content": "list"},
+        "Operational Acceptance Testing (OAT)": {
+          "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/engineering/Test Plan.md#operational-acceptance-testing-oat", "note": "Docs4Context added this optional table to make the trigger, verifier, pass condition and retained evidence explicit."},
+          "definition": "What triggers operational acceptance testing, where does it run, what counts as a pass, who verifies it, and what evidence is retained?", "content": {"table": ["Trigger", "Environment", "Pass condition", "Verifier", "Evidence"]}, "optional": true
+        }
+      }
+    },
+    {
+      "path": "platform/Release and Rollback.md",
+      "title": "Release and Rollback",
+      "owner": "Platform & Reliability",
+      "definition": "Describes how to package, verify, distribute, and recover a release.",
+      "applies": "Published or deployed artifacts",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Release and Rollback.md", "note": "Docs4Context follows one release artifact from its origin through deployment, verification, compatibility checks and recovery."},
+      "sections": {
+        "Artifacts and provenance": {"definition": "Which artifacts are released, and how can their origins be traced?", "content": {"table": ["Artifact", "Source", "Version"]}},
+        "Pipeline": {"definition": "What stages does a release pass through, and what lets it proceed?", "content": {"diagram": "activity"}},
+        "Release and verification": {"definition": "What are the deployment steps, and how does the operator know each step succeeded?", "content": "procedure"},
+        "Migration and compatibility": {"definition": "Which compatibility constraints apply, and what migration steps are required?", "content": {"any": ["reference", {"table": ["Change", "Compatible versions"]}]}, "optional": true},
+        "Recovery": {"definition": "How can the operator restore a known working state?", "content": "procedure"}
+      }
+    },
+    {
+      "path": "engineering/Release Notes.md",
+      "title": "Release Notes",
+      "owner": "Engineering",
+      "definition": "Records user-visible changes and compatibility across versions.",
+      "applies": "Consumers track released behavior",
+      "reference": "https://keepachangelog.com/en/1.1.0/",
+      "structure_source": {"title": "Keep a Changelog", "note": "Keep a Changelog informs the dated release entries and grouping of user-visible changes. The kit adds space for migration guidance and a supported-versions table."},
+      "sections": {
+        "Releases": {"definition": "Which revisions have been released, and where is the release record?", "content": {"any": ["list", "reference"]}},
+        "User-visible changes": {"definition": "Which changes can consumers observe?", "content": "list"},
+        "Breaking changes": {"definition": "Which changes require existing consumers to adapt?", "content": "list", "optional": true},
+        "Supported versions": {"definition": "Which versions receive support?", "content": {"table": ["Version", "Support"]}}
+      }
+    },
+    {
+      "path": "platform/Service Catalog.md",
+      "title": "Service Catalog",
+      "owner": "Platform & Reliability",
+      "definition": "Defines service ownership, objectives, and support commitments.",
+      "applies": "Operated service or support commitments",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Service Catalog.md", "note": "Docs4Context connects each critical function to its owner, service objectives, customer commitments and support coverage so a caller knows who can respond."},
+      "sections": {
+        "Ownership": {"definition": "Who handles each escalation, and how can they be reached?", "content": {"table": ["Role", "Escalation route"]}},
+        "Critical functions": {"definition": "Which functions are essential, and who owns them?", "content": "list"},
+        "Objectives": {"definition": "Which indicators measure service levels, against which targets and over what windows?", "content": {"table": ["Indicator", "Formula", "Target", "Window"]}},
+        "Customer commitments": {"definition": "Which terms govern the service commitments?", "content": "reference"},
+        "Support coverage": {"definition": "What does support cover, and when is it available?", "content": {"table": ["Service", "Coverage"]}}
+      }
+    },
+    {
+      "path": "platform/Observability.md",
+      "title": "Observability",
+      "owner": "Platform & Reliability",
+      "definition": "Documents service monitoring signals, alerts, and dashboards.",
+      "applies": "Running workloads or monitored jobs",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Observability.md", "note": "Docs4Context starts with the question a health signal answers and connects actionable alerts to owners and runbooks. The final section records what operators cannot observe."},
+      "sections": {
+        "Health signals": {"definition": "Which signals indicate service health, and where are they measured?", "content": {"table": ["Signal", "Meaning", "Source"]}},
+        "Dashboards, logs and traces": {"definition": "Where can an operator find the evidence needed to diagnose service health?", "content": "reference"},
+        "Alerts": {"definition": "What triggers each alert, who is affected, who owns it, and how should they respond?", "content": {"table": ["Condition", "Impact", "Owner", "Runbook"]}},
+        "Blind spots": {"definition": "Which material conditions could monitoring miss?", "content": "list"}
+      }
+    },
+    {
+      "path": "platform/runbooks/Operator Runbook - *.md",
+      "title": "Operator Runbook",
+      "owner": "Platform & Reliability",
+      "definition": "Gives an operator a repeatable procedure for a recurring or urgent operation.",
+      "applies": "Each recurring or time-sensitive operation",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/runbooks/Operator Runbook - Booking reconciliation.md", "note": "Docs4Context organizes a procedure around the operator’s decisions about when to start, stop, recover, declare success or escalate."},
+      "sections": {
+        "Triggers": {"definition": "Which observations warrant running this procedure?", "content": "list"},
+        "Prerequisites": {"definition": "What conditions and access are required before starting?", "content": "list"},
+        "Procedure": {"definition": "What should the operator do in order, and what should they observe at each step?", "content": "procedure"},
+        "Stop or rollback": {"definition": "When should the operator stop, reverse an action or escalate?", "content": {"table": ["Observation", "Action"]}},
+        "Success": {"definition": "How can the operator confirm recovery?", "content": "list"},
+        "Escalation": {"definition": "Who takes over, and how can the operator reach them?", "content": {"table": ["Role", "Route"]}},
+        "Escalation decisions": {"definition": "Which observations call for recovery, rollback or escalation?", "content": {"diagram": "decision-tree"}}
+      }
+    },
+    {
+      "path": "platform/Incident Response.md",
+      "title": "Incident Response",
+      "owner": "Platform & Reliability",
+      "definition": "Defines the response to incidents affecting customers of a service.",
+      "applies": "Customer-impacting incidents",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Google SRE Workbook on incident response", "url": "https://sre.google/workbook/incident-response/", "note": "Google’s incident response practice informs the roles and coordination during an incident. Docs4Context adds a severity matrix, customer updates and a handoff to review."},
+      "sections": {
+        "Severity": {"definition": "How does observed customer impact determine incident severity?", "content": {"table": ["Impact", "Severity"]}},
+        "Roles and communication": {"definition": "Who handles each response role, and which channels do they use?", "content": {"table": ["Role", "Channel"]}},
+        "Response lifecycle": {"definition": "How is an incident detected, addressed and resolved?", "content": "procedure"},
+        "Customer updates": {"definition": "When and how do customers receive updates?", "content": "example"},
+        "Review": {"definition": "Where is the post-incident review process or record?", "content": "reference"}
+      }
+    },
+    {
+      "path": "platform/Backup and Recovery Plan.md",
+      "title": "Backup and Recovery Plan",
+      "owner": "Platform & Reliability",
+      "definition": "Defines backup and restoration procedures for owned state or services.",
+      "applies": "Owned state or recoverable service",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Backup and Recovery Plan.md", "note": "Docs4Context ties each recovery objective to a backup, a restore procedure, an integrity check and evidence from the last exercise."},
+      "sections": {
+        "Recovery time objective (RTO) and recovery point objective (RPO)": {"definition": "What are the recovery time and recovery point targets?", "content": {"table": ["Service", "RTO", "RPO"]}},
+        "Backups": {"definition": "What is backed up, how often, and for how long?", "content": {"table": ["Asset", "Frequency", "Retention"]}},
+        "Restore and failover": {"definition": "How is service restored or failed over?", "content": {"any": ["procedure", "reference"]}},
+        "Integrity": {"definition": "Which checks establish integrity after recovery?", "content": "list"},
+        "Last exercise": {"definition": "What did the latest exercise demonstrate, and what evidence is still missing?", "content": "prose"}
+      }
+    },
+    {
+      "path": "platform/Capacity and Cost.md",
+      "title": "Capacity and Cost",
+      "owner": "Platform & Reliability",
+      "definition": "Documents capacity limits, scaling decisions, and operating costs.",
+      "applies": "Load growth or usage costs",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Capacity and Cost.md", "note": "Docs4Context relates workload and cost drivers to bottlenecks and scaling decisions. Authors link the measurements that support their limits."},
+      "sections": {
+        "Drivers": {"definition": "Which measurable factors drive the cost of each workload?", "content": {"table": ["Workload", "Unit", "Cost driver"]}},
+        "Bottlenecks": {"definition": "What resource ceilings apply, and how would reaching them affect customers?", "content": {"table": ["Limit", "Effect"]}},
+        "Scaling": {"definition": "What triggers scaling, which actions follow, and what limits apply?", "content": {"table": ["Trigger", "Action", "Ceiling"]}},
+        "Capacity evidence": {"definition": "Which measurements support the capacity assumptions?", "content": "reference"}
+      }
+    },
+    {
+      "path": "product/Product Strategy.md",
+      "title": "Product Strategy",
+      "owner": "Product",
+      "definition": "Documents product strategy for product leadership choosing customers and investments.",
+      "applies": "Product leadership choosing customers and investments",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/product/Product Strategy.md", "note": "Docs4Context asks for a target customer, an explicit choice about what to leave out and the evidence that would justify continuing the strategy."},
+      "sections": {
+        "Target customer and problem": {"definition": "Which customer segment and problem take priority?", "content": "prose"},
+        "Choices and exclusions": {"definition": "What distinctive investment is the team making, and which work is deferred?", "content": "prose"},
+        "Success and evidence": {"definition": "Which outcome can be tested, and what evidence supports it?", "content": "reference"}
+      }
+    },
+    {
+      "path": "product/prds/Product Requirements Document (PRD) - *.md",
+      "title": "Product Requirements Document (PRD)",
+      "owner": "Product",
+      "definition": "Documents product requirements document (prd) for product teams proposing a material capability.",
+      "applies": "Product teams proposing a material capability",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Atlassian’s PRD guidance", "note": "Atlassian’s guidance informs the objectives, user stories, requirements and success measures. Docs4Context makes room for workflow diagrams, edge cases and rollout questions."},
+      "sections": {
+        "Problem and opportunity": {"definition": "Who experiences the problem, and what evidence shows its impact?", "content": "prose"},
+        "Goals and non-goals": {"definition": "What outcome is intended, and where does the work stop?", "content": "prose"},
+        "Users and stories": {"definition": "Who are the actors, what do they want to accomplish, and what result can they observe?", "content": {"table": ["Actor", "Story", "Acceptance"]}},
+        "Actor-to-goal diagram": {
+          "structure_source": {"title": "OMG UML specification", "url": "https://www.omg.org/spec/UML/2.5.1/", "note": "The actors and goals draw on UML use cases. The kit uses a Mermaid subgraph to show the system boundary."},
+          "definition": "Which goals sit inside the system boundary, and which outside actors can achieve each one? The Mermaid subgraph marks the boundary.", "content": {"diagram": "actor-goal"}, "optional": true
+        },
+        "User workflow": {"definition": "Which path should the user take, and where do they make decisions?", "content": {"diagram": "activity"}},
+        "Lifecycle": {"definition": "Which states and transitions are valid for the affected entity?", "content": {"diagram": "state"}, "optional": true},
+        "Requirements and edge cases": {"definition": "What functional behavior, quality constraints and failure outcomes are required?", "content": {"table": ["Condition", "Required outcome"]}},
+        "Success metrics": {"definition": "What are the baseline, target and observation window for the change?", "content": {"table": ["Metric", "Baseline", "Target", "Window"]}},
+        "Rollout and open questions": {"definition": "Which dependencies, release gates and decisions still need attention?", "content": "prose"}
+      }
+    },
+    {
+      "path": "product/Product Roadmap.md",
+      "title": "Product Roadmap",
+      "owner": "Product",
+      "definition": "Documents product roadmap for product sequencing investments across horizons.",
+      "applies": "Product sequencing investments across horizons",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/product/Product Roadmap.md", "note": "Docs4Context groups outcomes by theme and records delivery status and dependencies so readers can distinguish a commitment from an investigation."},
+      "sections": {
+        "Themes": {"definition": "Which outcomes drive the current roadmap?", "content": "prose"},
+        "Outcomes and delivery status": {"definition": "Who owns each outcome, is it shipped, committed or under investigation, and what dependency or evidence could change its status?", "content": {"table": ["Outcome", "Owner", "Delivery status", "Dependency"]}},
+        "Dependencies": {"definition": "Which cross-team decisions could change the sequence of work?", "content": "prose"}
+      }
+    },
+    {
+      "path": "product/release-plans/Release Plan - *.md",
+      "title": "Release Plan",
+      "owner": "Product",
+      "definition": "Documents release plan for product coordinating a customer release.",
+      "applies": "Product coordinating a customer release",
+      "reference": "https://www.atlassian.com/agile/product-management/requirements",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/product/release-plans/Release Plan - Refund visibility.md", "note": "Docs4Context connects the intended audience and scope to delivery milestones, release gates and a recovery decision."},
+      "sections": {
+        "Scope and audience": {"definition": "What is included in this release, and which customers are eligible?", "content": "prose"},
+        "Milestones": {"definition": "What are the delivery milestones, and how do they depend on one another?", "content": {"diagram": "schedule"}},
+        "Gates and recovery": {"definition": "Who decides whether to expand, pause or roll back?", "content": {"table": ["Gate", "Owner", "Criterion"]}}
+      }
+    },
+    {
+      "path": "design/research-plans/User Experience (UX) Research Plan - *.md",
+      "title": "User Experience (UX) Research Plan",
+      "owner": "Design & Research",
+      "definition": "Documents ux research plan for researchers planning a study.",
+      "applies": "Researchers planning a study",
+      "reference": "https://handbook.gitlab.com/handbook/product/ux/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/design/research-plans/User Experience (UX) Research Plan - Refund visibility.md", "note": "Docs4Context works backward from the research objective to participant selection, the discussion guide and how the team will analyze the answers."},
+      "sections": {
+        "Objectives": {"definition": "Which decision should this study inform?", "content": "prose"},
+        "Recruitment and method": {"definition": "Who participates, what tasks do they perform, and how are they observed?", "content": "prose"},
+        "Discussion guide": {"definition": "Which prompts does the moderator use, and in what order?", "content": "procedure"},
+        "Analysis": {"definition": "How will the evidence be interpreted?", "content": "prose"}
+      }
+    },
+    {
+      "path": "design/research-reports/User Experience (UX) Research Report - *.md",
+      "title": "User Experience (UX) Research Report",
+      "owner": "Design & Research",
+      "definition": "Documents ux research report for researchers reporting a completed study.",
+      "applies": "Researchers reporting a completed study",
+      "reference": "https://handbook.gitlab.com/handbook/product/ux/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/design/research-reports/User Experience (UX) Research Report - Refund visibility.md", "note": "Docs4Context links a research question to observations, maps and recommendations so a reader can trace a proposed change back to the study."},
+      "sections": {
+        "Research question and method": {"definition": "Which decision did the study address, how was it designed, and what limits does the sample impose?", "content": "prose"},
+        "Findings": {"definition": "What evidence supports each observed finding?", "content": {"table": ["Observation", "Evidence", "Implication"]}},
+        "Journey": {
+          "structure_source": {"title": "Journey Mapping 101", "url": "https://www.nngroup.com/articles/journey-mapping-101/", "note": "Nielsen Norman Group’s journey map relates an actor to phases of a scenario. The kit asks for the stages and participants observed in the study."},
+          "definition": "Which stages and participants were observed?", "content": {"diagram": "journey"}
+        },
+        "Empathy map": {
+          "structure_source": {"title": "Nielsen Norman Group on empathy mapping", "url": "https://www.nngroup.com/articles/empathy-mapping/", "note": "The empathy map distinguishes what a participant says and does from what the researcher infers. The kit captures the evidence in a table."},
+          "definition": "What did participants say and do, and which feelings or beliefs are inferred?", "content": {"table": ["Dimension", "Study note"]}
+        },
+        "Recommendations and artifact": {"definition": "Which decision does the design evidence support, and where can a reader inspect it?", "content": "reference"}
+      }
+    },
+    {
+      "path": "design/personas/User Persona - *.md",
+      "title": "User Persona",
+      "owner": "Design & Research",
+      "definition": "Documents user persona for designers defining a research-backed user profile.",
+      "applies": "Designers defining a research-backed user profile",
+      "reference": "https://handbook.gitlab.com/handbook/product/ux/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/design/personas/User Persona - Disrupted guest.md", "note": "Docs4Context pairs goals and observed behavior with an evidence section so readers can judge where the persona applies."},
+      "sections": {
+        "Context and goals": {"definition": "What is this person’s role, what is their environment, and what job are they trying to do?", "content": "prose"},
+        "Behaviors and pain points": {"definition": "What behavior and barriers were observed?", "content": "list"},
+        "Evidence and limitations": {"definition": "Which research supports this profile, and what remains uncertain?", "content": "reference"}
+      }
+    },
+    {
+      "path": "design/Design System.md",
+      "title": "Design System",
+      "owner": "Design & Research",
+      "definition": "Documents design system for designers maintaining shared interface conventions.",
+      "applies": "Designers maintaining shared interface conventions",
+      "reference": "https://handbook.gitlab.com/handbook/product/ux/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/design/Design System.md", "note": "Docs4Context groups reusable foundations and component states with usage examples and writing guidance so authors can apply a design decision consistently."},
+      "sections": {
+        "Foundations": {"definition": "Which visual and interaction principles apply across designs?", "content": "prose"},
+        "Components and states": {"definition": "Which components can be reused, and how do they behave across states?", "content": {"table": ["Component", "State", "Behavior"]}},
+        "Usage and examples": {"definition": "Where is the authoritative component example or design artifact?", "content": "reference"},
+        "Content and localization guidelines": {"definition": "Which terms are used, who owns translation, and how does behavior vary by locale or when content is missing?", "content": "prose", "optional": true}
+      }
+    },
+    {
+      "path": "design/accessibility-audits/Accessibility Audit - *.md",
+      "title": "Accessibility Audit",
+      "owner": "Design & Research",
+      "definition": "Documents accessibility audit for designers reviewing accessibility evidence.",
+      "applies": "Designers reviewing accessibility evidence",
+      "reference": "https://www.w3.org/WAI/test-evaluate/",
+      "structure_source": {"title": "W3C WAI evaluation guidance", "note": "W3C WAI’s evaluation guidance informs the scope, method and reporting of findings. The kit pairs each remediation with a retest."},
+      "sections": {
+        "Scope and method": {"definition": "Which user tasks were assessed, in what environment, and by what method?", "content": "prose"},
+        "Findings": {"definition": "What barriers were observed, who was affected, and how severe were they?", "content": {"table": ["Finding", "Impact", "Priority"]}},
+        "Remediation and retest": {"definition": "Who owns each correction, and how will it be verified?", "content": "prose"}
+      }
+    },
+    {
+      "path": "engineering/rfcs/Request for Comments (RFC) - *.md",
+      "title": "Request for Comments (RFC)",
+      "owner": "Engineering",
+      "definition": "Documents request for comments (rfc) for engineers seeking feedback on a proposed change.",
+      "applies": "Engineers seeking feedback on a proposed change",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/engineering/rfcs/Request for Comments (RFC) - Refund receipts.md", "note": "Docs4Context asks reviewers to compare a proposal with its alternatives, inspect the before-and-after behavior and resolve open questions before recording a decision."},
+      "sections": {
+        "Context and proposal": {"definition": "What problem does the proposed change address, and when does review close?", "content": "prose"},
+        "Alternatives and trade-offs": {"definition": "Which alternatives are credible, and what consequences follow from each?", "content": {"table": ["Option", "Benefit", "Cost"]}},
+        "Before and after": {"definition": "How would the proposed change alter the current component or data flow?", "content": {"diagram": "activity"}},
+        "Open questions and decision": {"definition": "What feedback is requested, who owns the decision, and what was decided?", "content": "prose"}
+      }
+    },
+    {
+      "path": "engineering/technical-designs/Technical Design Document (TDD) - *.md",
+      "title": "Technical Design Document (TDD)",
+      "owner": "Engineering",
+      "definition": "Documents technical design document (tdd) for engineers designing an implementation.",
+      "applies": "Engineers designing an implementation",
+      "reference": "https://arc42.org/overview/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/engineering/technical-designs/Technical Design Document (TDD) - Refund receipts.md", "note": "Docs4Context follows a proposed change across interactions, data and interfaces, then asks how the team will verify and release it."},
+      "sections": {
+        "Context and scope": {"definition": "Which requirements and components does the design affect?", "content": "prose"},
+        "Interactions": {"definition": "What happens during the critical request or asynchronous exchange?", "content": {"diagram": "sequence"}},
+        "Data and interfaces": {"definition": "Which contracts are authoritative, and how will persisted data change?", "content": "reference"},
+        "Verification and rollout": {"definition": "Which checks verify the rollout, and what condition calls for reversing it?", "content": "procedure"}
+      }
+    },
+    {
+      "path": "platform/Service Level Objectives (SLOs).md",
+      "title": "Service Level Objectives (SLOs)",
+      "owner": "Platform & Reliability",
+      "definition": "Documents service level objectives (slos) for operators maintaining a service-level target.",
+      "applies": "Operators maintaining a service-level target",
+      "reference": "https://sre.google/workbook/table-of-contents/",
+      "structure_source": {"title": "Google SRE Workbook on implementing SLOs", "url": "https://sre.google/workbook/implementing-slos/", "note": "Google’s SLO guidance connects user experience to indicators, targets and error budgets. The kit puts review and response beside those definitions."},
+      "sections": {
+        "User journey and service level indicator (SLI)": {"definition": "Which user operation is critical, and how is success measured?", "content": "prose"},
+        "Service level objectives (SLOs) and error budget": {"definition": "What is the target, over what window, and how much failure is tolerable?", "content": {"table": ["Indicator", "Target", "Window", "Error budget"]}},
+        "Review and response": {"definition": "How does the team respond to sustained use of the error budget?", "content": "prose"}
+      }
+    },
+    {
+      "path": "platform/postmortems/Incident Postmortem - *.md",
+      "title": "Incident Postmortem",
+      "owner": "Platform & Reliability",
+      "definition": "Documents incident postmortem for responders reviewing a customer-impacting incident.",
+      "applies": "Responders reviewing a customer-impacting incident",
+      "reference": "https://sre.google/workbook/postmortem-culture/",
+      "structure_source": {"title": "Google SRE Workbook on postmortems", "note": "Google’s postmortem practice informs the impact summary, timeline, contributing factors and corrective actions. The kit groups response and lessons so a reviewer can trace actions back to the incident."},
+      "sections": {
+        "Summary and impact": {"definition": "How many customers were affected, for how long, and what symptoms did they observe?", "content": "prose"},
+        "Timeline": {"definition": "In what order did detection, mitigation and verified recovery occur?", "content": {"diagram": "timeline"}},
+        "Root cause analysis (RCA) and contributing factors": {"definition": "What evidence connects the fault to the customer impact?", "content": {"diagram": "causality"}},
+        "Response and lessons": {"definition": "Which response actions helped, and where did detection or coordination lag?", "content": "prose"},
+        "Corrective actions": {"definition": "Who owns each corrective action, when is it due, and how can completion be verified?", "content": {"table": ["Action", "Owner", "Due date", "Verification"]}}
+      }
+    },
+    {
+      "path": "data/Metrics Dictionary.md",
+      "title": "Metrics Dictionary",
+      "owner": "Data & Analytics",
+      "definition": "Documents metrics dictionary for analysts maintaining shared business definitions.",
+      "applies": "Analysts maintaining shared business definitions",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/data/Metrics Dictionary.md", "note": "Docs4Context puts the definition of each metric beside the exclusions and reconciliation rules that explain why two reports might differ."},
+      "sections": {
+        "Metric definitions": {"definition": "What is the grain, formula and owner of each measure?", "content": {"table": ["Metric", "Grain", "Definition", "Owner"]}},
+        "Exclusions and reconciliation": {"definition": "Which exclusions and checks matter when interpreting the measures?", "content": "prose"}
+      }
+    },
+    {
+      "path": "data/Dashboard Specification.md",
+      "title": "Dashboard Specification",
+      "owner": "Data & Analytics",
+      "definition": "Documents dashboard specification for analysts publishing a shared operational report.",
+      "applies": "Analysts publishing a shared operational report",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/data/Dashboard Specification.md", "note": "Docs4Context starts with the decision a viewer needs to make and connects each dashboard view to its inputs and their freshness."},
+      "sections": {
+        "Audience and decisions": {"definition": "Who uses the dashboard, and what decision does it support?", "content": "prose"},
+        "Views and filters": {"definition": "What does each view display, at what grain, and with which filters?", "content": {"table": ["View", "Grain", "Filter"]}},
+        "Source and freshness": {"definition": "Where does the data come from, when is it updated, and how are stale results detected?", "content": "reference"}
+      }
+    },
+    {
+      "path": "data/experiments/Experiment Report - *.md",
+      "title": "Experiment Report",
+      "owner": "Data & Analytics",
+      "definition": "Documents experiment report for analysts evaluating a product experiment.",
+      "applies": "Analysts evaluating a product experiment",
+      "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/data/experiments/Experiment Report - Host calendar pilot.md", "note": "Docs4Context separates the hypothesis and design from observed results so readers can inspect the evidence for the resulting decision."},
+      "sections": {
+        "Hypothesis and design": {"definition": "What intervention is being compared, against what, and at what unit of analysis?", "content": "prose"},
+        "Results": {"definition": "What were the sample sizes, measurement windows and observed outcomes?", "content": {"table": ["Status", "Baseline", "Follow-up"]}},
+        "Interpretation and decision": {"definition": "What conclusions does the evidence support, and which decision remains open?", "content": "prose"}
+      }
+    },
+    {
+      "path": "security/Information Security Policy.md",
+      "title": "Information Security Policy",
+      "owner": "Security",
+      "definition": "Documents information security policy for teams protecting information assets.",
+      "applies": "Teams protecting information assets",
+      "reference": "https://www.nist.gov/cyberframework",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/security/Information Security Policy.md", "note": "Docs4Context groups policy scope and assigned responsibilities with control requirements, then records how exceptions are reviewed."},
+      "sections": {
+        "Scope and responsibilities": {"definition": "Which assets are protected, and who is accountable for them?", "content": "prose"},
+        "Control requirements": {"definition": "Which requirements are enforceable, and what evidence demonstrates compliance?", "content": {"table": ["Asset", "Requirement", "Evidence"]}},
+        "Exceptions and review": {"definition": "Who approves exceptions, and when do they expire?", "content": "prose"}
+      }
+    },
+    {
+      "path": "security/Vulnerability Management Policy.md",
+      "title": "Vulnerability Management Policy",
+      "owner": "Security",
+      "definition": "Documents vulnerability management policy for security teams tracking software exposure.",
+      "applies": "Security teams tracking software exposure",
+      "reference": "https://www.nist.gov/cyberframework",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/security/Vulnerability Management Policy.md", "note": "Docs4Context follows a finding through triage, remediation and verification so the team can state what evidence permits closure."},
+      "sections": {
+        "Intake and triage": {"definition": "How are reports received and prioritized?", "content": "prose"},
+        "Remediation": {"definition": "Who owns the response at each risk level, and what response is expected?", "content": {"table": ["Impact", "Owner", "Initial action"]}},
+        "Verification and closure": {"definition": "What evidence is required before a finding can be closed?", "content": "prose"}
+      }
+    },
+    {
+      "path": "security/Incident Response Plan (IRP).md",
+      "title": "Incident Response Plan (IRP)",
+      "owner": "Security",
+      "definition": "Documents security incident response plan for security responders handling suspected compromise.",
+      "applies": "Security responders handling suspected compromise",
+      "reference": "https://www.nist.gov/cyberframework",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/security/Incident Response Plan (IRP).md", "note": "Docs4Context groups security incident decisions into activation, investigation and containment, then communication and review. The outline keeps role assignments close to the decisions they own."},
+      "sections": {
+        "Activation and roles": {"definition": "Which observations trigger a response, and who responds?", "content": "prose"},
+        "Containment and investigation": {"definition": "In what order should responders act and preserve evidence?", "content": "procedure"},
+        "Communications and review": {"definition": "Who approves actions, sends notifications and follows up?", "content": "prose"}
+      }
+    },
+    {
+      "path": "legal/dpias/Data Protection Impact Assessment (DPIA) - *.md",
+      "title": "Data Protection Impact Assessment (DPIA)",
+      "owner": "Legal & Privacy",
+      "definition": "Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.",
+      "applies": "Teams assessing privacy risks of a processing change",
+      "reference": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/data-protection-impact-assessments/",
+      "structure_source": {"title": "ICO guidance on DPIAs", "note": "The ICO assessment process informs the processing description, necessity assessment, risks, mitigations and consultation. Docs4Context also asks for a diagram of the data flows."},
+      "sections": {
+        "Processing and purpose": {"definition": "What processing is proposed, whose data is involved, and what benefit is intended?", "content": "prose"},
+        "Data flow diagram (DFD) and trust boundaries": {
+          "structure_source": {"title": "OWASP threat modeling", "url": "https://owasp.org/www-community/Threat_Modeling", "note": "The kit uses the data flows and trust boundaries familiar from OWASP threat modeling to show where personal data crosses a boundary."},
+          "definition": "Where does personal data flow, and where does responsibility change hands?", "content": {"diagram": "data-flow"}
+        },
+        "Necessity and alternatives": {"definition": "Why is the data needed, and what less intrusive alternatives were considered?", "content": "prose"},
+        "Risks and measures": {"definition": "Which privacy harms could occur, which controls address them, and what risks remain?", "content": {"table": ["Risk", "Measure", "Residual issue"]}},
+        "Consultation and outcome": {"definition": "Who participated in the review, which questions remain open, and what was decided?", "content": "prose"}
+      }
+    },
+    {
+      "path": "legal/Record of Processing Activities (RoPA).md",
+      "title": "Record of Processing Activities (RoPA)",
+      "owner": "Legal & Privacy",
+      "definition": "Documents record of processing activities for privacy owners maintaining a processing inventory.",
+      "applies": "Privacy owners maintaining a processing inventory",
+      "reference": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      "structure_source": {"title": "ICO guidance on documentation", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/documentation/what-do-we-need-to-document-under-article-30-of-the-gdpr/", "note": "The kit groups processing activities, recipients, transfers, retention and safeguards under three headings using the record-keeping topics in ICO guidance."},
+      "sections": {
+        "Processing activities": {"definition": "What is each processing activity for, whose data is involved, and which categories are processed?", "content": {"table": ["Activity", "Purpose", "People", "Data"]}},
+        "Recipients and transfers": {"definition": "Who receives the data, where does it go, and where is the transfer review documented?", "content": "reference"},
+        "Retention and safeguards": {"definition": "Which retention rules and controls protect each activity?", "content": "reference"}
+      }
+    },
+    {
+      "path": "legal/Data Processing Agreement (DPA).md",
+      "title": "Data Processing Agreement (DPA)",
+      "owner": "Legal & Privacy",
+      "definition": "Documents data processing agreement for legal documenting customer processing arrangements.",
+      "applies": "Legal documenting customer processing arrangements",
+      "reference": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      "structure_source": {"title": "ICO guidance on processor contracts", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/contracts-and-liabilities-between-controllers-and-processors-multi/what-needs-to-be-included-in-the-contract/", "note": "The kit draws on the ICO’s topics for processing instructions, assistance and end-of-contract provisions. Its final section points readers to the executed agreement."},
+      "sections": {
+        "Parties and instructions": {"definition": "Who are the parties, what are their processing roles, and which purposes are permitted?", "content": "prose"},
+        "Processing schedule": {"definition": "Which data categories, recipients and operational safeguards are covered?", "content": {"table": ["Data", "Purpose", "Safeguard"]}},
+        "Assistance and termination": {"definition": "How do the parties coordinate requests, incidents and deletion?", "content": "prose"},
+        "Executed agreement": {"definition": "Where can authorized readers find the signed instrument?", "content": "prose"}
+      }
+    },
+    {
+      "path": "legal/Terms of Service (ToS).md",
+      "title": "Terms of Service (ToS)",
+      "owner": "Legal & Privacy",
+      "definition": "Documents terms of service for legal maintaining customer service terms.",
+      "applies": "Legal maintaining customer service terms",
+      "reference": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/legal/Terms of Service (ToS).md", "note": "Docs4Context designed this summary to help a reader find permitted uses, commercial commitments and a route for closure or questions."},
+      "sections": {
+        "Service and permitted use": {"definition": "Which service do the example terms cover, and how may customers use it?", "content": "prose"},
+        "Plans and commitments": {"definition": "Which plan limits and support commitments apply?", "content": "reference"},
+        "Closure and questions": {"definition": "How can customers request closure or clarification of a term?", "content": "prose"}
+      }
+    },
+    {
+      "path": "legal/Privacy Notice.md",
+      "title": "Privacy Notice",
+      "owner": "Legal & Privacy",
+      "definition": "Documents privacy notice for privacy owners explaining personal data use.",
+      "applies": "Privacy owners explaining personal data use",
+      "reference": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/",
+      "structure_source": {"title": "ICO guidance on the right to be informed", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/", "note": "The kit groups the ICO’s privacy information topics by what a reader wants to know about their data, who receives it, how long it is kept and how to make a request."},
+      "sections": {
+        "Information and purposes": {"definition": "What information is collected, and why?", "content": "prose"},
+        "Sharing and retention": {"definition": "Who receives the information, and how long is it kept?", "content": "prose"},
+        "Requests and contact": {"definition": "How can someone ask about their data or exercise control over it?", "content": "prose"}
+      }
+    },
+    {
+      "path": "customer-success/User Guide.md",
+      "title": "User Guide",
+      "owner": "Customer Success & Support",
+      "definition": "Guides users and administrators through common tasks and troubleshooting.",
+      "applies": "Users or administrators complete tasks",
+      "reference": "https://diataxis.fr/tutorials/",
+      "structure_source": {"title": "Diátaxis tutorials", "note": "Diátaxis informs the guided first task in Getting started. Docs4Context then groups repeat tasks, administration, troubleshooting and support for readers who already use the product."},
+      "sections": {
+        "Getting started": {"definition": "How can a new user reach their first observable result?", "content": "procedure"},
+        "Common tasks": {"definition": "How do users complete recurring tasks?", "content": "procedure"},
+        "Administration": {"definition": "How do authorized users perform administrative tasks?", "content": "procedure"},
+        "Troubleshooting": {"definition": "What can a user do about each symptom they see?", "content": {"table": ["Symptom", "Remedy"]}},
+        "Support": {"definition": "Where can users get support, and which service commitments apply?", "content": "reference"}
+      }
+    },
+    {
+      "path": "executive/Company Vision & Strategy Memo.md",
+      "title": "Company Vision & Strategy Memo",
+      "owner": "Executive",
+      "definition": "Defines the company promise, intended customers, strategic bets and evidence for investment.",
+      "applies": "Leadership setting company direction",
+      "reference": "https://handbook.gitlab.com/handbook/company/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/executive/Company Vision & Strategy Memo.md", "note": "Docs4Context connects an opportunity and a target customer to the surrounding ecosystem, strategic horizons and the measures executives will review."},
+      "sections": {
+        "Opportunity": {"definition": "Which market is underserved, and what job do its customers need to accomplish?", "content": "prose"},
+        "Vision and target customer": {"definition": "What long-term outcome is the company pursuing, and which customers will it serve?", "content": "prose"},
+        "Ecosystem": {"definition": "Who creates, distributes and receives value?", "content": {"diagram": "ecosystem"}},
+        "Strategic horizons": {"definition": "What is each investment betting on, what evidence supports it, and over what time horizon?", "content": {"table": ["Horizon", "Bet", "Evidence"]}},
+        "Risks and measures": {"definition": "What is the leading risk, and which measure will guide investment?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/Positioning & Messaging.md",
+      "title": "Positioning & Messaging",
+      "owner": "Marketing",
+      "definition": "Defines the audience, alternatives and evidence behind customer-facing claims.",
+      "applies": "Marketing defining product claims",
+      "reference": "https://handbook.gitlab.com/handbook/marketing/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/marketing/Positioning & Messaging.md", "note": "Docs4Context asks which alternatives the audience considers, why the product is valuable to that audience and what evidence supports each claim."},
+      "sections": {
+        "Audience and alternatives": {"definition": "Who is the buyer, what is their use case, and which alternative do they use today?", "content": "prose"},
+        "Value proposition": {"definition": "What benefit does the product offer, and why can it deliver it?", "content": "prose"},
+        "Claims and proof": {"definition": "What evidence can customer-facing teams use for each approved claim?", "content": {"table": ["Claim", "Evidence"]}}
+      }
+    },
+    {
+      "path": "marketing/battlecards/Competitive Battlecard - *.md",
+      "title": "Competitive Battlecard",
+      "owner": "Marketing",
+      "definition": "Guides a buyer conversation about an alternative using verifiable claims and limits.",
+      "applies": "Sales and marketing comparing buyer alternatives",
+      "reference": "https://handbook.gitlab.com/handbook/marketing/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/marketing/battlecards/Competitive Battlecard - Direct booking.md", "note": "Docs4Context follows a sales conversation from identifying the alternative through evidence for differentiation to discovery questions and objections."},
+      "sections": {
+        "Alternative and fit": {"definition": "What is the alternative, and when do buyers choose it?", "content": "prose"},
+        "Differentiators and evidence": {"definition": "What demonstration addresses each buyer concern? For named competitors, what dated source supports the comparison, and where does its evidence stop?", "content": {"table": ["Buyer concern", "Demonstration"]}},
+        "Discovery and objections": {"definition": "What question might the buyer ask, and what response can the evidence support?", "content": "prose"}
+      }
+    },
+    {
+      "path": "customer-success/Support Playbook.md",
+      "title": "Support Playbook",
+      "owner": "Customer Success & Support",
+      "definition": "Guides support staff through evidence collection, triage, escalation and closure.",
+      "applies": "Support teams triaging customer problems",
+      "reference": "https://handbook.gitlab.com/handbook/customer-success/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/customer-success/Support Playbook.md", "note": "Docs4Context follows a support case from intake through triage and escalation to the evidence needed to close it."},
+      "sections": {
+        "Intake": {"definition": "What information is needed to understand the issue?", "content": "prose"},
+        "Triage and escalation": {"definition": "Which safe action follows from each customer symptom?", "content": {"diagram": "decision-tree"}},
+        "Closure": {"definition": "When can the ticket be closed, and what evidence should be retained?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/market-research/Market Research Report - *.md",
+      "title": "Market Research Report",
+      "owner": "Marketing",
+      "definition": "Records a market study, the evidence for demand across segments and the limits on decisions drawn from it.",
+      "applies": "A team investigates demand or the size and composition of a market to inform an investment decision",
+      "reference": "https://business.gov.au/marketing-and-advertising/do-market-research",
+      "structure_source": {"title": "Australian Government market research guide", "note": "The market research guide informs the questions about customers and demand and the choice of research methods. The kit asks authors to expose sizing assumptions and connect findings to a decision."},
+      "sections": {
+        "Research question and market boundary": {"definition": "Which decision, market, geography, period, unit of analysis and exclusions define the study?", "content": "prose"},
+        "Sources and method": {"definition": "Which dated primary or secondary sources were used, how was the sample selected, and what can each source establish?", "content": {"table": ["Source", "Date", "Method", "Coverage"]}},
+        "Segments and demand evidence": {"definition": "How do observed needs or behaviors vary by segment, what are the source and denominator, and what evidence could challenge the finding?", "content": {"table": ["Segment", "Observed signal", "Evidence", "Limitation"]}},
+        "Market size and assumptions": {"definition": "Does the evidence support a size estimate? If so, what are the unit, calculation, inputs, assumptions and sensitivity?", "content": "prose", "optional": true},
+        "Market ecosystem map": {
+          "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/marketing/market-research/Market Research Report - Independent host demand.md#market-ecosystem-map", "note": "The kit added this optional diagram to show which exchanges among buyers, suppliers and intermediaries affect the decision."},
+          "definition": "Which relationships among buyers, suppliers and intermediaries explain demand, and which exchanges influence the decision?", "content": {"diagram": "ecosystem"}, "optional": true
+        },
+        "Implications and open questions": {"definition": "Which investment decision does the study support, what remains uncertain, and how will the owner test it?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/competitive-analysis/Competitive Analysis Report - *.md",
+      "title": "Competitive Analysis Report",
+      "owner": "Marketing",
+      "definition": "Compares direct competitors and substitutes using dated evidence and common criteria to inform a strategic decision.",
+      "applies": "A team evaluates buyer alternatives for a positioning, product or investment decision",
+      "reference": "https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/competitive-advantage/competitor-profile-chart",
+      "structure_source": {"title": "Business Queensland competitor profile chart", "note": "The competitor profile chart informs the side-by-side comparison. The kit adds the decision being made, the sources for observations and the limits of the comparison."},
+      "sections": {
+        "Decision and comparison set": {"definition": "Which buying decision, direct competitors, substitutes and selection criteria define the comparison?", "content": "prose"},
+        "Sources and method": {"definition": "What was observed, by which method, under what conditions and from which dated source? What remained unverified?", "content": {"table": ["Source", "Date", "Method", "Scope"]}},
+        "Comparison matrix": {"definition": "How do the alternatives compare on the same buying criteria, and what observed value, source and evidence limits support each material claim?", "content": {"table": ["Criterion", "Alternative", "Observation", "Source"]}},
+        "Positioning map": {
+          "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/marketing/competitive-analysis/Competitive Analysis Report - Short-stay booking alternatives.md#positioning-map", "note": "The kit added this optional two-axis comparison and asks authors to explain the evidence behind each placement."},
+          "definition": "Where do at least two alternatives fall on the two labeled axes, how is each scale defined, and which comparable observations support each placement?", "content": {"all": ["prose", {"diagram": "positioning"}]}, "optional": true
+        },
+        "Strategic implications and limitations": {"definition": "Which decision and claims does the evidence support, what limits apply to reuse, and when is a fresh analysis needed?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/Marketing Strategy.md",
+      "title": "Marketing Strategy",
+      "owner": "Marketing",
+      "definition": "Defines the audiences, channel choices and measures guiding investment in demand.",
+      "applies": "A team chooses audiences and channels across planning periods",
+      "reference": "https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/writing-strategy-plan",
+      "structure_source": {"title": "Business Queensland marketing strategy guide", "note": "Business Queensland distinguishes strategic direction from planned activities. The kit uses the strategy page for audience, channel choices and the measures that would justify revisiting them."},
+      "sections": {
+        "Market and audience": {"definition": "Which market, buying decision and priority segments does the strategy address, and what evidence supports their selection?", "content": "prose"},
+        "Channel choices": {"definition": "What job does each channel do, which audience does it reach, and what would justify continued investment?", "content": {"table": ["Channel", "Audience", "Investment condition"]}},
+        "Measures and review": {"definition": "Over what window is the economic outcome reviewed, and what evidence could change the strategy?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/plans/Marketing Plan - *.md",
+      "title": "Marketing Plan",
+      "owner": "Marketing",
+      "definition": "Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.",
+      "applies": "Marketing commits resources to an initiative with measurable outcomes",
+      "reference": "https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/writing-strategy-plan",
+      "structure_source": {"title": "Business Queensland marketing plan guide", "note": "Business Queensland’s planning guidance connects marketing activities, timing and resources. The kit adds the decisions an owner will make from the results."},
+      "sections": {
+        "Objective and scope": {"definition": "Who is the audience, what are the planning period, baseline and target, and what is excluded?", "content": "prose"},
+        "Activities and resources": {"definition": "Who owns each activity, when will it happen, and what resources can it use?", "content": {"table": ["Activity", "Owner", "Timing", "Resources"]}},
+        "Measurement and decisions": {"definition": "What is the source of each measure, when is it reviewed, and what threshold calls for action?", "content": {"table": ["Measure", "Source", "Review", "Decision"]}}
+      }
+    },
+    {
+      "path": "marketing/procedures/Standard Operating Procedure (SOP) - *.md",
+      "title": "Standard Operating Procedure (SOP)",
+      "owner": "Marketing",
+      "definition": "Specifies how to perform, verify and record a recurring marketing operation.",
+      "applies": "A marketing operator repeatedly performs a controlled task",
+      "reference": "https://www.epa.gov/sites/default/files/2015-06/documents/g6-final.pdf",
+      "structure_source": {"title": "US EPA guidance on SOPs", "note": "The EPA’s SOP guidance informs purpose, preparation, procedural steps, quality checks and records. Docs4Context groups these elements under three headings."},
+      "sections": {
+        "Purpose and prerequisites": {"definition": "What triggers the work, who performs it, and what access and inputs are required?", "content": "prose"},
+        "Procedure": {"definition": "In what order are actions taken, what result should each produce, and what happens if a step fails?", "content": "procedure"},
+        "Verification and records": {"definition": "How is completion verified, what evidence is recorded, and how are exceptions escalated?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/Decision Log.md",
+      "title": "Decision Log",
+      "owner": "Marketing",
+      "definition": "Records marketing decisions, their evidence, accountable owners and superseding decisions.",
+      "applies": "Marketing maintains a dated record of material decisions",
+      "reference": "https://pm2.europa.eu/pm2-artefacts_en",
+      "structure_source": {"title": "European Commission PM² artefacts", "note": "PM² supplies the decision log as a project record. Docs4Context sets its own fields and asks who has authority to make the decisions recorded here."},
+      "sections": {
+        "Scope and authority": {"definition": "Which decisions are covered, who can settle them, and when are they revisited?", "content": "prose"},
+        "Decisions": {"definition": "When was each decision made, by whom, for what reason, and is it current or superseded?", "content": {"table": ["Date", "Decision", "Owner", "Rationale", "Status"]}}
+      }
+    },
+    {
+      "path": "marketing/progress-reports/Progress Report - *.md",
+      "title": "Progress Report",
+      "owner": "Marketing",
+      "definition": "Reports work completed in a defined period, observed results, blockers and the next decisions.",
+      "applies": "A marketing owner reports progress against a dated plan",
+      "reference": "https://pm2.europa.eu/pm2-artefacts_en",
+      "structure_source": {"title": "European Commission PM² artefacts", "note": "PM² supplies the project progress report as a recurring record. The kit organizes it around the baseline, evidence of results and decisions needed next."},
+      "sections": {
+        "Reporting period and baseline": {"definition": "What is the reporting date, who is accountable, and what were the baseline commitments?", "content": "prose"},
+        "Results and evidence": {"definition": "What was committed, what was observed, and what evidence supports each item?", "content": {"table": ["Commitment", "Outcome", "Evidence"]}},
+        "Blockers and next decisions": {"definition": "Which dependencies remain open, who owns the decision, and when is the next review?", "content": "prose"}
+      }
+    },
+    {
+      "path": "marketing/audits/Audit Report - *.md",
+      "title": "Audit Report",
+      "owner": "Marketing",
+      "definition": "Records the scope, criteria, evidence, findings and follow-up of a marketing audit.",
+      "applies": "Marketing examines a channel, published asset or funnel against stated criteria",
+      "reference": "https://www.ama.org/toolkits/web-content-audit-tool/",
+      "structure_source": {"title": "AMA content audit template", "note": "The American Marketing Association provides a content audit example. Docs4Context designed the broader scope, findings and follow-up outline so it can also record audits of other marketing work."},
+      "sections": {
+        "Scope and method": {"definition": "What period, sample, criteria, evidence source and limits define the examination?", "content": "prose"},
+        "Findings": {"definition": "What evidence supports each finding, how significant was it, and what was its disposition at the time of review?", "content": {"table": ["Finding", "Evidence", "Impact", "Disposition"]}},
+        "Follow-up": {"definition": "Who owns each corrective action, how will it be verified, and what remains uncertain?", "content": "prose"}
+      }
+    },
+    {
+      "path": "legal/Cookie Notice.md",
+      "title": "Cookie Notice",
+      "owner": "Legal & Privacy",
+      "definition": "Explains device storage, its purposes, duration, providers and the choices available to visitors.",
+      "applies": "The product maintains a visitor-facing notice about cookies or other device storage",
+      "reference": "https://www.cnil.fr/en/cookies-and-other-tracking-devices-cnil-publishes-new-guidelines",
+      "structure_source": {"title": "CNIL guidance on cookies and trackers", "note": "CNIL guidance informs the focus on tracker purposes and user choices. The kit adds publication details so the owner can identify the notice a visitor sees."},
+      "sections": {
+        "Scope and publication": {"definition": "Which service and notice version are covered, what is the publication status, and who is accountable?", "content": "prose"},
+        "Storage and purposes": {"definition": "Which technologies do visitors encounter, what are they for, who provides them, and how long do they last?", "content": {"table": ["Technology", "Purpose", "Provider", "Duration"]}},
+        "Choices and contact": {"definition": "How can visitors inspect, change or withdraw their choices, and where can they ask questions?", "content": "prose"}
+      }
+    },
+    {
+      "path": "engineering/defects/Defect Report - *.md",
+      "title": "Defect Report",
+      "owner": "Engineering",
+      "definition": "Records a reported software defect, the observed evidence, its disposition and verification.",
+      "applies": "Engineering tracks an observed discrepancy through investigation or retest",
+      "reference": "https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "structure_source": {"title": "ISTQB Foundation Level syllabus", "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=57", "note": "The ISTQB syllabus covers defect reporting, including expected and actual results. The kit groups the report into context and impact, observed behavior, and investigation and verification."},
+      "sections": {
+        "Context and impact": {"definition": "Which version and environment are affected, what was observed, and how are customers affected?", "content": "prose"},
+        "Expected and observed behavior": {"definition": "Under which conditions or steps did the defect appear, what result was expected, and what actually happened?", "content": {"table": ["Conditions", "Expected", "Observed"]}},
+        "Investigation and verification": {"definition": "What is confirmed, what is still a hypothesis, who owns the finding, what was decided, and how will it be retested?", "content": "prose"}
+      }
+    },
+    {
+      "path": "executive/Risk Register.md",
+      "title": "Risk Register",
+      "owner": "Executive",
+      "definition": "Tracks material risks, exposure, accountable owners, responses and review decisions.",
+      "applies": "Leadership reviews exposure and decisions across business functions",
+      "reference": "https://csrc.nist.gov/pubs/ir/8286/r1/final",
+      "structure_source": {"title": "NIST IR 8286 Rev. 1", "note": "NIST supplies a cybersecurity risk register and schema. Docs4Context adapts the register to risks across the company and gives escalation its own section."},
+      "sections": {
+        "Scope and escalation": {"definition": "Who reviews risks, what counts as material exposure, and when is escalation required?", "content": "prose"},
+        "Risk entries": {"definition": "For each scenario, what are its likelihood and impact, who is accountable, what response is planned, and when is the next review?", "content": {"table": ["Risk", "Likelihood", "Impact", "Owner", "Response", "Review"]}}
+      }
+    },
+    {
+      "path": "platform/transitions/Transition Checklist - *.md",
+      "title": "Transition Checklist",
+      "owner": "Platform & Reliability",
+      "definition": "Records the scope, readiness evidence, exceptions and acceptance of an operational handover.",
+      "applies": "Responsibility for a service or operational capability passes to another owner",
+      "reference": "https://pm2.europa.eu/pm2-artefacts_en",
+      "structure_source": {"title": "European Commission PM² artefacts", "note": "PM² supplies the transition checklist as a handover artefact. The kit organizes it around responsibility, evidence of readiness and acceptance of exceptions."},
+      "sections": {
+        "Scope and responsibilities": {"definition": "Which service revision is being handed over, between which owners, with what dependencies and scope?", "content": "prose"},
+        "Readiness checks": {"definition": "What evidence supports each handover check, who verified it, and what was the outcome?", "content": {"table": ["Check", "Evidence", "Verifier", "Outcome"]}},
+        "Acceptance and exceptions": {"definition": "When was the acceptance decision made, what work remains, who owns it, and when is the next review?", "content": "prose"}
+      }
+    }
+  ]
+}

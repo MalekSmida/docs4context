@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docs4context"
+version = "0.1.0"
+description = "Create and validate company documentation in Git"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["markdown-it-py>=3,<5", "PyYAML>=6,<7"]
+
+[project.urls]
+Repository = "https://github.com/MalekSmida/docs4context"
+Documentation = "https://github.com/MalekSmida/docs4context/tree/main/docs4context"
+Issues = "https://github.com/MalekSmida/docs4context/issues"
+
+[project.optional-dependencies]
+dev = ["termaid==0.14.1"]
+
+[project.scripts]
+docs4context = "docs4context.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+docs4context = ["catalog.json", "example/**/*", "example/*"]
