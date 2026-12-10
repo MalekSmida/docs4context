@@ -1,5 +1,5 @@
 ---
-definition: Documents design system for designers maintaining shared interface conventions.
+definition: Defines the shared foundations, components and usage rules of the product interface.
 created: 2026-11-30
 updated: 2026-12-01
 ---

@@ -1,7 +1,7 @@
 ---
 definition: Defines the actors, rules, and observable outcomes of a product capability.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Capability Specification - Host cancellation
@@ -36,6 +36,17 @@ What must be true before the capability can be used?
 What happens, step by step, when the capability succeeds?
 
 ### Content
+
+```mermaid
+flowchart TD
+    show[Show the stay dates and the full refundable total] --> confirm{Host confirms?}
+    confirm -->|No| unchanged[Leave the booking unchanged]
+    confirm -->|Yes| commit[Commit together: cancel, block the payout, release the nights, create a pending refund]
+    commit --> reference[Return the refund reference to both dashboards]
+    reference --> rebook[Guest may start another booking]
+    reference --> submit[Worker submits the refund to the processor]
+    submit --> settled[Mark the refund settled and record the processor reference]
+```
 
 1. Show the host the stay dates and full refundable total. Require confirmation.
 2. Commit cancellation, block the payout, release the reserved nights and create a pending refund instruction together.

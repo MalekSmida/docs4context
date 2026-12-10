@@ -1,7 +1,7 @@
 ---
 definition: Documents external dependencies, exchanged data, and failure behavior.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # External Integrations
@@ -13,6 +13,16 @@ updated: 2026-12-01
 Which external providers are used, for what purpose, and who owns each relationship?
 
 ### Content
+
+```mermaid
+flowchart LR
+    author[Documentation author] -->|runs init, check or upgrade| kit[Docs4Context CLI]
+    hook[Consumer pre-commit hook] -->|runs check --staged| kit
+    kit -->|rev-parse, ls-files and cat-file| git[Git executable in the consumer environment]
+    git -->|repository root, staged blob IDs and contents| kit
+```
+
+The CLI calls no network service. Git is the only external program it runs.
 
 | Provider | Purpose | Owner |
 | --- | --- | --- |

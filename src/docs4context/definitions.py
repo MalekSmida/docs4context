@@ -7,7 +7,7 @@ every Definition heading, and the definitions repeated in the inventory.
 import os
 import re
 from difflib import unified_diff
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from tempfile import NamedTemporaryFile
 
 import yaml
@@ -53,7 +53,8 @@ def front_matter_edit(lines, end, definition):
     return start, stop, f"definition: {scalar(definition)}{newline}"
 
 
-def refreshed_page(text, role, relative):
+def refreshed_page(text, role, relative, renamed=None):
+    renamed = renamed or {}
     meta, tree, offset = parse_page(text)
     lines = text.splitlines(keepends=True)
     blocks = tree.children
@@ -75,6 +76,13 @@ def refreshed_page(text, role, relative):
                 edits.append((start, stop, f"# {title}{newline}"))
             continue
         heading = plain(block)
+        if heading not in role["sections"] and heading in renamed:
+            start, stop = (offset + number for number in block.map)
+            if stop - start != 1 or not lines[start].startswith("## "):
+                raise ValueError(f"Write the heading {heading!r} as a single ## line before upgrading.")
+            newline = "\r\n" if lines[start].endswith("\r\n") else "\n"
+            heading = renamed[heading]
+            edits.append((start, stop, f"## {heading}{newline}"))
         if heading not in role["sections"] or heading in seen:
             raise ValueError(f"Resolve unknown or duplicate heading {heading!r} before refreshing.")
         seen.add(heading)
@@ -85,19 +93,38 @@ def refreshed_page(text, role, relative):
     return "".join(lines)
 
 
-def expected_definition(group, name, fields):
+def anchor(heading):
+    """Return the link fragment that Markdown renderers derive from a heading."""
+    return re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+
+
+def relinked(text, role, renames):
+    """Point links at the anchors of renamed headings, in this page and from other pages."""
+    for path, headings in renames.items():
+        parts = (re.escape(part).replace("\\ ", "(?:\\ |%20)") for part in PurePosixPath(path).name.split("*"))
+        file = "[^\\s)>#]*".join(parts)
+        for old, new in headings.items():
+            fragment = rf"#{re.escape(anchor(old))}(?![\w-])"
+            text = re.sub(rf"({file}){fragment}", lambda match: f"{match[1]}#{anchor(new)}", text)
+            if role["path"] == path:
+                text = re.sub(rf"\]\({fragment}", f"](#{anchor(new)}", text)
+    return text
+
+
+def expected_definition(group, name, fields, section=None):
     """Return the catalog definition an inventory entry repeats, or None for check to report."""
     path = fields["path"].value
     if name == "sections":
         role = match_role(ROLES_BY_PATH, path)
-        rule = role["sections"].get(fields["section"].value) if role and "section" in fields else None
+        rule = role["sections"].get(section) if role else None
         return rule["definition"] if rule else None
     role = match_role(ROLES_BY_PATH, path) if group == "applicable" else ROLES_BY_PATH.get(path)
     return role["definition"] if role else None
 
 
-def refreshed_inventory(text):
-    """Replace only the definition scalars, leaving the author's layout and reasons untouched."""
+def refreshed_inventory(text, renames=None):
+    """Replace only catalog-owned scalars, leaving the author's layout and reasons untouched."""
+    renames = renames or {}
     try:
         document = yaml.compose(text, Loader=yaml.SafeLoader)
     except yaml.YAMLError as exc:
@@ -109,7 +136,13 @@ def refreshed_inventory(text):
             items = {key.value: value for key, value in top[group].value}[name]
             for item in items.value:
                 fields = {key.value: value for key, value in item.value}
-                expected = expected_definition(group, name, fields)
+                section = fields["section"].value if "section" in fields else None
+                role = match_role(ROLES_BY_PATH, fields["path"].value) if name == "sections" else None
+                if role and section not in role["sections"] and section in renames.get(role["path"], {}):
+                    section = renames[role["path"]][section]
+                    node = fields["section"]
+                    edits.append((node.start_mark.index, node.end_mark.index, scalar(section)))
+                expected = expected_definition(group, name, fields, section)
                 node = fields["definition"]
                 if expected is not None and node.value != expected:
                     edits.append((node.start_mark.index, node.end_mark.index, scalar(expected)))
@@ -131,7 +164,9 @@ def refreshed_managed_file(snapshot, path, text):
     return template.replace("`docs4context check`", f"`{validation_command()} check`")
 
 
-def refresh_definitions(snapshot, root, write=False):
+def refresh_definitions(snapshot, root, write=False, renames=None):
+    """Restore catalog-owned text. renames maps a catalog path to its old and new section headings."""
+    renames = renames or {}
     changes = []
     pointers = set(CATALOG["agent_pointers"])
     for path in snapshot.files_under(root):
@@ -149,9 +184,10 @@ def refresh_definitions(snapshot, root, write=False):
             if managed:
                 revised = refreshed_managed_file(snapshot, path, source)
             elif role is None:
-                revised = refreshed_inventory(source)
+                revised = refreshed_inventory(source, renames)
             else:
-                revised = refreshed_page(source, role, relative)
+                revised = refreshed_page(source, role, relative, renames.get(role["path"]))
+                revised = relinked(revised, role, renames)
             revised = revised.encode("utf-8")
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
@@ -181,9 +217,9 @@ def refresh_definitions(snapshot, root, write=False):
 def upgrade(snapshot, root, write=False):
     """Bring documentation written for an earlier catalog to the installed one.
 
-    Each catalog version lists the changes that cannot be derived from the catalog itself.
-    They run once, in order, so skipping releases needs no extra work. The refresh that
-    follows restores every catalog-owned title and definition.
+    Each catalog version lists the changes that cannot be derived from the catalog itself:
+    managed files to add and section headings to rename. They run once, in order, so skipping
+    releases needs no extra work. The refresh restores every catalog-owned title and definition.
     """
     path = root / INVENTORY
     current = read_inventory(snapshot, path).get("catalog", 1)
@@ -191,13 +227,21 @@ def upgrade(snapshot, root, write=False):
     if current > target:
         raise ValueError(f"{path}: written for catalog {current}, newer than this kit's catalog {target}. "
                          "Use the kit version recorded in README.md.")
-    added = [root / name for step in CATALOG["upgrades"] if step["version"] > current
-             for name in step.get("add", []) if not snapshot.exists(root / name)]
+    steps = [step for step in CATALOG["upgrades"] if step["version"] > current]
+    added = [root / name for step in steps for name in step.get("add", []) if not snapshot.exists(root / name)]
+    renames = {}
+    for step in steps:
+        for document, headings in step.get("rename_sections", {}).items():
+            earlier = renames.setdefault(document, {})
+            # A heading renamed in two successive versions goes straight to its latest name.
+            for old, new in earlier.items():
+                earlier[old] = headings.get(new, new)
+            earlier.update({old: new for old, new in headings.items() if old not in earlier})
     for file in added:
         print(f"{'Added' if write else 'Would add'} {file}.")
     if write:
         write_new_files(snapshot.repo, {file: (EXAMPLES / file.name).read_bytes() for file in added})
-    changed = refresh_definitions(snapshot, root, write)
+    changed = refresh_definitions(snapshot, root, write, renames)
     if current != target:
         print(f"{'Recorded' if write else 'Would record'} catalog {target} in {path}.")
         if write:

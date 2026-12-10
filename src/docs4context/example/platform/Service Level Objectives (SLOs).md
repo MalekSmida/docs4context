@@ -1,5 +1,5 @@
 ---
-definition: Documents service level objectives (slos) for operators maintaining a service-level target.
+definition: Sets measurable reliability targets for critical user journeys and the response when an error budget is spent.
 created: 2026-11-30
 updated: 2026-12-01
 ---

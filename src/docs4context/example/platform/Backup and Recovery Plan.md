@@ -1,7 +1,7 @@
 ---
 definition: Defines backup and restoration procedures for owned state or services.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Backup and Recovery Plan
@@ -34,7 +34,29 @@ What is backed up, how often, and for how long?
 | PM-07 ledger and approved listing snapshots | Dedicated EU vault, daily base backup and continuous ledger log archive | 30 days under the dedicated key. |
 | Deletion and withdrawal register | Persist each accepted request independently of the restored placement | Retain enforced markers through expiry of affected backups and replay sources. |
 
-## Restore and failover
+## Activation and notification
+
+### Definition
+
+Who declares a recovery, on which criteria, and who is notified?
+
+### Content
+
+```mermaid
+flowchart TD
+    loss[Ledger or listing store is unavailable or corrupted] --> repair{Can the primary be repaired within the recovery time objective?}
+    repair -->|Yes| incident[Repair in place under Incident Response]
+    repair -->|No| declare[Platform on-call lead declares a recovery]
+    declare --> notify[Notify Payments, Finance and Support]
+    notify --> tenant{Does it affect the PM-07 dedicated placement?}
+    tenant -->|Yes| fence[Fence PM-07 and notify its account owner and Privacy]
+    tenant -->|No| start[Start the recovery procedure]
+    fence --> start
+```
+
+Payments disables outbound payments as soon as a recovery is declared. Support receives the expected recovery point so it can tell guests which recent bookings are being reconciled.
+
+## Recovery
 
 ### Definition
 
@@ -48,11 +70,11 @@ How is service restored or failed over?
 
 For a PM-07 recovery, verify the destination placement and key before decrypting. Block serving and outbound traffic, restore to the recovery point, then apply all later deletion markers from the independent register. Rebuild search from the sanitized state and reconcile intervening holds and processor movements before routing traffic back. If either the deletion watermark or authoritative inventory is uncertain, keep PM-07 fenced and continue serving unaffected placements.
 
-## Integrity
+## Reconstitution
 
 ### Definition
 
-Which checks establish integrity after recovery?
+How are restored data and functions validated, and how does the service return to normal operation?
 
 ### Content
 

@@ -1,5 +1,5 @@
 ---
-definition: Documents record of processing activities for privacy owners maintaining a processing inventory.
+definition: Inventories personal data processing activities with their purposes, data subjects, recipients, transfers and retention.
 created: 2026-11-30
 updated: 2026-12-01
 ---

@@ -24,7 +24,7 @@ What long-term outcome is the company pursuing, and which customers will it serv
 
 ### Content
 
-A guest should know which home is reserved, what they paid and what to do if the stay falls through. A host should know which nights they have committed and when earnings become payable. Each reservation covers one home and settles in EUR. Independent hosts share infrastructure. The Harbor Homes agreement adds dedicated storage for a property manager while preserving the same guest booking rules. [Tenant agreement](<../legal/Terms of Service (ToS).md#plans-and-commitments>)
+A guest should know which home is reserved, what they paid and what to do if the stay falls through. A host should know which nights they have committed and when earnings become payable. Each reservation covers one home and settles in EUR. Independent hosts share infrastructure. The Harbor Homes agreement adds dedicated storage for a property manager while preserving the same guest booking rules. [Tenant agreement](<../legal/Terms of Service (ToS).md#price-payment-and-delivery>)
 
 ## Ecosystem
 

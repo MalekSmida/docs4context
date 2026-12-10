@@ -1,5 +1,5 @@
 ---
-definition: Documents product strategy for product leadership choosing customers and investments.
+definition: States which customers and problems the product prioritizes, the investments it makes or defers, and the evidence that would change them.
 created: 2026-11-30
 updated: 2026-12-01
 ---

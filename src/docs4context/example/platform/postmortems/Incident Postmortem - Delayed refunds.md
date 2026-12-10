@@ -1,5 +1,5 @@
 ---
-definition: Documents incident postmortem for responders reviewing a customer-impacting incident.
+definition: Reviews a customer-impacting incident, covering its impact, timeline, causes, response and corrective actions.
 created: 2026-11-30
 updated: 2026-12-01
 ---

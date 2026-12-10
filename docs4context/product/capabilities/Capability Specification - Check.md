@@ -34,6 +34,20 @@ What happens, step by step, when the capability succeeds?
 
 ### Content
 
+```mermaid
+flowchart TD
+    start[Run docs4context check] --> locate[Locate docs4context/ and choose the working tree or the Git index]
+    locate --> version{Inventory catalog version matches the installed kit?}
+    version -->|No| upgrade[Print the upgrade instruction and exit 1]
+    version -->|Yes| pages[Check roles, titles, definitions, dates, sections, references and inventory coverage]
+    pages --> ledger{migration.yaml exists?}
+    ledger -->|Yes| sources[Require a disposition for every legacy file]
+    ledger -->|No| result{Any error?}
+    sources --> result
+    result -->|Yes| fail[Print each path, section and correction, then exit 1]
+    result -->|No| pass[Print counts, omissions hint and migration progress, then exit 0]
+```
+
 1. Locate `docs4context/` under the working directory.
 2. Check each role, family filename and title, full document definition, creation and update dates, sections, local references, and inventory coverage.
 3. When `migration.yaml` exists, require a disposition for every file under its source directories.

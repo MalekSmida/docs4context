@@ -1,5 +1,5 @@
 ---
-definition: Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.
+definition: Assesses the necessity, risks and safeguards of a processing activity that is likely to affect people’s privacy.
 created: 2026-11-30
 updated: 2026-12-01
 ---

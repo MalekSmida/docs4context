@@ -129,82 +129,82 @@ applicable:
     definition: Documents capacity limits, scaling decisions, and operating costs.
     state: example
   - path: product/Product Strategy.md
-    definition: Documents product strategy for product leadership choosing customers and investments.
+    definition: States which customers and problems the product prioritizes, the investments it makes or defers, and the evidence that would change them.
     state: example
   - path: product/prds/Product Requirements Document (PRD) - Host calendar pilot.md
-    definition: Documents product requirements document (prd) for product teams proposing a material capability.
+    definition: Specifies the problem, intended outcome, requirements and success measures of a proposed product capability.
     state: example
   - path: product/prds/Product Requirements Document (PRD) - Refund visibility.md
-    definition: Documents product requirements document (prd) for product teams proposing a material capability.
+    definition: Specifies the problem, intended outcome, requirements and success measures of a proposed product capability.
     state: example
   - path: product/Product Roadmap.md
-    definition: Documents product roadmap for product sequencing investments across horizons.
+    definition: Sequences intended product outcomes across time horizons with their owners, delivery status and dependencies.
     state: example
   - path: product/release-plans/Release Plan - Refund visibility.md
-    definition: Documents release plan for product coordinating a customer release.
+    definition: Coordinates the scope, audience, milestones and decision gates of a customer-facing release.
     state: example
   - path: design/research-plans/User Experience (UX) Research Plan - Refund visibility.md
-    definition: Documents ux research plan for researchers planning a study.
+    definition: Sets the decision, participants, method and analysis approach of a user research study before it runs.
     state: example
   - path: design/research-reports/User Experience (UX) Research Report - Refund visibility.md
-    definition: Documents ux research report for researchers reporting a completed study.
+    definition: Reports the method, evidence, findings and recommendations of a completed user research study.
     state: example
   - path: design/personas/User Persona - Disrupted guest.md
-    definition: Documents user persona for designers defining a research-backed user profile.
+    definition: Profiles a research-backed type of user with its context, goals, behaviors and pain points.
     state: example
   - path: design/Design System.md
-    definition: Documents design system for designers maintaining shared interface conventions.
+    definition: Defines the shared foundations, components and usage rules of the product interface.
     state: example
   - path: design/accessibility-audits/Accessibility Audit - Refund status.md
-    definition: Documents accessibility audit for designers reviewing accessibility evidence.
+    definition: Records the scope, method, findings and remediation of an accessibility evaluation.
     state: example
   - path: engineering/rfcs/Request for Comments (RFC) - Refund receipts.md
-    definition: Documents request for comments (rfc) for engineers seeking feedback on a proposed change.
+    definition: Proposes a change for review, compares the alternatives, and records the open questions and the decision reached.
     state: example
   - path: engineering/technical-designs/Technical Design Document (TDD) - Refund receipts.md
-    definition: Documents technical design document (tdd) for engineers designing an implementation.
+    definition: Describes how a change will be implemented, covering affected components, interactions, data and interfaces, verification and rollout.
     state: example
   - path: platform/Service Level Objectives (SLOs).md
-    definition: Documents service level objectives (slos) for operators maintaining a service-level target.
+    definition: Sets measurable reliability targets for critical user journeys and the response when an error budget is spent.
     state: example
   - path: platform/postmortems/Incident Postmortem - Delayed refunds.md
-    definition: Documents incident postmortem for responders reviewing a customer-impacting incident.
+    definition: Reviews a customer-impacting incident, covering its impact, timeline, causes, response and corrective actions.
     state: example
   - path: data/Metrics Dictionary.md
-    definition: Documents metrics dictionary for analysts maintaining shared business definitions.
+    definition: Defines shared business metrics with their grain, formula, owner and interpretation rules.
     state: example
   - path: data/Dashboard Specification.md
-    definition: Documents dashboard specification for analysts publishing a shared operational report.
+    definition: Specifies a shared dashboard with its audience, the decisions it supports, its views and filters, and the source and freshness of its data.
     state: example
   - path: data/experiments/Experiment Report - Host calendar pilot.md
-    definition: Documents experiment report for analysts evaluating a product experiment.
+    definition: Reports the hypothesis, design, results and decision of a product experiment.
     state: example
   - path: data/experiments/Experiment Report - Refund visibility.md
-    definition: Documents experiment report for analysts evaluating a product experiment.
+    definition: Reports the hypothesis, design, results and decision of a product experiment.
     state: example
   - path: security/Information Security Policy.md
-    definition: Documents information security policy for teams protecting information assets.
+    definition: States which information assets are protected, the controls required, who is accountable and how exceptions are approved.
     state: example
   - path: security/Vulnerability Management Policy.md
-    definition: Documents vulnerability management policy for security teams tracking software exposure.
+    definition: Defines how vulnerabilities are reported, prioritized, remediated and verified as closed.
     state: example
   - path: security/Incident Response Plan (IRP).md
-    definition: Documents security incident response plan for security responders handling suspected compromise.
+    definition: Defines how a suspected security compromise is declared, contained, investigated and communicated.
     state: example
   - path: legal/dpias/Data Protection Impact Assessment (DPIA) - Refund status.md
-    definition: Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.
+    definition: Assesses the necessity, risks and safeguards of a processing activity that is likely to affect people’s privacy.
     state: example
   - path: legal/Record of Processing Activities (RoPA).md
-    definition: Documents record of processing activities for privacy owners maintaining a processing inventory.
+    definition: Inventories personal data processing activities with their purposes, data subjects, recipients, transfers and retention.
     state: example
   - path: legal/Data Processing Agreement (DPA).md
-    definition: Documents data processing agreement for legal documenting customer processing arrangements.
+    definition: Records the roles, instructions, processing scope and safeguards agreed between a controller and a processor.
     state: example
   - path: legal/Terms of Service (ToS).md
-    definition: Documents terms of service for legal maintaining customer service terms.
+    definition: Summarizes the published customer terms, covering the service, permitted use, commitments and how customers end the relationship.
     state: example
   - path: legal/Privacy Notice.md
-    definition: Documents privacy notice for privacy owners explaining personal data use.
+    definition: Summarizes the published privacy notice, covering what personal data is collected and why, who receives it, how long it is kept and how people exercise their rights.
     state: example
   - path: customer-success/User Guide.md
     definition: Guides users and administrators through common tasks and troubleshooting.
@@ -256,6 +256,24 @@ applicable:
     state: example
   - path: platform/transitions/Transition Checklist - Refund worker support.md
     definition: Records the scope, readiness evidence, exceptions and acceptance of an operational handover.
+    state: example
+  - path: engineering/how-to/How-to Guide - Resend a booking receipt.md
+    definition: Guides a reader who already knows the system through one task, from prerequisites to a confirmed result.
+    state: example
+  - path: data/Funnel and Growth Model.md
+    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+    state: example
+  - path: product/Product Breakdown Structure (PBS).md
+    definition: Breaks the product into areas, capabilities and features, with the status, specification and owner of each feature.
+    state: example
+  - path: design/Information Architecture.md
+    definition: Describes how the product’s pages and content are organized, labelled and addressed.
+    state: example
+  - path: legal/consent-records/Consent Record - Analytics storage 2026-06.md
+    definition: Records how consent is requested, what people were shown, what is stored for each decision and how the mechanism was verified, as it stood on a date.
+    state: example
+  - path: executive/Budget.md
+    definition: States expected income, fixed costs and variable costs for a period, with the assumptions behind them and the variance that calls for a review.
     state: example
 not_applicable:
   files: []

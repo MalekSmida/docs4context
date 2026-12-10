@@ -1,7 +1,7 @@
 ---
 definition: Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Marketing Plan - Organic search
@@ -23,6 +23,14 @@ For June, pilot two existing destination pages that already have available homes
 Who owns each activity, when will it happen, and what resources can it use?
 
 ### Content
+
+```mermaid
+timeline
+    title Organic search plan
+    Before June 5 : Correct the quoted-price examples : Label fee inclusion
+    At publication : Validate availability
+    Weekly after publication : Measure eligible checkout sessions
+```
 
 | Activity | Owner | Timing | Resources |
 | --- | --- | --- | --- |

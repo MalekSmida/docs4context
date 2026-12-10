@@ -32,7 +32,7 @@ Which commitments apply, what is their scope, and where are they recorded?
 | --- | --- |
 | [Privacy notice](<Privacy Notice.md>) | Guest and host accounts. |
 | [Processing schedule](<Data Processing Agreement (DPA).md>) | Contracted processors handling transactional messages. |
-| [Harbor Homes storage schedule](<Terms of Service (ToS).md#plans-and-commitments>) | PM-07 private reservations, replicas, keys and recovery copies. Approved public listing fields and authorized processor exchanges have separate scopes. |
+| [Harbor Homes storage schedule](<Terms of Service (ToS).md#price-payment-and-delivery>) | PM-07 private reservations, replicas, keys and recovery copies. Approved public listing fields and authorized processor exchanges have separate scopes. |
 
 ## Controls
 
@@ -46,7 +46,7 @@ Who owns each control, and what evidence supports it?
 | --- | --- | --- |
 | Case-scoped read | Support lead | [Access matrix](<../security/Identity and Access Management (IAM).md>) |
 | Retention schedule | Privacy lead | [Lifecycle](<../data/Data Lifecycle.md>) |
-| Dedicated placement | Platform lead | Verify a pooled credential is denied and a PM-07 backup restores only in its assigned EU target. Retain key reference and restore result. [Recovery](<../platform/Backup and Recovery Plan.md#integrity>) |
+| Dedicated placement | Platform lead | Verify a pooled credential is denied and a PM-07 backup restores only in its assigned EU target. Retain key reference and restore result. [Recovery](<../platform/Backup and Recovery Plan.md#reconstitution>) |
 | Withdrawal and deletion | Privacy owner | Compare the suppression revision with search and cache results. Record the financial hold, last affected snapshot expiry and who verified each outcome. [Worked request](<../data/Data Lifecycle.md#copies-and-exceptions>) |
 
 ## Third parties and locations

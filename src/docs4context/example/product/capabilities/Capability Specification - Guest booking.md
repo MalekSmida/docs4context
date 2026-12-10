@@ -1,7 +1,7 @@
 ---
 definition: Defines the actors, rules, and observable outcomes of a product capability.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Capability Specification - Guest booking
@@ -37,6 +37,17 @@ What must be true before the capability can be used?
 What happens, step by step, when the capability succeeds?
 
 ### Content
+
+```mermaid
+flowchart TD
+    request[Guest requests the nights] --> hold[Place a ten-minute exclusive hold]
+    hold --> capture[Capture the quoted total]
+    capture --> confirm[Confirm the stay and store the captured charge]
+    confirm --> checkin{Booking eligible at check-in?}
+    checkin -->|Yes| payout[Release accommodation plus cleaning to the host]
+    checkin -->|No| exception[Follow the exceptions below]
+    payout --> reconcile[Reconcile the payout reference with the booking ledger]
+```
 
 1. Place a ten-minute exclusive hold on the requested nights.
 2. Capture the quoted total. Confirm the stay and store the captured charge.

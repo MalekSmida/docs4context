@@ -1,5 +1,5 @@
 ---
-definition: Documents dashboard specification for analysts publishing a shared operational report.
+definition: Specifies a shared dashboard with its audience, the decisions it supports, its views and filters, and the source and freshness of its data.
 created: 2026-11-30
 updated: 2026-12-01
 ---

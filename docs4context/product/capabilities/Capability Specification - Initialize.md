@@ -34,6 +34,16 @@ What happens, step by step, when the capability succeeds?
 
 ### Content
 
+```mermaid
+flowchart TD
+    start[Run docs4context init] --> inspect{docs4context/ already holds files?}
+    inspect -->|Yes| stop[Leave every file as it is and report the conflict]
+    inspect -->|No| dates[Set creation and update dates to today]
+    dates --> copy[Copy the fakebnb pages, inventory and agent pointers]
+    copy --> pin[Write the README with the validation command pinned to this installation]
+    pin --> done[Print the path to the index]
+```
+
 1. Inspect `docs4context/` in the current working directory.
 2. Set the new pages’ creation and update dates to the initialization date. Copy the fakebnb pages, document inventory, and optional `AGENTS.md` and `CLAUDE.md` pointers.
 3. Print the path to its index. The managed README links to the inventory and explains the common editing procedure. For a GitHub installation, the editing procedure includes the validation command pinned to the resolved commit. For a package index installation, it pins the installed version. The agent pointer directs readers to that procedure.

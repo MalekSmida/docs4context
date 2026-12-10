@@ -6,7 +6,7 @@ updated: 2026-12-01
 
 # Quality Attributes and Risks
 
-## Drivers
+## Quality requirements overview
 
 ### Definition
 
@@ -41,11 +41,11 @@ Which decisions balance competing qualities?
 
 [Decision on central applicability](<decisions/Architecture Decision Record (ADR) - 001 - Central applicability.md>)
 
-## Risks
+## Risks and technical debt
 
 ### Definition
 
-What risks remain, what could happen, and how are they mitigated?
+Which risks and technical debts remain, what could each cause, and how is it mitigated?
 
 ### Content
 

@@ -6,7 +6,7 @@ updated: 2026-12-01
 
 # Quality Attributes and Risks
 
-## Drivers
+## Quality requirements overview
 
 ### Definition
 
@@ -42,11 +42,11 @@ Which decisions balance competing qualities?
 
 [Refund outbox decision](<decisions/Architecture Decision Record (ADR) - 001 - Refund outbox.md>) explains why durable pending work can outlive a user session.
 
-## Risks
+## Risks and technical debt
 
 ### Definition
 
-What risks remain, what could happen, and how are they mitigated?
+Which risks and technical debts remain, what could each cause, and how is it mitigated?
 
 ### Content
 
