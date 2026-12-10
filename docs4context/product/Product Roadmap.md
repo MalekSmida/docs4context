@@ -29,7 +29,7 @@ timeline
     title Docs4Context outcomes in priority order
     Shipped on main : Seed one fictional marketplace across functions : Fixed section guidance, explicit omissions and research reports
     First public distribution : Publish Docs4Context on PyPI : Host research and peak booking cases in the packaged example
-    Next release : Migration ledger, sub-headings and historical records : One-command upgrade across catalog versions : Outlines aligned with verified sources and diagrams in flow sections
+    Release 0.2.0 : Migration ledger, sub-headings and historical records : One-command upgrade across catalog versions : Outlines aligned with verified sources and diagrams in flow sections
     Under investigation : Document types for growth, product structure and information architecture
 ```
 
@@ -84,7 +84,7 @@ Which user activities and tasks make up the product, and which release delivers 
 | Adopt the kit | Initialize documentation from the fakebnb example | 0.1.0 |
 | Adopt the kit | Record the documents and sections that do not apply, with a reason | 0.1.0 |
 | Write pages | Answer each section’s question under the fixed headings | 0.1.0 |
-| Write pages | Organize a long answer with sub-headings and continue after a diagram | Next release |
+| Write pages | Organize a long answer with sub-headings and continue after a diagram | 0.2.0 |
 | Validate | Check the working tree, and the staged snapshot from a pre-commit hook | 0.1.0 |
-| Migrate existing documentation | Account for every legacy file until the old tree can be deleted | Next release |
-| Upgrade the kit | Bring pages to a newer catalog with one command | Next release |
+| Migrate existing documentation | Account for every legacy file until the old tree can be deleted | 0.2.0 |
+| Upgrade the kit | Bring pages to a newer catalog with one command | 0.2.0 |
