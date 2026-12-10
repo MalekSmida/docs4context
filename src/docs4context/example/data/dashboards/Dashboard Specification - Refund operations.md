@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Dashboard Specification
+# Dashboard Specification - Refund operations
 
 ## Audience and decisions
 
@@ -40,6 +40,6 @@ Where does the data come from, when is it updated, and how are stale results det
 
 ### Content
 
-[Event tracking](<Event Tracking Plan.md>) supplies operational views every five minutes. The statement view updates after daily import. Display source timestamps and retain pending instructions until settlement or explicit exception closure.
+[Event tracking](<../Event Tracking Plan.md>) supplies operational views every five minutes. The statement view updates after daily import. Display source timestamps and retain pending instructions until settlement or explicit exception closure.
 
 The booking contention view uses 15-second operational samples aggregated per minute. Alerts evaluate those underlying samples directly. A healthy checkout can return 409 when another guest already owns the night. Separate expected conflicts, rejected admissions and unexpected write failures before interpreting a spike.

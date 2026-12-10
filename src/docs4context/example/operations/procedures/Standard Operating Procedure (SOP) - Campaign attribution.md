@@ -1,5 +1,5 @@
 ---
-definition: Specifies how to perform, verify and record a recurring marketing operation.
+definition: Specifies how to perform, verify and record a recurring operation.
 created: 2026-11-30
 updated: 2026-12-01
 ---

@@ -4,7 +4,7 @@ created: 2026-11-28
 updated: 2026-12-01
 ---
 
-# Customer Journey Map
+# Customer Journey Map - Guest stay
 
 ## Actors and goals
 
@@ -47,7 +47,7 @@ flowchart LR
   Check -->|Paid stay| Other[Keep booking and offer other dates]
 ```
 
-[Worked branch outcomes](<../product/capabilities/Capability Specification - Direct booking blocks.md#examples>)
+[Worked branch outcomes](<../../product/capabilities/Capability Specification - Direct booking blocks.md#examples>)
 
 ## Handoffs
 

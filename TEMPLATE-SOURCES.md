@@ -18,7 +18,7 @@ Diátaxis informs the guided first task in Getting started. Docs4Context then gr
 
 ### Dashboard Specification
 
-Docs4Context starts with the decision a viewer needs to make and connects each dashboard view to its inputs and their freshness. [Docs4Context worked example](<src/docs4context/example/data/Dashboard Specification.md>)
+Docs4Context starts with the decision a viewer needs to make and connects each dashboard view to its inputs and their freshness. [Docs4Context worked example](<src/docs4context/example/data/dashboards/Dashboard Specification - Refund operations.md>)
 
 ### Data Dictionary
 
@@ -36,7 +36,7 @@ Docs4Context puts a model of the stored data alongside ownership, integrity rule
 
 ### Event Tracking Plan
 
-Docs4Context traces an emitted event through metric calculation and quality checks to the dashboard that uses it. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/data/Event Tracking Plan.md>)
+Docs4Context traces an emitted event through its lineage and quality checks to the dashboard that uses it. Metric formulas live in the Metrics Dictionary. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/data/Event Tracking Plan.md>)
 
 ### Experiment Report
 
@@ -44,7 +44,7 @@ Docs4Context separates the hypothesis and design from observed results so reader
 
 ### Funnel and Growth Model
 
-The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the drop-off diagnostics and the loops are the kit’s additions. [Dave McClure’s Startup Metrics for Pirates](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version)
+The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the measured results by period, the drop-off diagnostics and the loops are the kit’s additions. [Dave McClure’s Startup Metrics for Pirates](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version)
 
 ### Metrics Dictionary
 
@@ -97,7 +97,7 @@ Docs4Context maintains a common entry point to the inventory and the editing pro
 
 ### Application Programming Interface (API) Specification
 
-Docs4Context puts the machine-readable contract alongside its consumers, failure responses, compatibility promises and a worked interaction so a client developer can use the contract. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/engineering/interfaces/Application Programming Interface (API) Specification.md>)
+Docs4Context puts the machine-readable contract alongside its consumers, failure responses, compatibility promises and a worked interaction so a client developer can use the contract. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md>)
 
 - **Application programming interface (API) contract**. OpenAPI defines the HTTP API description format accepted here. The kit also accepts a link to a supported contract. [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
 
@@ -236,10 +236,6 @@ The sections follow the standard terms’ service, restrictions, payment, termin
 
 ## Marketing
 
-### Audit Report
-
-The American Marketing Association provides a content audit example. Docs4Context designed the broader scope, findings and follow-up outline so it can also record audits of other marketing work. [AMA content audit template](https://www.ama.org/toolkits/web-content-audit-tool/)
-
 ### Competitive Analysis Report
 
 The competitor profile chart informs the side-by-side comparison. The kit adds the decision being made, the sources for observations and the limits of the comparison. [Business Queensland competitor profile chart](https://www.business.qld.gov.au/running-business/marketing-sales/marketing/strategy-planning/competitive-advantage/competitor-profile-chart)
@@ -249,10 +245,6 @@ The competitor profile chart informs the side-by-side comparison. The kit adds t
 ### Competitive Battlecard
 
 Docs4Context follows a sales conversation from identifying the alternative through evidence for differentiation to discovery questions and objections. [Docs4Context worked example](<src/docs4context/example/marketing/battlecards/Competitive Battlecard - Direct booking.md>)
-
-### Decision Log
-
-PM² supplies the decision log as a project record. Docs4Context sets its own fields and asks who has authority to make the decisions recorded here. [European Commission PM² artefacts](https://pm2.europa.eu/pm2-artefacts_en)
 
 ### Market Research Report
 
@@ -271,6 +263,16 @@ Business Queensland distinguishes strategic direction from planned activities. T
 ### Positioning & Messaging
 
 Docs4Context asks which alternatives the audience considers, why the product is valuable to that audience and what evidence supports each claim. [Docs4Context worked example](<src/docs4context/example/marketing/Positioning & Messaging.md>)
+
+## Operations
+
+### Audit Report
+
+Paragraph 9.10 lists what an audit report contains: the objectives, scope and methodology, then the findings, conclusions and recommendations. The kit groups them into three sections and follows each corrective action to its verification. [GAO Government Auditing Standards, 2024 revision](https://www.gao.gov/assets/gao-24-106786.pdf)
+
+### Decision Log
+
+PM² supplies the decision log as a project record. Docs4Context sets its own fields and asks who has authority to make the decisions recorded here. [European Commission PM² artefacts](https://pm2.europa.eu/pm2-artefacts_en)
 
 ### Progress Report
 
@@ -312,7 +314,7 @@ Docs4Context follows one release artifact from its origin through deployment, ve
 
 ### Service Catalog
 
-Docs4Context connects each critical function to its owner, service objectives, customer commitments and support coverage so a caller knows who can respond. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/platform/Service Catalog.md>)
+Docs4Context connects each critical function to its owner, customer commitments and support coverage so a caller knows who can respond. Targets live in the Service Level Objectives page. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/platform/Service Catalog.md>)
 
 ### Service Level Objectives (SLOs)
 

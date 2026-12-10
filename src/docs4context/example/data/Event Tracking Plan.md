@@ -1,7 +1,7 @@
 ---
 definition: Defines tracked events, derived metrics, and their lineage.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Event Tracking Plan
@@ -20,19 +20,6 @@ What triggers each event, and which properties are recorded?
 | booking_confirmed | Charge captured and reservation committed | booking_id, session_id, amount_minor |
 | refund_settled | Verified receipt posted | refund_id, booking_id, elapsed_seconds |
 
-## Metrics
-
-### Definition
-
-How is each metric calculated, over which window, and with which exclusions?
-
-### Content
-
-| Metric | Formula | Window | Exclusions |
-| --- | --- | --- | --- |
-| Checkout conversion | Sessions with a confirmed booking / eligible checkout sessions | Seven days from session start | Sandbox and staff fixtures |
-| Refund submission timeliness | Submitted within ten minutes / eligible host cancellations | Rolling 28 days | Sandbox |
-
 ## Data lineage
 
 ### Definition
@@ -49,7 +36,7 @@ flowchart LR
   Fact --> Report[Settlement count by currency and day]
 ```
 
-A replay changes the received-message count, while the daily report counts one settled refund. Timely *submission* is measured from the outbox and acknowledgment timestamps and has a separate denominator. [Dashboard](<Dashboard Specification.md>)
+A replay changes the received-message count, while the daily report counts one settled refund. Timely *submission* is measured from the outbox and acknowledgment timestamps and has a separate denominator. [Dashboard](<dashboards/Dashboard Specification - Refund operations.md>)
 
 ## Quality checks
 
@@ -72,4 +59,4 @@ Which reports help readers interpret the measures?
 
 ### Content
 
-[Booking and refund dashboard](<Dashboard Specification.md>)
+[Booking and refund dashboard](<dashboards/Dashboard Specification - Refund operations.md>)

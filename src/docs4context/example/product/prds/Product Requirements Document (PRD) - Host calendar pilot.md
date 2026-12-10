@@ -79,7 +79,7 @@ flowchart TD
   Check -->|Confirmed| Keep[Keep the stay and offer different dates]
 ```
 
-If the host elects to cancel a confirmed stay, the existing cancellation screen must show the financial consequence before confirmation. [Host journey and handoffs](<../../design/Customer Journey Map.md>)
+If the host elects to cancel a confirmed stay, the existing cancellation screen must show the financial consequence before confirmation. [Host journey and handoffs](<../../design/journey-maps/Customer Journey Map - Guest stay.md>)
 
 ## Lifecycle
 

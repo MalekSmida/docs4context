@@ -42,7 +42,7 @@ flowchart LR
     signals --> alerts[Alerts]
 ```
 
-[Operations dashboard](<../data/Dashboard Specification.md>) groups by provider and creation cohort. Follow an individual booking using its booking, refund and provider references in the restricted case view.
+[Operations dashboard](<../data/dashboards/Dashboard Specification - Refund operations.md>) groups by provider and creation cohort. Follow an individual booking using its booking, refund and provider references in the restricted case view.
 
 ## Alerts
 

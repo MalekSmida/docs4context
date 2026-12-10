@@ -1,5 +1,5 @@
 ---
-definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric, the results measured in each period and the evidence for each drop-off.
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -10,16 +10,16 @@ updated: 2026-12-10
 
 ### Definition
 
-Which single metric expresses the value customers receive, and which input metrics drive it?
+Which single metric expresses the value customers receive, which input metrics drive it, and why does each matter?
 
 ### Content
 
-| Metric | Role | Definition |
+| Metric | Role | Why it matters |
 | --- | --- | --- |
-| Completed stays | North Star | Confirmed stays that reach check-in without a host cancellation, counted per week. |
-| Eligible checkout sessions | Input | Sessions that reach checkout with available dates and a quoted total. |
-| Hold-to-payment conversion | Input | Share of ten-minute holds that end in a captured charge. |
-| Repeat booking rate | Input | Share of guests who book again within 180 days of a completed stay. |
+| Completed stays | North Star | A completed stay is the value that both the guest and the host came for. |
+| Checkout conversion | Input | It shows whether a guest who finds an available home can finish booking it. |
+| Timely refund submission | Input | A guest whose stay was cancelled can rebook only when the refund is under way. |
+| Repeat booking rate | Input | It shows whether the promise of a confirmed stay was kept. |
 
 The [Metrics Dictionary](<Metrics Dictionary.md>) owns the formula and exclusions of each metric.
 
@@ -50,6 +50,33 @@ flowchart TD
 | Completed stay | Retention | The guest checks in and the host payout is released. | Confirmed stays that reach check-in | Marketplace Operations |
 | Repeat booking | Retention | A guest with a completed stay confirms another. | Guests who book again within 180 days | Product |
 | Shared listing | Referral | A visitor arrives from a link shared by a guest. | Completed stays followed by a shared visit | Marketing |
+
+## Measured results
+
+### Definition
+
+What did each funnel metric measure in each period, where does each figure come from, and how has it changed?
+
+### Content
+
+```mermaid
+xychart-beta
+    title "Checkout conversion by month, in percent"
+    x-axis [Mar, Apr, May]
+    y-axis "Percent" 0 --> 6
+    line [3.1, 3.4, 4.0]
+```
+
+| Period | Metric | Value | Source |
+| --- | --- | --- | --- |
+| March 2026 | Checkout conversion | 3.1% | Monthly analytics export |
+| March 2026 | Completed stays | 3,700 | Booking ledger |
+| April 2026 | Checkout conversion | 3.4% | Monthly analytics export |
+| April 2026 | Completed stays | 3,950 | Booking ledger |
+| May 2026 | Checkout conversion | 4.0% | [Organic search pilot report](<../operations/progress-reports/Progress Report - Organic search pilot.md>) |
+| May 2026 | Completed stays | 4,200 | Booking ledger |
+
+These fictional figures show the form. Add rows for each period and keep the earlier ones, so the page carries the history. A dated progress report explains what changed within a period.
 
 ## Drop-off diagnostics
 

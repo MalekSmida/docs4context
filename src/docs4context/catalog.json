@@ -2,6 +2,7 @@
   "diagrams": {
     "journey": ["flowchart", "graph", "journey"],
     "funnel": ["flowchart", "graph"],
+    "trend": ["xychart-beta"],
     "loop": ["flowchart", "graph"],
     "breakdown": ["flowchart", "graph"],
     "navigation": ["flowchart", "graph"],
@@ -28,7 +29,19 @@
   "agent_pointers": ["AGENTS.md", "CLAUDE.md"],
   "version": 2,
   "upgrades": [
-    {"version": 2, "add": ["CLAUDE.md"], "rename_sections": {
+    {"version": 2, "add": ["CLAUDE.md"], "move": {
+      "marketing/Decision Log.md": "operations/Decision Log.md",
+      "marketing/procedures/Standard Operating Procedure (SOP) - *.md": "operations/procedures/Standard Operating Procedure (SOP) - *.md",
+      "marketing/audits/Audit Report - *.md": "operations/audits/Audit Report - *.md",
+      "marketing/progress-reports/Progress Report - *.md": "operations/progress-reports/Progress Report - *.md",
+      "engineering/interfaces/Application Programming Interface (API) Specification.md": "engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - *.md",
+      "data/Dashboard Specification.md": "data/dashboards/Dashboard Specification - *.md",
+      "design/Customer Journey Map.md": "design/journey-maps/Customer Journey Map - *.md",
+      "legal/Data Processing Agreement (DPA).md": "legal/dpas/Data Processing Agreement (DPA) - *.md"
+    }, "remove_sections": {
+      "data/Event Tracking Plan.md": {"Metrics": "data/Metrics Dictionary.md"},
+      "platform/Service Catalog.md": {"Objectives": "platform/Service Level Objectives (SLOs).md"}
+    }, "rename_sections": {
       "engineering/rfcs/Request for Comments (RFC) - *.md": {"Context and proposal": "Motivation", "Alternatives and trade-offs": "Rationale and alternatives", "Before and after": "Reference-level explanation", "Open questions and decision": "Unresolved questions"},
       "platform/Backup and Recovery Plan.md": {"Restore and failover": "Recovery", "Integrity": "Reconstitution"},
       "design/accessibility-audits/Accessibility Audit - *.md": {"Scope and method": "Scope of review", "Findings": "Results and recommended actions"},
@@ -95,7 +108,7 @@
       }
     },
     {
-      "path": "design/Customer Journey Map.md",
+      "path": "design/journey-maps/Customer Journey Map - *.md",
       "title": "Customer Journey Map",
       "owner": "Design & Research",
       "definition": "Traces a user outcome across steps, actors, and handoffs.",
@@ -333,13 +346,13 @@
       }
     },
     {
-      "path": "engineering/interfaces/Application Programming Interface (API) Specification.md",
+      "path": "engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - *.md",
       "title": "Application Programming Interface (API) Specification",
       "owner": "Engineering",
       "definition": "Specifies a synchronous service API and its consumer contract.",
       "applies": "Synchronous APIs",
       "reference": "https://spec.openapis.org/oas/latest.html",
-      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/interfaces/Application Programming Interface (API) Specification.md", "note": "Docs4Context puts the machine-readable contract alongside its consumers, failure responses, compatibility promises and a worked interaction so a client developer can use the contract."},
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md", "note": "Docs4Context puts the machine-readable contract alongside its consumers, failure responses, compatibility promises and a worked interaction so a client developer can use the contract."},
       "sections": {
         "Consumers and access": {"definition": "Who consumes the API, and how do they authenticate?", "content": {"table": ["Consumer", "Authentication"]}},
         "Application programming interface (API) contract": {
@@ -410,10 +423,9 @@
       "definition": "Defines tracked events, derived metrics, and their lineage.",
       "applies": "Derived metrics or tracked events",
       "reference": "https://www.twilio.com/docs/segment/protocols/tracking-plan/create",
-      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/data/Event Tracking Plan.md", "note": "Docs4Context traces an emitted event through metric calculation and quality checks to the dashboard that uses it."},
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/data/Event Tracking Plan.md", "note": "Docs4Context traces an emitted event through its lineage and quality checks to the dashboard that uses it. Metric formulas live in the Metrics Dictionary."},
       "sections": {
         "Events": {"definition": "What triggers each event, and which properties are recorded?", "content": {"table": ["Event", "Trigger", "Properties"]}},
-        "Metrics": {"definition": "How is each metric calculated, over which window, and with which exclusions?", "content": {"table": ["Metric", "Formula", "Window", "Exclusions"]}},
         "Data lineage": {"definition": "How does a source event become the reported metric through identity resolution, deduplication, transformation and aggregation? Where is the transformation defined?", "content": {"diagram": "data-flow"}},
         "Quality checks": {"definition": "Which thresholds apply to data quality checks, and who owns them?", "content": {"table": ["Check", "Threshold", "Owner"]}},
         "Dashboards": {"definition": "Which reports help readers interpret the measures?", "content": "reference"}
@@ -569,14 +581,13 @@
       "path": "platform/Service Catalog.md",
       "title": "Service Catalog",
       "owner": "Platform & Reliability",
-      "definition": "Defines service ownership, objectives, and support commitments.",
+      "definition": "Defines service ownership, critical functions and support commitments.",
       "applies": "Operated service or support commitments",
       "reference": "https://backstage.io/docs/features/software-catalog/descriptor-format",
-      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Service Catalog.md", "note": "Docs4Context connects each critical function to its owner, service objectives, customer commitments and support coverage so a caller knows who can respond."},
+      "structure_source": {"title": "Worked example from Docs4Context’s original inventory", "url": "src/docs4context/example/platform/Service Catalog.md", "note": "Docs4Context connects each critical function to its owner, customer commitments and support coverage so a caller knows who can respond. Targets live in the Service Level Objectives page."},
       "sections": {
         "Ownership": {"definition": "Who handles each escalation, and how can they be reached?", "content": {"table": ["Role", "Escalation route"]}},
         "Critical functions": {"definition": "Which functions are essential, and who owns them?", "content": "list"},
-        "Objectives": {"definition": "Which indicators measure service levels, against which targets and over what windows?", "content": {"table": ["Indicator", "Formula", "Target", "Window"]}},
         "Customer commitments": {"definition": "Which terms govern the service commitments?", "content": "reference"},
         "Support coverage": {"definition": "What does support cover, and when is it available?", "content": {"table": ["Service", "Coverage"]}}
       }
@@ -885,23 +896,23 @@
       "path": "data/Metrics Dictionary.md",
       "title": "Metrics Dictionary",
       "owner": "Data & Analytics",
-      "definition": "Defines shared business metrics with their grain, formula, owner and interpretation rules.",
+      "definition": "Defines shared business metrics with their grain, formula, window, owner and interpretation rules.",
       "applies": "Teams report or decide on shared business metrics",
       "reference": "https://docs.getdbt.com/docs/build/metrics-overview",
       "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/data/Metrics Dictionary.md", "note": "Docs4Context puts the definition of each metric beside the exclusions and reconciliation rules that explain why two reports might differ."},
       "sections": {
-        "Metric definitions": {"definition": "What is the grain, formula and owner of each measure?", "content": {"table": ["Metric", "Grain", "Definition", "Owner"]}},
+        "Metric definitions": {"definition": "What are the grain, formula, measurement window and owner of each metric?", "content": {"table": ["Metric", "Grain", "Formula", "Window", "Owner"]}},
         "Exclusions and reconciliation": {"definition": "Which exclusions and checks matter when interpreting the measures?", "content": "prose"}
       }
     },
     {
-      "path": "data/Dashboard Specification.md",
+      "path": "data/dashboards/Dashboard Specification - *.md",
       "title": "Dashboard Specification",
       "owner": "Data & Analytics",
       "definition": "Specifies a shared dashboard with its audience, the decisions it supports, its views and filters, and the source and freshness of its data.",
       "applies": "A dashboard informs recurring decisions",
       "reference": "https://handbook.gitlab.com/handbook/business-technology/data-team/",
-      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/data/Dashboard Specification.md", "note": "Docs4Context starts with the decision a viewer needs to make and connects each dashboard view to its inputs and their freshness."},
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/data/dashboards/Dashboard Specification - Refund operations.md", "note": "Docs4Context starts with the decision a viewer needs to make and connects each dashboard view to its inputs and their freshness."},
       "sections": {
         "Audience and decisions": {"definition": "Who uses the dashboard, and what decision does it support?", "content": "prose"},
         "Views and filters": {"definition": "What does each view display, at what grain, and with which filters?", "content": {"table": ["View", "Grain", "Filter"]}},
@@ -1000,7 +1011,7 @@
       }
     },
     {
-      "path": "legal/Data Processing Agreement (DPA).md",
+      "path": "legal/dpas/Data Processing Agreement (DPA) - *.md",
       "title": "Data Processing Agreement (DPA)",
       "owner": "Legal & Privacy",
       "definition": "Records the roles, instructions, processing scope and safeguards agreed between a controller and a processor.",
@@ -1190,11 +1201,11 @@
       }
     },
     {
-      "path": "marketing/procedures/Standard Operating Procedure (SOP) - *.md",
+      "path": "operations/procedures/Standard Operating Procedure (SOP) - *.md",
       "title": "Standard Operating Procedure (SOP)",
-      "owner": "Marketing",
-      "definition": "Specifies how to perform, verify and record a recurring marketing operation.",
-      "applies": "A marketing operator repeatedly performs a controlled task",
+      "owner": "Operations",
+      "definition": "Specifies how to perform, verify and record a recurring operation.",
+      "applies": "An operator repeatedly performs a controlled task",
       "reference": "https://www.epa.gov/sites/default/files/2015-06/documents/g6-final.pdf",
       "structure_source": {"title": "US EPA guidance on SOPs", "note": "The EPA’s SOP guidance informs purpose, preparation, procedural steps, quality checks and records. Docs4Context groups these elements under three headings."},
       "sections": {
@@ -1204,11 +1215,11 @@
       }
     },
     {
-      "path": "marketing/Decision Log.md",
+      "path": "operations/Decision Log.md",
       "title": "Decision Log",
-      "owner": "Marketing",
-      "definition": "Records marketing decisions, their evidence, accountable owners and superseding decisions.",
-      "applies": "Marketing maintains a dated record of material decisions",
+      "owner": "Operations",
+      "definition": "Records material decisions with their evidence, accountable owners and superseding decisions.",
+      "applies": "A team keeps a dated record of decisions that are not architecture decisions",
       "reference": "https://pm2.europa.eu/pm2-artefacts_en",
       "structure_source": {"title": "European Commission PM² artefacts", "note": "PM² supplies the decision log as a project record. Docs4Context sets its own fields and asks who has authority to make the decisions recorded here."},
       "sections": {
@@ -1217,11 +1228,11 @@
       }
     },
     {
-      "path": "marketing/progress-reports/Progress Report - *.md",
+      "path": "operations/progress-reports/Progress Report - *.md",
       "title": "Progress Report",
-      "owner": "Marketing",
+      "owner": "Operations",
       "definition": "Reports work completed in a defined period, observed results, blockers and the next decisions.",
-      "applies": "A marketing owner reports progress against a dated plan",
+      "applies": "An owner reports progress against a dated plan",
       "reference": "https://pm2.europa.eu/pm2-artefacts_en",
       "structure_source": {"title": "European Commission PM² artefacts", "note": "PM² supplies the project progress report as a recurring record. The kit organizes it around the baseline, evidence of results and decisions needed next."},
       "sections": {
@@ -1231,13 +1242,13 @@
       }
     },
     {
-      "path": "marketing/audits/Audit Report - *.md",
+      "path": "operations/audits/Audit Report - *.md",
       "title": "Audit Report",
-      "owner": "Marketing",
-      "definition": "Records the scope, criteria, evidence, findings and follow-up of a marketing audit.",
-      "applies": "Marketing examines a channel, published asset or funnel against stated criteria",
-      "reference": "https://www.ama.org/toolkits/web-content-audit-tool/",
-      "structure_source": {"title": "AMA content audit template", "note": "The American Marketing Association provides a content audit example. Docs4Context designed the broader scope, findings and follow-up outline so it can also record audits of other marketing work."},
+      "owner": "Operations",
+      "definition": "Records the scope, criteria, evidence, findings and follow-up of an audit.",
+      "applies": "A team examines a process, channel or published asset against stated criteria",
+      "reference": "https://www.gao.gov/assets/gao-24-106786.pdf",
+      "structure_source": {"title": "GAO Government Auditing Standards, 2024 revision", "url": "https://www.gao.gov/assets/gao-24-106786.pdf", "note": "Paragraph 9.10 lists what an audit report contains: the objectives, scope and methodology, then the findings, conclusions and recommendations. The kit groups them into three sections and follows each corrective action to its verification."},
       "sections": {
         "Scope and method": {"definition": "What period, sample, criteria, evidence source and limits define the examination?", "content": "prose"},
         "Findings": {"definition": "What evidence supports each finding, how significant was it, and what was its disposition at the time of review?", "content": {"table": ["Finding", "Evidence", "Impact", "Disposition"]}},
@@ -1318,13 +1329,14 @@
       "path": "data/Funnel and Growth Model.md",
       "title": "Funnel and Growth Model",
       "owner": "Data & Analytics",
-      "definition": "Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.",
+      "definition": "Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric, the results measured in each period and the evidence for each drop-off.",
       "applies": "Growth is measured across acquisition, activation, retention, referral or revenue",
       "reference": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version",
-      "structure_source": {"title": "Dave McClure’s Startup Metrics for Pirates", "url": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version", "note": "The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the drop-off diagnostics and the loops are the kit’s additions."},
+      "structure_source": {"title": "Dave McClure’s Startup Metrics for Pirates", "url": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version", "note": "The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the measured results by period, the drop-off diagnostics and the loops are the kit’s additions."},
       "sections": {
-        "North Star metric and inputs": {"definition": "Which single metric expresses the value customers receive, and which input metrics drive it?", "content": {"table": ["Metric", "Role", "Definition"]}},
+        "North Star metric and inputs": {"definition": "Which single metric expresses the value customers receive, which input metrics drive it, and why does each matter?", "content": {"table": ["Metric", "Role", "Why it matters"]}},
         "Funnel stages": {"definition": "Which stages does a customer pass through, what marks entry to each, and how is conversion to the next measured?", "content": {"all": [{"diagram": "funnel"}, {"table": ["Stage", "AARRR category", "Entry event", "Conversion metric", "Owner"]}]}},
+        "Measured results": {"definition": "What did each funnel metric measure in each period, where does each figure come from, and how has it changed?", "content": {"all": [{"diagram": "trend"}, {"table": ["Period", "Metric", "Value", "Source"]}]}},
         "Drop-off diagnostics": {"definition": "Where do customers leave, what evidence explains it, and what action follows?", "content": {"table": ["Stage", "Drop-off", "Evidence", "Action"]}},
         "Retention and referral loops": {"definition": "Which loops bring customers back or bring new ones, and what keeps each loop turning?", "content": {"diagram": "loop"}, "optional": true}
       }

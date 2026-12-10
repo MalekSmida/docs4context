@@ -2,7 +2,7 @@ import json
 import os
 import re
 import sqlite3
-from contextlib import closing, redirect_stdout
+from contextlib import closing, redirect_stderr, redirect_stdout
 from io import StringIO
 import subprocess
 import tempfile
@@ -16,15 +16,17 @@ import yaml
 from docs4context.repository import CATALOG, DOCS_DIR, INVENTORY, PACKAGE, Snapshot
 from docs4context.examples import initialize
 from docs4context.validation import check, diagram_fits, parse_page
+from docs4context.cli import check_documentation
 from docs4context.definitions import refresh_definitions, upgrade
+from docs4context.moves import relinked
 
 
 def replace_contract(api, replacement):
     original = api.read_text()
-    link = "[booking OpenAPI contract](<contracts/OpenAPI Specification - Booking.yaml>)"
+    link = "[booking OpenAPI contract](<../contracts/OpenAPI Specification - Booking.yaml>)"
     assert link in original
     api.write_text(original.replace(link, replacement))
-    (api.parent / "contracts/OpenAPI Specification - Booking.yaml").unlink()
+    (api.parent.parent / "contracts/OpenAPI Specification - Booking.yaml").unlink()
 
 
 class ValidationTests(unittest.TestCase):
@@ -122,8 +124,8 @@ class ValidationTests(unittest.TestCase):
         access = root / "security/Identity and Access Management (IAM).md"
         access.write_text(access.read_text().replace("## Authentication", "### Authentication")
                           .replace("| Actor | Resource | Action |", "| Actor | Resource | Note |"))
-        api = root / "engineering/interfaces/Application Programming Interface (API) Specification.md"
-        replace_contract(api, "[Overview](../../README.md)")
+        api = root / "engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md"
+        replace_contract(api, "[Overview](../../../README.md)")
         errors = self.errors()
         self.assertIn("Authentication (AuthN): Missing", errors)
         self.assertIn("Authorization (AuthZ) and permissions: Expected a populated table", errors)
@@ -133,19 +135,19 @@ class ValidationTests(unittest.TestCase):
         root = self.scaffold()
         first = root / "platform/runbooks/Operator Runbook - Refund submission.md"
         first.with_name("Operator Runbook - Another operation.md").write_bytes(first.read_bytes())
-        (root / "data/Dashboard Specification.md").unlink()
+        (root / "data/dashboards/Dashboard Specification - Refund operations.md").unlink()
         errors = self.errors()
         self.assertIn("applicable.files: add platform/runbooks/Operator Runbook - Another operation.md", errors)
-        self.assertIn("applicable.files → data/Dashboard Specification.md: remove the stale entry", errors)
+        self.assertIn("applicable.files → data/dashboards/Dashboard Specification - Refund operations.md: remove the stale entry", errors)
 
     def test_staged_check_reads_index_for_docs_and_external_contracts(self):
         self.git("init", "-q")
         root = self.scaffold()
-        api = root / "engineering/interfaces/Application Programming Interface (API) Specification.md"
+        api = root / "engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md"
         external = self.repo / "schema.yaml"
         valid_contract = "openapi: 3.1.0\ninfo: {title: Test, version: 1.0.0}\npaths: {}\n"
         external.write_text(valid_contract)
-        replace_contract(api, "[External contract](../../../schema.yaml)")
+        replace_contract(api, "[External contract](../../../../schema.yaml)")
         self.git("add", ".")
         self.assertEqual(self.errors(staged=True), "")
         external.write_text("title: Missing OpenAPI declaration")
@@ -583,7 +585,6 @@ class ValidationTests(unittest.TestCase):
         current = inventory.read_text()
         self.assertIn(f"\ncatalog: {CATALOG['version']}\n", current)
         # Documentation written with the first catalog: no version, no pointer, generic family titles.
-        inventory.write_text(current.replace(f"catalog: {CATALOG['version']}\n", ""))
         pointer.unlink()
         titled = runbook.read_text()
         runbook.write_text(titled.replace("# Operator Runbook - Refund submission\n", "# Operator Runbook\n"))
@@ -596,23 +597,73 @@ class ValidationTests(unittest.TestCase):
         self.assertIn("(ToS).md#price-payment-and-delivery>", renamed[pricing])
         pricing.write_text(renamed[pricing].replace("#price-payment-and-delivery>", "#plans-and-commitments>"))
         dictionary.write_text(renamed[dictionary].replace("## Business rules\n", "## Derivations\n"))
+        # The first catalog kept these pages elsewhere: one under marketing, one as a single page.
+        log, linking = root / "operations/Decision Log.md", root / "platform/Observability.md"
+        dashboard = root / "data/dashboards/Dashboard Specification - Refund operations.md"
+        moved = {log: log.read_text(), dashboard: dashboard.read_text(), linking: linking.read_text()}
+        link = "](<../data/dashboards/Dashboard Specification - Refund operations.md>)"
+        self.assertIn(link, moved[linking])
+        linking.write_text(moved[linking].replace(link, "](<../data/Dashboard Specification.md>)"))
+        old_log, old_dashboard = root / "marketing/Decision Log.md", root / "data/Dashboard Specification.md"
+        old_log.write_text(relinked(moved[log], "operations/Decision Log.md", "marketing/Decision Log.md", {}))
+        old_dashboard.write_text(relinked(moved[dashboard], "data/dashboards/Dashboard Specification - Refund operations.md",
+                                          "data/Dashboard Specification.md", {})
+                                 .replace("# Dashboard Specification - Refund operations\n", "# Dashboard Specification\n"))
+        log.unlink()
+        dashboard.unlink()
+        dashboard.parent.rmdir()
+        legacy = (current.replace(f"catalog: {CATALOG['version']}\n", "")
+                  .replace("path: operations/Decision Log.md", "path: marketing/Decision Log.md")
+                  .replace("path: data/dashboards/Dashboard Specification - Refund operations.md", "path: data/Dashboard Specification.md"))
+        self.assertNotEqual(legacy.count("marketing/Decision Log.md"), 0)
+        inventory.write_text(legacy)
         omission = {"path": "data/Data Dictionary.md", "section": "Derivations",
                     "definition": "How are calculated field values derived?", "reason": "No field is calculated."}
         self.assertEqual(self.errors(), f"{relative / INVENTORY}: this documentation follows catalog 1 and the "
                          f"installed kit provides catalog {CATALOG['version']}. Run docs4context upgrade to preview "
                          "the changes, then docs4context upgrade --write.")
+        with redirect_stderr(StringIO()) as reported:
+            self.assertEqual(check_documentation(snapshot, relative), 1)
+        self.assertIn("Run docs4context upgrade to preview the changes", reported.getvalue())
         with redirect_stdout(StringIO()) as preview:
-            self.assertEqual(upgrade(snapshot, relative), 6)
+            self.assertEqual(upgrade(snapshot, relative), 8)
         self.assertIn(f"Would add {relative / 'CLAUDE.md'}.", preview.getvalue())
+        self.assertIn(f"Would move {relative / 'marketing/Decision Log.md'} to {relative / 'operations/Decision Log.md'}.",
+                      preview.getvalue())
+        self.assertTrue(old_log.exists())
         self.assertIn("-## Restore and failover\n+## Recovery\n", preview.getvalue())
         self.assertFalse(pointer.exists())
+        with redirect_stdout(StringIO()) as applied:
+            upgrade(snapshot, relative, True)
+        self.assertIn("Rename “Main” in the file name", applied.getvalue())
+        # A single page that became a family receives a placeholder subject for its owner to rename.
+        placeholder = dashboard.with_name("Dashboard Specification - Main.md")
+        self.assertEqual(placeholder.read_text(), moved[dashboard].replace("- Refund operations\n", "- Main\n", 1))
+        self.assertFalse(old_log.exists() or old_dashboard.exists())
+        self.assertEqual(log.read_text(), moved[log])
+        self.assertEqual(linking.read_text(), moved[linking].replace("- Refund operations.md>", "- Main.md>"))
+        self.assertEqual(inventory.read_text(), current.replace("Dashboard Specification - Refund operations.md",
+                                                                "Dashboard Specification - Main.md"))
+        self.assertEqual(runbook.read_text(), titled)
+        for page, text in renamed.items():
+            self.assertEqual(page.read_text(), text)
+        placeholder.rename(dashboard)
+        dashboard.write_text(moved[dashboard])
+        linking.write_text(moved[linking])
+        for page in (root / "platform/Capacity and Cost.md", root / "data/Event Tracking Plan.md"):
+            page.write_text(page.read_text().replace("Dashboard Specification - Main.md>", "Dashboard Specification - Refund operations.md>"))
+        inventory.write_text(current)
         with redirect_stdout(StringIO()):
-            self.assertEqual(upgrade(snapshot, relative, True), 6)
-            self.assertEqual(inventory.read_text(), current)
-            self.assertEqual(runbook.read_text(), titled)
-            for page, text in renamed.items():
-                self.assertEqual(page.read_text(), text)
             self.assertEqual(self.errors(), "")
+        # A section that left the catalog stays in place until its author moves the content.
+        plan_page = root / "data/Event Tracking Plan.md"
+        tracking = plan_page.read_text()
+        plan_page.write_text(tracking + "\n## Metrics\n\n### Definition\n\nHow is each metric calculated?\n\n### Content\n\nKept.\n")
+        with redirect_stdout(StringIO()):
+            self.assertEqual(refresh_definitions(snapshot, relative, True), 0)
+        self.assertEqual(self.errors(), f"{relative / 'data/Event Tracking Plan.md'} → Metrics: This section left the catalog. "
+                         "Move its content to data/Metrics Dictionary.md, then delete the heading here.")
+        plan_page.write_text(tracking)
         # An omission recorded under an old heading follows the rename, and keeps its reason.
         data = yaml.safe_load(current)
         data["not_applicable"]["sections"].append(omission)

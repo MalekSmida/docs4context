@@ -1,7 +1,7 @@
 ---
 definition: Sets measurable reliability targets for critical user journeys and the response when an error budget is spent.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Service Level Objectives (SLOs)
@@ -17,6 +17,12 @@ Which user operation is critical, and how is success measured?
 When a host cancels a paid stay, measure elapsed time from the committed cancellation to the first confirmed processor submission. Use all eligible production cancellations, including those still waiting, so a stalled worker appears in the denominator.
 
 For guest discovery, measure from the booking primary’s committed calendar change to applying it in the search index and invalidating affected query-cache entries. Count all committed public calendar changes in the window. A change still unapplied after five seconds is late. A correctly rejected overlapping checkout is a successful inventory decision. Duplicate confirmed nights are an integrity incident at any volume.
+
+Each indicator is a ratio of good events to eligible events:
+
+- Timely refund submission: eligible cancellations submitted within ten minutes / all eligible cancellations.
+- Successful booking reads: successful authorized trip reads / authorized attempts.
+- Calendar freshness: changes applied and invalidated within five seconds / committed public calendar changes.
 
 ## Service level objectives (SLOs) and error budget
 

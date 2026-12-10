@@ -20,7 +20,7 @@ applicable:
   - path: product/capabilities/Capability Specification - Listing publication.md
     definition: Defines the actors, rules, and observable outcomes of a product capability.
     state: example
-  - path: design/Customer Journey Map.md
+  - path: design/journey-maps/Customer Journey Map - Guest stay.md
     definition: Traces a user outcome across steps, actors, and handoffs.
     state: example
   - path: product/Pricing & Packaging.md
@@ -62,7 +62,7 @@ applicable:
   - path: data/Data Lifecycle.md
     definition: Traces data from collection through processing, retention, and deletion.
     state: example
-  - path: engineering/interfaces/Application Programming Interface (API) Specification.md
+  - path: engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md
     definition: Specifies a synchronous service API and its consumer contract.
     state: example
   - path: engineering/interfaces/Events and Messaging.md
@@ -105,7 +105,7 @@ applicable:
     definition: Records user-visible changes and compatibility across versions.
     state: example
   - path: platform/Service Catalog.md
-    definition: Defines service ownership, objectives, and support commitments.
+    definition: Defines service ownership, critical functions and support commitments.
     state: example
   - path: platform/Observability.md
     definition: Documents service monitoring signals, alerts, and dashboards.
@@ -171,9 +171,9 @@ applicable:
     definition: Reviews a customer-impacting incident, covering its impact, timeline, causes, response and corrective actions.
     state: example
   - path: data/Metrics Dictionary.md
-    definition: Defines shared business metrics with their grain, formula, owner and interpretation rules.
+    definition: Defines shared business metrics with their grain, formula, window, owner and interpretation rules.
     state: example
-  - path: data/Dashboard Specification.md
+  - path: data/dashboards/Dashboard Specification - Refund operations.md
     definition: Specifies a shared dashboard with its audience, the decisions it supports, its views and filters, and the source and freshness of its data.
     state: example
   - path: data/experiments/Experiment Report - Host calendar pilot.md
@@ -197,7 +197,7 @@ applicable:
   - path: legal/Record of Processing Activities (RoPA).md
     definition: Inventories personal data processing activities with their purposes, data subjects, recipients, transfers and retention.
     state: example
-  - path: legal/Data Processing Agreement (DPA).md
+  - path: legal/dpas/Data Processing Agreement (DPA) - Notification processor.md
     definition: Records the roles, instructions, processing scope and safeguards agreed between a controller and a processor.
     state: example
   - path: legal/Terms of Service (ToS).md
@@ -233,17 +233,17 @@ applicable:
   - path: marketing/plans/Marketing Plan - Organic search.md
     definition: Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.
     state: example
-  - path: marketing/procedures/Standard Operating Procedure (SOP) - Campaign attribution.md
-    definition: Specifies how to perform, verify and record a recurring marketing operation.
+  - path: operations/procedures/Standard Operating Procedure (SOP) - Campaign attribution.md
+    definition: Specifies how to perform, verify and record a recurring operation.
     state: example
-  - path: marketing/Decision Log.md
-    definition: Records marketing decisions, their evidence, accountable owners and superseding decisions.
+  - path: operations/Decision Log.md
+    definition: Records material decisions with their evidence, accountable owners and superseding decisions.
     state: example
-  - path: marketing/progress-reports/Progress Report - Organic search pilot.md
+  - path: operations/progress-reports/Progress Report - Organic search pilot.md
     definition: Reports work completed in a defined period, observed results, blockers and the next decisions.
     state: example
-  - path: marketing/audits/Audit Report - Destination prices.md
-    definition: Records the scope, criteria, evidence, findings and follow-up of a marketing audit.
+  - path: operations/audits/Audit Report - Destination prices.md
+    definition: Records the scope, criteria, evidence, findings and follow-up of an audit.
     state: example
   - path: legal/Cookie Notice.md
     definition: Explains device storage, its purposes, duration, providers and the choices available to visitors.
@@ -261,7 +261,7 @@ applicable:
     definition: Guides a reader who already knows the system through one task, from prerequisites to a confirmed result.
     state: example
   - path: data/Funnel and Growth Model.md
-    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric, the results measured in each period and the evidence for each drop-off.
     state: example
   - path: product/Product Breakdown Structure (PBS).md
     definition: Breaks the product into areas, capabilities and features, with the status, specification and owner of each feature.

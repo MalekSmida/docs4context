@@ -60,7 +60,7 @@ Which measurements support the capacity assumptions?
 
 ### Content
 
-[Operations dashboard](<../data/Dashboard Specification.md>) compares backlog age, submission rate and processor failures. The [delay review](<postmortems/Incident Postmortem - Delayed refunds.md>) records the affected cohort, retry limits and time to recovery.
+[Operations dashboard](<../data/dashboards/Dashboard Specification - Refund operations.md>) compares backlog age, submission rate and processor failures. The [delay review](<postmortems/Incident Postmortem - Delayed refunds.md>) records the affected cohort, retry limits and time to recovery.
 
 The following are illustrative staging observations for the worked holiday peak. They supply a repeatable load profile for the reader.
 

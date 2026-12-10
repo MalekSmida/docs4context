@@ -15,11 +15,12 @@ from .validation import check
 
 
 def check_documentation(snapshot, root, show_omissions=False):
-    inventory = load_inventory(snapshot, root)
-    errors, counts = check(snapshot, root, inventory)
+    # check reads the inventory itself, so documentation written for another catalog gets the upgrade instruction.
+    errors, counts = check(snapshot, root)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
+    inventory = load_inventory(snapshot, root)
     files = counts.pop("omitted files/families")
     sections = counts.pop("omitted sections")
     summary = ", ".join(f"{n} {label}" for label, n in sorted(counts.items()))

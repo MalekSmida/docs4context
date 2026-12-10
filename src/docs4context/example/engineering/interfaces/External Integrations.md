@@ -81,6 +81,6 @@ Which interfaces and terms govern the integration?
 
 ### Content
 
-[Cancellation API](<Application Programming Interface (API) Specification.md>) · [Event payloads](<Events and Messaging.md>)
+[Cancellation API](<api-specifications/Application Programming Interface (API) Specification - Booking.md>) · [Event payloads](<Events and Messaging.md>)
 
 The processor supplies daily itemized movements with stable reference, amount and currency. Finance matches each to a booking before closing the day. An aggregate total cannot establish which guest was refunded. [Statement reconciliation](<../../platform/runbooks/Operator Runbook - Booking reconciliation.md>)

@@ -13,9 +13,9 @@ from markdown_it.tree import SyntaxTreeNode
 
 from .examples import example_hint, example_page, validation_command
 from .migration import MIGRATION, check_migration
-from .omissions import (STATE_CHOICES, InventoryLoader, expected_title, load_inventory, match_role,
+from .omissions import (STATE_CHOICES, InventoryLoader, expected_title, load_inventory, match_role, read_inventory,
                         missing_hint)
-from .repository import CATALOG, INVENTORY, ROLES_BY_PATH, local_target
+from .repository import CATALOG, INVENTORY, REMOVED_SECTIONS, ROLES_BY_PATH, local_target
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
 
@@ -304,7 +304,9 @@ class Document:
         for heading, blocks in self.sections.items():
             spec = role["sections"].get(heading)
             if spec is None:
-                self.error(heading, "Use a level-two heading from the catalog for this document.")
+                owner = REMOVED_SECTIONS.get(role["path"], {}).get(heading)
+                self.error(heading, f"This section left the catalog. Move its content to {owner}, then delete the heading here."
+                           if owner else "Use a level-two heading from the catalog for this document.")
                 continue
             if (len(blocks) < 3 or not is_subheading(blocks[0], "Definition")
                     or blocks[1].type != "paragraph"
@@ -365,13 +367,15 @@ def check(snapshot, root, inventory=None):
     errors = []
     counts = Counter()
     documents = set()
+    # Read the catalog version first: an inventory written for another catalog may name paths this one lacks.
+    followed = inventory.catalog if inventory else read_inventory(snapshot, root / INVENTORY).get("catalog", 1)
+    if followed != CATALOG["version"]:
+        action = ("Run docs4context upgrade to preview the changes, then docs4context upgrade --write."
+                  if followed < CATALOG["version"] else "Use the kit version recorded in README.md.")
+        return [f"{root / INVENTORY}: this documentation follows catalog {followed} and the "
+                f"installed kit provides catalog {CATALOG['version']}. {action}"], counts
     if inventory is None:
         inventory = load_inventory(snapshot, root)
-    if inventory.catalog != CATALOG["version"]:
-        action = ("Run docs4context upgrade to preview the changes, then docs4context upgrade --write."
-                  if inventory.catalog < CATALOG["version"] else "Use the kit version recorded in README.md.")
-        return [f"{root / INVENTORY}: this documentation follows catalog {inventory.catalog} and the "
-                f"installed kit provides catalog {CATALOG['version']}. {action}"], counts
     by_role = defaultdict(list)
     evidence = set()
     referenced = set()

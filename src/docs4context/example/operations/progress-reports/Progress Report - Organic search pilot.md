@@ -14,7 +14,7 @@ What is the reporting date, who is accountable, and what were the baseline commi
 
 ### Content
 
-Marketing lead, June 1–5. The [Marketing Plan](<../plans/Marketing Plan - Organic search.md>) commits to correcting two pilot pages before inviting more traffic. The baseline audit found three stale prices in ten pages.
+Marketing lead, June 1–5. The [Marketing Plan](<../../marketing/plans/Marketing Plan - Organic search.md>) commits to correcting two pilot pages before inviting more traffic. The baseline audit found three stale prices in ten pages.
 
 ## Results and evidence
 

@@ -1,7 +1,7 @@
 ---
-definition: Defines service ownership, objectives, and support commitments.
+definition: Defines service ownership, critical functions and support commitments.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Service Catalog
@@ -33,20 +33,6 @@ Which functions are essential, and who owns them?
 - Prevent overlapping paid stays.
 - Cancel future host stays and retain refund obligations.
 - Reconcile processor movements daily before releasing exceptions.
-
-## Objectives
-
-### Definition
-
-Which indicators measure service levels, against which targets and over what windows?
-
-### Content
-
-| Indicator | Formula | Target | Window |
-| --- | --- | --- | --- |
-| Timely refund submission | Eligible cancellations submitted in ten minutes / all eligible cancellations | 99% | Rolling 28 days |
-| Successful booking reads | Successful authorized trip reads / authorized attempts | 99.9% | Rolling 28 days |
-| Calendar freshness | Changes applied and invalidated within five seconds / committed public calendar changes | 99% | Rolling 28 days |
 
 ## Customer commitments
 
