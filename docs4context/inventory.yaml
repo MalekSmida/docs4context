@@ -119,7 +119,7 @@ not_applicable:
     definition: Guides a reader who already knows the system through one task, from prerequisites to a confirmed result.
     reason: The User Guide and the Development Guide cover every task a user or contributor repeats.
   - path: data/Funnel and Growth Model.md
-    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric, the results measured in each period and the evidence for each drop-off.
     reason: The project is a free tool and measures no acquisition, activation or revenue stage.
   - path: product/Product Breakdown Structure (PBS).md
     definition: Breaks the product into areas, capabilities and features, with the status, specification and owner of each feature.

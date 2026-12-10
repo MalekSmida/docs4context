@@ -44,7 +44,7 @@ Docs4Context separates the hypothesis and design from observed results so reader
 
 ### Funnel and Growth Model
 
-The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the drop-off diagnostics and the loops are the kit’s additions. [Dave McClure’s Startup Metrics for Pirates](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version)
+The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the measured results by period, the drop-off diagnostics and the loops are the kit’s additions. [Dave McClure’s Startup Metrics for Pirates](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version)
 
 ### Metrics Dictionary
 

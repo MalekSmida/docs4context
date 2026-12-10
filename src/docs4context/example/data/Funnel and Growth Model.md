@@ -1,5 +1,5 @@
 ---
-definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric, the results measured in each period and the evidence for each drop-off.
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -50,6 +50,33 @@ flowchart TD
 | Completed stay | Retention | The guest checks in and the host payout is released. | Confirmed stays that reach check-in | Marketplace Operations |
 | Repeat booking | Retention | A guest with a completed stay confirms another. | Guests who book again within 180 days | Product |
 | Shared listing | Referral | A visitor arrives from a link shared by a guest. | Completed stays followed by a shared visit | Marketing |
+
+## Measured results
+
+### Definition
+
+What did each funnel metric measure in each period, where does each figure come from, and how has it changed?
+
+### Content
+
+```mermaid
+xychart-beta
+    title "Checkout conversion by month, in percent"
+    x-axis [Mar, Apr, May]
+    y-axis "Percent" 0 --> 6
+    line [3.1, 3.4, 4.0]
+```
+
+| Period | Metric | Value | Source |
+| --- | --- | --- | --- |
+| March 2026 | Checkout conversion | 3.1% | Monthly analytics export |
+| March 2026 | Completed stays | 3,700 | Booking ledger |
+| April 2026 | Checkout conversion | 3.4% | Monthly analytics export |
+| April 2026 | Completed stays | 3,950 | Booking ledger |
+| May 2026 | Checkout conversion | 4.0% | [Organic search pilot report](<../operations/progress-reports/Progress Report - Organic search pilot.md>) |
+| May 2026 | Completed stays | 4,200 | Booking ledger |
+
+These fictional figures show the form. Add rows for each period and keep the earlier ones, so the page carries the history. A dated progress report explains what changed within a period.
 
 ## Drop-off diagnostics
 

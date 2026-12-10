@@ -2,6 +2,7 @@
   "diagrams": {
     "journey": ["flowchart", "graph", "journey"],
     "funnel": ["flowchart", "graph"],
+    "trend": ["xychart-beta"],
     "loop": ["flowchart", "graph"],
     "breakdown": ["flowchart", "graph"],
     "navigation": ["flowchart", "graph"],
@@ -1328,13 +1329,14 @@
       "path": "data/Funnel and Growth Model.md",
       "title": "Funnel and Growth Model",
       "owner": "Data & Analytics",
-      "definition": "Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.",
+      "definition": "Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric, the results measured in each period and the evidence for each drop-off.",
       "applies": "Growth is measured across acquisition, activation, retention, referral or revenue",
       "reference": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version",
-      "structure_source": {"title": "Dave McClure’s Startup Metrics for Pirates", "url": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version", "note": "The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the drop-off diagnostics and the loops are the kit’s additions."},
+      "structure_source": {"title": "Dave McClure’s Startup Metrics for Pirates", "url": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version", "note": "The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the measured results by period, the drop-off diagnostics and the loops are the kit’s additions."},
       "sections": {
         "North Star metric and inputs": {"definition": "Which single metric expresses the value customers receive, which input metrics drive it, and why does each matter?", "content": {"table": ["Metric", "Role", "Why it matters"]}},
         "Funnel stages": {"definition": "Which stages does a customer pass through, what marks entry to each, and how is conversion to the next measured?", "content": {"all": [{"diagram": "funnel"}, {"table": ["Stage", "AARRR category", "Entry event", "Conversion metric", "Owner"]}]}},
+        "Measured results": {"definition": "What did each funnel metric measure in each period, where does each figure come from, and how has it changed?", "content": {"all": [{"diagram": "trend"}, {"table": ["Period", "Metric", "Value", "Source"]}]}},
         "Drop-off diagnostics": {"definition": "Where do customers leave, what evidence explains it, and what action follows?", "content": {"table": ["Stage", "Drop-off", "Evidence", "Action"]}},
         "Retention and referral loops": {"definition": "Which loops bring customers back or bring new ones, and what keeps each loop turning?", "content": {"diagram": "loop"}, "optional": true}
       }
