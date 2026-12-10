@@ -115,6 +115,24 @@ applicable:
     state: current
 not_applicable:
   files:
+  - path: engineering/how-to/How-to Guide - *.md
+    definition: Guides a reader who already knows the system through one task, from prerequisites to a confirmed result.
+    reason: The User Guide and the Development Guide cover every task a user or contributor repeats.
+  - path: data/Funnel and Growth Model.md
+    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+    reason: The project is a free tool and measures no acquisition, activation or revenue stage.
+  - path: product/Product Breakdown Structure (PBS).md
+    definition: Breaks the product into areas, capabilities and features, with the status, specification and owner of each feature.
+    reason: The Current Product Specification lists every capability in one table.
+  - path: design/Information Architecture.md
+    definition: Describes how the product’s pages and content are organized, labelled and addressed.
+    reason: The product is a command-line tool without pages or navigation.
+  - path: legal/consent-records/Consent Record - *.md
+    definition: Records how consent is requested, what people were shown, what is stored for each decision and how the mechanism was verified, as it stood on a date.
+    reason: The tool collects no personal data and stores nothing on a device that would need consent.
+  - path: executive/Budget.md
+    definition: States expected income, fixed costs and variable costs for a period, with the assumptions behind them and the variance that calls for a review.
+    reason: The project has no income and no planned spending.
   - path: engineering/rfcs/Request for Comments (RFC) - *.md
     definition: Proposes a change for review, compares the alternatives, and records the open questions and the decision reached.
     reason: No engineering proposal is currently open for comment.

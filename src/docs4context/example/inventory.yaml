@@ -257,6 +257,24 @@ applicable:
   - path: platform/transitions/Transition Checklist - Refund worker support.md
     definition: Records the scope, readiness evidence, exceptions and acceptance of an operational handover.
     state: example
+  - path: engineering/how-to/How-to Guide - Resend a booking receipt.md
+    definition: Guides a reader who already knows the system through one task, from prerequisites to a confirmed result.
+    state: example
+  - path: data/Funnel and Growth Model.md
+    definition: Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.
+    state: example
+  - path: product/Product Breakdown Structure (PBS).md
+    definition: Breaks the product into areas, capabilities and features, with the status, specification and owner of each feature.
+    state: example
+  - path: design/Information Architecture.md
+    definition: Describes how the product’s pages and content are organized, labelled and addressed.
+    state: example
+  - path: legal/consent-records/Consent Record - Analytics storage 2026-06.md
+    definition: Records how consent is requested, what people were shown, what is stored for each decision and how the mechanism was verified, as it stood on a date.
+    state: example
+  - path: executive/Budget.md
+    definition: States expected income, fixed costs and variable costs for a period, with the assumptions behind them and the variance that calls for a review.
+    state: example
 not_applicable:
   files: []
   sections:

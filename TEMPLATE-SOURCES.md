@@ -42,6 +42,10 @@ Docs4Context traces an emitted event through metric calculation and quality chec
 
 Docs4Context separates the hypothesis and design from observed results so readers can inspect the evidence for the resulting decision. [Docs4Context worked example](<src/docs4context/example/data/experiments/Experiment Report - Host calendar pilot.md>)
 
+### Funnel and Growth Model
+
+The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the drop-off diagnostics and the loops are the kit’s additions. [Dave McClure’s Startup Metrics for Pirates](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version)
+
 ### Metrics Dictionary
 
 Docs4Context puts the definition of each metric beside the exclusions and reconciliation rules that explain why two reports might differ. [Docs4Context worked example](<src/docs4context/example/data/Metrics Dictionary.md>)
@@ -59,6 +63,10 @@ Nielsen Norman Group’s actor, scenario and journey phases inform the actors, g
 ### Design System
 
 Docs4Context groups reusable foundations and component states with usage examples and writing guidance so authors can apply a design decision consistently. [Docs4Context worked example](<src/docs4context/example/design/Design System.md>)
+
+### Information Architecture
+
+Docs4Context starts with the site map, then records the content types behind it, the labels that lead to each destination, and the address and classification rules that keep them stable. [Docs4Context worked example](<src/docs4context/example/design/Information Architecture.md>)
 
 ### User Experience (UX) Design Specification
 
@@ -133,6 +141,10 @@ Docs4Context follows a message from producer to consumer, then asks what deliver
 
 Docs4Context groups each outside dependency with the data it receives, its authentication mechanism, its contract and the customer impact of an outage. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/engineering/interfaces/External Integrations.md>)
 
+### How-to Guide
+
+The page follows the template’s overview, before you start, task steps and see also. The template names the steps section after the task, and the kit gives it a fixed heading. [The Good Docs Project how-to template](https://gitlab.com/tgdp/templates/-/raw/main/how-to/template_how-to.md)
+
 ### Quality Attributes and Risks
 
 The sections follow arc42’s quality requirements overview, quality scenarios, and risks and technical debt. The kit asks for a measurable response in each scenario and adds trade-offs, linking each to a decision. [arc42 quality requirements and risks](https://docs.arc42.org/section-10/)
@@ -174,6 +186,10 @@ Docs4Context starts with potential failures, maps them to tests and owners, and 
 
 ## Executive
 
+### Budget
+
+The guidance separates expected income, fixed costs and variable costs. The kit adds the period and assumptions, and the review of actual figures. [business.gov.au guidance on creating a budget](https://business.gov.au/finance/financial-tools-and-templates/create-a-budget)
+
 ### Company Vision & Strategy Memo
 
 Docs4Context connects an opportunity and a target customer to the surrounding ecosystem, strategic horizons and the measures executives will review. [Docs4Context worked example](<src/docs4context/example/executive/Company Vision & Strategy Memo.md>)
@@ -183,6 +199,10 @@ Docs4Context connects an opportunity and a target customer to the surrounding ec
 NIST supplies a cybersecurity risk register and schema. Docs4Context adapts the register to risks across the company and gives escalation its own section. [NIST IR 8286 Rev. 1](https://csrc.nist.gov/pubs/ir/8286/r1/final)
 
 ## Legal & Privacy
+
+### Consent Record
+
+Paragraph 108 names what a controller can keep to demonstrate consent: how and when it was obtained, the information provided at the time, and documentation of the consent workflow. The kit turns these into sections and adds verification. [EDPB Guidelines 05/2020 on consent](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf)
 
 ### Cookie Notice
 
@@ -319,6 +339,10 @@ arc42 asks for a table of terms and definitions. The kit adds an example for eac
 ### Pricing & Packaging
 
 Docs4Context designed this outline to connect the unit a customer buys to their entitlements, billing rules and what happens when the subscription changes. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/product/Pricing & Packaging.md>)
+
+### Product Breakdown Structure (PBS)
+
+A product breakdown structure is a hierarchy of what a project delivers. The kit applies the hierarchy to a software product’s areas, capabilities and features, and adds a feature matrix that links each feature to its specification. [Association for Project Management on product breakdown structures](https://www.apm.org.uk/resources/find-a-resource/use-of-product-breakdown-structures-and-work-breakdown-structures/)
 
 ### Product Requirements Document (PRD)
 

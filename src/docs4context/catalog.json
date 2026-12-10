@@ -1,6 +1,9 @@
 {
   "diagrams": {
     "journey": ["flowchart", "graph", "journey"],
+    "funnel": ["flowchart", "graph"],
+    "loop": ["flowchart", "graph"],
+    "breakdown": ["flowchart", "graph"],
     "navigation": ["flowchart", "graph"],
     "context": ["flowchart", "graph", "C4Context"],
     "containers": ["flowchart", "graph", "C4Container"],
@@ -1294,6 +1297,97 @@
         "Scope and responsibilities": {"definition": "Which service revision is being handed over, between which owners, with what dependencies and scope?", "content": "prose"},
         "Readiness checks": {"definition": "What evidence supports each handover check, who verified it, and what was the outcome?", "content": {"table": ["Check", "Evidence", "Verifier", "Outcome"]}},
         "Acceptance and exceptions": {"definition": "When was the acceptance decision made, what work remains, who owns it, and when is the next review?", "content": "prose"}
+      }
+    },
+    {
+      "path": "engineering/how-to/How-to Guide - *.md",
+      "title": "How-to Guide",
+      "owner": "Engineering",
+      "definition": "Guides a reader who already knows the system through one task, from prerequisites to a confirmed result.",
+      "applies": "A contributor or operator repeats a task that is not an incident response",
+      "reference": "https://diataxis.fr/how-to-guides/",
+      "structure_source": {"title": "The Good Docs Project how-to template", "url": "https://gitlab.com/tgdp/templates/-/raw/main/how-to/template_how-to.md", "note": "The page follows the template’s overview, before you start, task steps and see also. The template names the steps section after the task, and the kit gives it a fixed heading."},
+      "sections": {
+        "Overview": {"definition": "What does this guide help the reader accomplish, and when should they use another page instead?", "content": "prose"},
+        "Before you start": {"definition": "Which access, tools and knowledge does the reader need first?", "content": "list"},
+        "Steps": {"definition": "Which steps complete the task, and what result confirms it?", "content": "procedure"},
+        "See also": {"definition": "Which pages cover related tasks or background?", "content": "reference", "optional": true}
+      }
+    },
+    {
+      "path": "data/Funnel and Growth Model.md",
+      "title": "Funnel and Growth Model",
+      "owner": "Data & Analytics",
+      "definition": "Models how customers move from acquisition to revenue and referral, with the event that marks each stage, its conversion metric and the evidence for each drop-off.",
+      "applies": "Growth is measured across acquisition, activation, retention, referral or revenue",
+      "reference": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version",
+      "structure_source": {"title": "Dave McClure’s Startup Metrics for Pirates", "url": "https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-long-version", "note": "The stage table classifies each stage in McClure’s five categories: acquisition, activation, retention, referral and revenue. The North Star metric, the drop-off diagnostics and the loops are the kit’s additions."},
+      "sections": {
+        "North Star metric and inputs": {"definition": "Which single metric expresses the value customers receive, and which input metrics drive it?", "content": {"table": ["Metric", "Role", "Definition"]}},
+        "Funnel stages": {"definition": "Which stages does a customer pass through, what marks entry to each, and how is conversion to the next measured?", "content": {"all": [{"diagram": "funnel"}, {"table": ["Stage", "AARRR category", "Entry event", "Conversion metric", "Owner"]}]}},
+        "Drop-off diagnostics": {"definition": "Where do customers leave, what evidence explains it, and what action follows?", "content": {"table": ["Stage", "Drop-off", "Evidence", "Action"]}},
+        "Retention and referral loops": {"definition": "Which loops bring customers back or bring new ones, and what keeps each loop turning?", "content": {"diagram": "loop"}, "optional": true}
+      }
+    },
+    {
+      "path": "product/Product Breakdown Structure (PBS).md",
+      "title": "Product Breakdown Structure (PBS)",
+      "owner": "Product",
+      "definition": "Breaks the product into areas, capabilities and features, with the status, specification and owner of each feature.",
+      "applies": "The product has more capabilities than one table in the product specification can show",
+      "reference": "https://www.apm.org.uk/resources/find-a-resource/use-of-product-breakdown-structures-and-work-breakdown-structures/",
+      "structure_source": {"title": "Association for Project Management on product breakdown structures", "url": "https://www.apm.org.uk/resources/find-a-resource/use-of-product-breakdown-structures-and-work-breakdown-structures/", "note": "A product breakdown structure is a hierarchy of what a project delivers. The kit applies the hierarchy to a software product’s areas, capabilities and features, and adds a feature matrix that links each feature to its specification."},
+      "sections": {
+        "Breakdown": {"definition": "Which areas make up the product, and which capabilities belong to each?", "content": {"diagram": "breakdown"}},
+        "Feature matrix": {"definition": "What is the status of each feature, which specification defines it, and who owns it?", "content": {"table": ["Area", "Capability", "Feature", "Status", "Specification", "Owner"]}}
+      }
+    },
+    {
+      "path": "design/Information Architecture.md",
+      "title": "Information Architecture",
+      "owner": "Design & Research",
+      "definition": "Describes how the product’s pages and content are organized, labelled and addressed.",
+      "applies": "The product or its website has content that people navigate",
+      "reference": "https://www.nngroup.com/articles/ia-vs-navigation/",
+      "structure_source": {"title": "Docs4Context worked example", "url": "src/docs4context/example/design/Information Architecture.md", "note": "Docs4Context starts with the site map, then records the content types behind it, the labels that lead to each destination, and the address and classification rules that keep them stable."},
+      "sections": {
+        "Site map": {"definition": "Which pages or screens exist, and how are they arranged?", "content": {"diagram": "navigation"}},
+        "Content types": {"definition": "Which kinds of content exist, what is each for, who owns it, and where does it appear?", "content": {"table": ["Content type", "Purpose", "Owner", "Location"]}},
+        "Navigation and labels": {"definition": "Which navigation components exist, and which label leads to each destination?", "content": {"table": ["Component", "Label", "Destination"]}},
+        "URL scheme": {"definition": "How are addresses formed, and which rule keeps each stable?", "content": {"table": ["Pattern", "Content type", "Rule"]}, "optional": true},
+        "Taxonomy and metadata": {"definition": "Which categories or metadata classify content, and where is each used?", "content": {"table": ["Facet", "Values", "Used for"]}, "optional": true}
+      }
+    },
+    {
+      "path": "legal/consent-records/Consent Record - *.md",
+      "title": "Consent Record",
+      "owner": "Legal & Privacy",
+      "definition": "Records how consent is requested, what people were shown, what is stored for each decision and how the mechanism was verified, as it stood on a date.",
+      "applies": "The organization relies on consent to process personal data or to store information on a device",
+      "reference": "https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf",
+      "structure_source": {"title": "EDPB Guidelines 05/2020 on consent", "url": "https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf", "note": "Paragraph 108 names what a controller can keep to demonstrate consent: how and when it was obtained, the information provided at the time, and documentation of the consent workflow. The kit turns these into sections and adds verification."},
+      "sections": {
+        "Scope and date": {"definition": "Which service, audience and purposes does this record cover, and on which date was it captured?", "content": "prose"},
+        "Consent workflow": {"definition": "Which steps does a person go through to give, refuse or withdraw consent?", "content": {"all": [{"diagram": "activity"}, "prose"]}},
+        "Information presented": {"definition": "Which text and choices were shown at the time, and where is a copy kept?", "content": {"table": ["Item", "Version", "Evidence"]}},
+        "Recorded proof": {"definition": "What is stored for each decision, and how can one person’s decision be demonstrated?", "content": {"table": ["Field", "Meaning", "Source"]}},
+        "Verification": {"definition": "Which checks confirmed that refusal and withdrawal work, and what did each show?", "content": {"table": ["Check", "Result", "Evidence"]}}
+      }
+    },
+    {
+      "path": "executive/Budget.md",
+      "title": "Budget",
+      "owner": "Executive",
+      "definition": "States expected income, fixed costs and variable costs for a period, with the assumptions behind them and the variance that calls for a review.",
+      "applies": "The organization plans income or spending for a period",
+      "reference": "https://business.gov.au/finance/financial-tools-and-templates/create-a-budget",
+      "structure_source": {"title": "business.gov.au guidance on creating a budget", "url": "https://business.gov.au/finance/financial-tools-and-templates/create-a-budget", "note": "The guidance separates expected income, fixed costs and variable costs. The kit adds the period and assumptions, and the review of actual figures."},
+      "sections": {
+        "Period and assumptions": {"definition": "Which period and currency does the budget cover, and which assumptions drive it?", "content": "prose"},
+        "Income": {"definition": "Which income is expected, and on what basis?", "content": {"table": ["Source", "Basis", "Amount"]}},
+        "Fixed costs": {"definition": "Which costs stay the same whatever the volume?", "content": {"table": ["Cost", "Basis", "Amount"]}},
+        "Variable costs": {"definition": "Which costs change with volume, and what drives each?", "content": {"table": ["Cost", "Driver", "Unit cost"]}},
+        "Review and variance": {"definition": "Who compares actual figures with the budget, how often, and which variance calls for action?", "content": "prose"}
       }
     }
   ]
