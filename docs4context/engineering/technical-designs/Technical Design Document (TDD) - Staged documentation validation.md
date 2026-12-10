@@ -4,7 +4,7 @@ created: 2026-12-01
 updated: 2026-12-01
 ---
 
-# Technical Design Document (TDD)
+# Technical Design Document (TDD) - Staged documentation validation
 
 ## Context and scope
 

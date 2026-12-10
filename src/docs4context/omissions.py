@@ -8,6 +8,11 @@ import yaml
 from .repository import INVENTORY, ROLES_BY_PATH
 
 
+# A historical page is a dated record kept as written, not a description of current behavior.
+STATES = ("example", "current", "historical")
+STATE_CHOICES = "example, current or historical"
+
+
 class InventoryLoader(yaml.SafeLoader):
     def construct_mapping(self, node, deep=False):
         mapping = super().construct_mapping(node, deep)
@@ -59,6 +64,16 @@ def match_role(roles, file):
             if subject.strip():
                 return role
     return None
+
+
+def expected_title(role, file):
+    """Return the level-one title: the catalog title, plus the subject of a family instance."""
+    family = PurePosixPath(role["path"]).name
+    if "*" not in family:
+        return role["title"]
+    prefix, _, suffix = family.partition("*")
+    subject = PurePosixPath(file).name.removeprefix(prefix).removesuffix(suffix)
+    return f"{role['title']} - {subject}"
 
 
 def document_role(roles, file, where):
@@ -131,8 +146,8 @@ def load_inventory(snapshot, root):
         require_definition(item, document_role(ROLES_BY_PATH, file, where)["definition"], where)
         if file in inventory.states:
             raise ValueError(f"{where}: duplicate file entry.")
-        if item["state"] not in ("example", "current"):
-            raise ValueError(f"{where}: state must be example or current.")
+        if item["state"] not in STATES:
+            raise ValueError(f"{where}: state must be {STATE_CHOICES}.")
         inventory.states[file] = item["state"]
 
     where_omitted = f"{path} → not_applicable"

@@ -22,7 +22,7 @@
     "ecosystem": ["flowchart", "graph"]
   },
   "evidence_extensions": [".mmd", ".sql", ".json", ".yaml", ".yml", ".graphql", ".graphqls", ".gql", ".proto", ".csv", ".png", ".jpg", ".jpeg", ".webp", ".svg"],
-  "agent_pointer": "AGENTS.md",
+  "agent_pointers": ["AGENTS.md", "CLAUDE.md"],
   "license_file": "LICENSE",
   "structure_source": {"title": "Docs4Context authoring guide", "url": "docs4context/README.md#how-to-edit-the-documentation", "note": "Docs4Context introduced the shared Definition and Content subsections so authors can see the catalog question alongside their project’s answer."},
   "documents": [

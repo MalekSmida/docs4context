@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Standard Operating Procedure (SOP)
+# Standard Operating Procedure (SOP) - Campaign attribution
 
 ## Purpose and prerequisites
 

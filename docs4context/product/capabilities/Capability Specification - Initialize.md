@@ -1,10 +1,10 @@
 ---
 definition: Defines the actors, rules, and observable outcomes of a product capability.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
-# Capability Specification
+# Capability Specification - Initialize
 
 ## Actors
 
@@ -35,7 +35,7 @@ What happens, step by step, when the capability succeeds?
 ### Content
 
 1. Inspect `docs4context/` in the current working directory.
-2. Set the new pages’ creation and update dates to the initialization date. Copy the fakebnb pages, document inventory, and optional agent pointer.
+2. Set the new pages’ creation and update dates to the initialization date. Copy the fakebnb pages, document inventory, and optional `AGENTS.md` and `CLAUDE.md` pointers.
 3. Print the path to its index. The managed README links to the inventory and explains the common editing procedure. For a GitHub installation, the editing procedure includes the validation command pinned to the resolved commit. For a package index installation, it pins the installed version. The agent pointer directs readers to that procedure.
 
 ## Business rules

@@ -4,7 +4,7 @@ created: 2026-12-01
 updated: 2026-12-01
 ---
 
-# Market Research Report
+# Market Research Report - Repository documentation
 
 ## Research question and market boundary
 

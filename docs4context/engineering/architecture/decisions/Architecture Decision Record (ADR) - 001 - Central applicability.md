@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Architecture Decision Record (ADR)
+# Architecture Decision Record (ADR) - 001 - Central applicability
 
 ## Status
 

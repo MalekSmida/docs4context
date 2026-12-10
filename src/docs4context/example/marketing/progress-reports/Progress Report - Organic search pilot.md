@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Progress Report
+# Progress Report - Organic search pilot
 
 ## Reporting period and baseline
 

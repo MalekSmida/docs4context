@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Competitive Analysis Report
+# Competitive Analysis Report - Short-stay booking alternatives
 
 ## Decision and comparison set
 

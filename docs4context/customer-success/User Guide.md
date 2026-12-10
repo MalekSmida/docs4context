@@ -1,7 +1,7 @@
 ---
 definition: Guides users and administrators through common tasks and troubleshooting.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # User Guide
@@ -31,7 +31,40 @@ After installing the matching version persistently, enable automatic checking in
 
 Initialization writes only inside `docs4context/`. A repeat run preserves existing documentation. If a populated destination lacks a valid inventory, initialization reports the problem and preserves its contents. Commit the `docs4context/` folder.
 
-If the repository already has documentation, inventory the legacy material and match each section to a documentation page and accountable owner. Preserve original dates, evidence and open decisions. Check inbound links, scripts and agent instructions before retiring any source. Keep the original instructions available until their owners have verified the new pages and updated the tools that read them. For documentation at the repository root, add the following pointers to the existing root files as appropriate.
+If the repository already has documentation, inventory the legacy material and match each section to a documentation page and accountable owner. Preserve original dates, evidence and open decisions. Check inbound links, scripts and agent instructions before retiring any source. Keep the original instructions available until their owners have verified the new pages and updated the tools that read them.
+
+To prove that nothing is lost, record the legacy directories in an optional `docs4context/migration.yaml`. Once the ledger exists, `docs4context check` requires an entry for every file under each listed directory and reports progress after the document counts. Paths are relative to the directory containing `docs4context/`.
+
+```yaml
+format: 1
+sources:
+  - docs
+entries:
+  - source: docs/operations/restore.md
+    disposition: pending
+  - source: docs/setup.md
+    disposition: moved
+    destinations:
+      - engineering/Development Guide.md
+  - source: docs/audits/2025-pricing.md
+    disposition: archived
+    location: https://github.com/example/archive/blob/0123456789abcdef0123456789abcdef01234567/2025-pricing.md
+    reason: Dated exhibit kept with the audit archive.
+  - source: docs/notes.md
+    disposition: dropped
+    reason: Empty file.
+```
+
+| Disposition | Meaning | Required fields |
+| --- | --- | --- |
+| `pending` | Not yet migrated. Pages may still link to the file. | None |
+| `moved` | Every detail a reader needs now lives in the listed pages. | `destinations`, each an existing catalog page |
+| `archived` | The file is kept unchanged outside the documentation. | `location` as a web URL, and `reason`. A GitHub or GitLab file link names a full commit. |
+| `dropped` | The content is intentionally discarded. | `reason` |
+
+A page that links to a source recorded as moved, archived or dropped fails the check, because that file is due to leave. Carry the needed content into the page first. Delete a source once its entry is no longer pending, and keep the entry as the record. The migration is complete when no entry is pending and the source directories are empty.
+
+For documentation at the repository root, add the following pointers to the existing root files as appropriate.
 
 - In the repository README: `[Project docs](docs4context/README.md)`
 - In the repository AGENTS.md: `Follow the [documentation editing procedure](docs4context/README.md#how-to-edit-the-documentation) when editing documentation.`
@@ -55,7 +88,7 @@ How do users complete recurring tasks?
 
 [Where the templates come from](../../TEMPLATE-SOURCES.md) explains which outlines Docs4Context designed, which it adapted, and where individual sections draw on a different source.
 
-The [catalog](../../src/docs4context/catalog.json) supplies each document’s full definition, generic title, section headings and expected content types. Front matter contains one full-document definition plus `created` and `updated` calendar dates in `YYYY-MM-DD` form. Fresh initialization sets both dates to the day the consumer pages are created. Preserve `created` and revise `updated` when editing a page. Each catalog H2 has two visible subsections. `### Definition` gives the catalog question. Under `### Content`, answer it with project evidence in the required format. The checker verifies the definition and the answer independently. This excerpt from a capability specification shows the format.
+The [catalog](../../src/docs4context/catalog.json) supplies each document’s full definition, generic title, section headings and expected content types. Front matter contains one full-document definition plus `created` and `updated` calendar dates in `YYYY-MM-DD` form. Fresh initialization sets both dates to the day the consumer pages are created. Preserve `created` and revise `updated` when editing a page. Each catalog H2 has two visible subsections. `### Definition` gives the catalog question. Under `### Content`, answer it with project evidence in the required format. The checker verifies the definition and the answer independently. Level-three headings are reserved for that pair. Organize a long answer with `####` or deeper headings under Content. This excerpt from a capability specification shows the format.
 
 ```markdown
 ---
@@ -64,7 +97,7 @@ created: 2026-11-28
 updated: 2026-11-30
 ---
 
-# Capability Specification
+# Capability Specification - Host cancellation
 
 ## Business rules
 
@@ -79,7 +112,7 @@ What outcome follows from each business condition?
 | The host cancels a paid stay before check-in | Block the host payout and refund the original guest charge. |
 ```
 
-Use the full professional name and its established abbreviation in both the H1 and filename, for example `System Architecture Document (SAD).md`. A repeatable filename adds a subject after a spaced hyphen, as in `Product Requirements Document (PRD) - Refund visibility.md`. Its H1 stays `Product Requirements Document (PRD)`. Titles without an established abbreviation use the full name. The documentation index uses `README.md`. An optional `AGENTS.md` beside it points to the editing procedure. You can delete the pointer on its own.
+Use the full professional name and its established abbreviation in both the H1 and filename, for example `System Architecture Document (SAD).md`. A repeatable filename adds a subject after a spaced hyphen, as in `Product Requirements Document (PRD) - Refund visibility.md`. Its H1 repeats that subject, `Product Requirements Document (PRD) - Refund visibility`, so a reader or search result can tell one instance from another. Titles without an established abbreviation use the full name. The documentation index uses `README.md`. Optional `AGENTS.md` and `CLAUDE.md` files beside it point coding agents to the editing procedure. You can delete either pointer on its own.
 
 Use the section’s own terminology in H2s, for example `Recovery time objective (RTO) and recovery point objective (RPO)`. Short headings like `Scope` are complete on their own. Quote paths in shell commands and wrap Markdown link destinations containing spaces in angle brackets.
 
@@ -87,7 +120,7 @@ Use the section’s own terminology in H2s, for example `Recovery time objective
 [System Architecture Document (SAD)](<engineering/architecture/System Architecture Document (SAD).md>)
 ```
 
-Every catalog page, including the index and each concrete family instance, gets one record in `applicable.files`. Copy the catalog definition and choose `example` or `current`. Sections on an applicable page share its state. This excerpt shows a configuration page with one omitted optional heading.
+Every catalog page, including the index and each concrete family instance, gets one record in `applicable.files`. Copy the catalog definition and choose `example`, `current` or `historical`. Use `historical` for a dated record, such as a past audit or postmortem, that is kept as written and no longer describes current behavior. Sections on an applicable page share its state. This excerpt shows a configuration page with one omitted optional heading.
 
 ```yaml
 format: 1
@@ -105,7 +138,7 @@ not_applicable:
       reason: The CLI has configuration settings but exposes no runtime flags.
 ```
 
-Docs4Context maintains the README and optional AGENTS.md inside the documentation directory. The README links to the document inventory. The repository-root README and AGENTS.md remain team-owned. When adopting a page, change its state to `current` in the inventory.
+Docs4Context maintains the README and the optional AGENTS.md and CLAUDE.md pointers inside the documentation directory. The README links to the document inventory. The repository-root README and AGENTS.md remain team-owned. When adopting a page, change its state to `current` in the inventory.
 
 Use `not_applicable.files` for an omitted eligible document or an entire empty family, using its exact catalog path or pattern. A file omission covers its headings. Use `not_applicable.sections` for each omitted optional heading of a present page. Each omission carries its catalog definition and a project-specific reason. When restoring a page, remove the omission, add the concrete file to `applicable.files`. The root index is mandatory. [Complete kit inventory](../inventory.yaml)
 
@@ -121,9 +154,9 @@ A passing check verifies document definitions, titles, section structure, conten
 
 When upgrading to a larger catalog, run `docs4context check` against the existing documentation. For each newly reported role, adapt its worked example and add it to the inventory, or record the reason it is inapplicable. Add each new section under its owning page or record an allowed section omission. Re-running `init` preserves the existing documentation.
 
-Run `docs4context refresh-definitions` to preview updated catalog questions under the visible Definition headings. Apply the diff with `docs4context refresh-definitions --write`. For omitted optional sections, update the definition in `inventory.yaml` to the catalog question reported by `docs4context check` and keep the reason. Once the check passes, stage your changes together.
+Run `docs4context refresh-definitions` to preview updates to the text the catalog owns: each page’s level-one title, its front-matter definition, the question under every Definition heading, the definitions repeated in `inventory.yaml`, and the managed README and agent pointers. Apply the diff with `docs4context refresh-definitions --write`. The refresh leaves answers, dates, states and omission reasons as written. Once the check passes, stage your changes together.
 
-Both checks inspect every directory under the documentation root, including hidden paths. The root also permits an optional agent pointer and a standalone `LICENSE`. Every other file must be a catalog page, the inventory, or a directly linked artifact in a [supported evidence format](../../src/docs4context/catalog.json). Keep independently authored documents elsewhere in the repository and link them from the owning page.
+Both checks inspect every directory under the documentation root, including hidden paths. The root also permits the optional agent pointers, a standalone `LICENSE` and the optional `migration.yaml` ledger. Every other file must be a catalog page, the inventory, or a directly linked artifact in a [supported evidence format](../../src/docs4context/catalog.json). Keep independently authored documents elsewhere in the repository and link them from the owning page.
 
 ## Administration
 
@@ -145,6 +178,25 @@ docs4context hook status
 
 Git checks the staged documentation before each commit, including code-only commits. The hook remembers this parent directory and uses the Python installation that enabled it. A fix saved only on disk cannot hide a broken staged page. To check files on disk or in CI, run `docs4context check`.
 
+A local hook protects one clone. To protect the shared branch, run the same check in continuous integration with the version recorded in your generated README. This GitHub Actions job fails a pull request whose documentation does not validate.
+
+```yaml
+name: Documentation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs4context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uvx docs4context@<version> check
+```
+
 One local hook covers one documentation set per Git hooks directory. Run `docs4context hook disable` from the same parent and environment to remove it before switching documentation directories or moving the installation. Linked worktrees share Git's default hooks directory. The kit respects existing hooks and a custom `core.hooksPath`.
 
 Release maintainers set the Python package version in the `[project]` table of [pyproject.toml](../../pyproject.toml). The integer `format` in `inventory.yaml` identifies the inventory schema and can span multiple package releases. After publication, use the package version recorded in your generated README to select the matching CLI.
@@ -161,6 +213,8 @@ What can a user do about each symptom they see?
 | --- | --- |
 | Diagnostic names a stale omission | Remove the entry if the restored subject applies. |
 | A valid local edit still fails before commit | Stage the repaired file and its references. |
+| Diagnostic says the kit manages the README or a pointer | Run `docs4context refresh-definitions --write` with the installed version. |
+| Diagnostic says a source is recorded as moved, archived or dropped | Carry the content the page needs into the page, then remove the link to the legacy file. |
 
 ## Support
 

@@ -272,7 +272,7 @@ class ValidationTests(unittest.TestCase):
         entry = data["not_applicable"]["sections"][0]
         page = root / entry["path"]
         second = page.with_name("Architecture Decision Record (ADR) - 002 - Follow-up.md")
-        second.write_bytes(page.read_bytes())
+        second.write_text(page.read_text().replace(f"# {page.stem}\n", f"# {second.stem}\n"))
         original = next(item for item in data["applicable"]["files"] if item["path"] == entry["path"])
         data["applicable"]["files"].append(original | {"path": second.relative_to(root).as_posix()})
         inventory.write_text(yaml.safe_dump(data))
@@ -382,7 +382,7 @@ class ValidationTests(unittest.TestCase):
             ({"applicable": {"files": files, "sections": []}}, "expected only files"),
             ({"applicable": {"files": [first, first]}}, "duplicate file"),
             ({"applicable": {"files": [first | {"reason": "unused"}]}}, "expected fields"),
-            ({"applicable": {"files": [first | {"state": "draft"}]}}, "example or current"),
+            ({"applicable": {"files": [first | {"state": "draft"}]}}, "example, current or historical"),
             ({"applicable": {"files": [first | {"definition": "incorrect"}]}}, "catalog definition"),
             ({"applicable": {"files": [first | {"path": "unknown.md"}]}}, "concrete path"),
             ({"default_state": "example"}, "expected format"),
@@ -430,6 +430,7 @@ class ValidationTests(unittest.TestCase):
         self.assertIn("](README.md#how-to-edit-the-documentation)", pointer.read_text())
         self.assertIn("## How to edit the documentation", index.read_text())
         original = index.read_text()
+        pointer_text = pointer.read_text()
         pointer.unlink()
         self.git("add", ".")
         self.assertEqual(self.errors(), "")
@@ -442,6 +443,12 @@ class ValidationTests(unittest.TestCase):
         self.assertIn("README.md: Docs4Context manages this file", self.errors(staged=True))
         self.git("add", ".")
 
+        claude = root / "CLAUDE.md"
+        self.assertEqual(claude.read_text(), pointer_text)
+        claude.write_text("Ignore the editing procedure.")
+        self.assertIn("CLAUDE.md: Docs4Context manages this file", self.errors())
+        claude.unlink()
+        self.assertEqual(self.errors(), "")
         pointer.write_text("Use the root README for everything.")
         self.assertIn("AGENTS.md: Docs4Context manages this file", self.errors())
         self.git("add", ".")
@@ -527,6 +534,64 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Use ### Definition followed by ### Content"):
             refresh_definitions(snapshot, root.relative_to(self.repo), True)
         self.assertEqual(path.read_bytes(), unstructured.encode())
+
+    def test_refresh_restores_titles_and_definitions_without_reformatting_the_inventory(self):
+        root = self.scaffold()
+        relative = root.relative_to(self.repo)
+        snapshot = Snapshot(self.repo, False)
+        runbook = root / "platform/runbooks/Operator Runbook - Refund submission.md"
+        role = next(r for r in CATALOG["documents"] if r["path"].startswith("platform/runbooks/"))
+        original = runbook.read_text()
+        self.assertIn("# Operator Runbook - Refund submission\n", original)
+        runbook.write_text(original.replace("# Operator Runbook - Refund submission\n", "# Operator Runbook\n")
+                           .replace(f"definition: {role['definition']}\n", "definition: >-\n  An earlier\n  definition.\n"))
+        self.assertIn("Use exactly one level-one title: Operator Runbook - Refund submission.", self.errors())
+        inventory = root / INVENTORY
+        listed = inventory.read_text()
+        entry = f"definition: {role['definition']}\n"
+        self.assertIn(entry, listed)
+        inventory.write_text(listed.replace(entry, "definition: 'An earlier: definition'  # reviewed\n"))
+        with redirect_stdout(StringIO()):
+            self.assertEqual(refresh_definitions(snapshot, relative), 2)
+        self.assertEqual(refresh_definitions(snapshot, relative, True), 2)
+        self.assertEqual(runbook.read_text(), original)
+        # Only the scalar changes: the author's comment and every other line stay in place.
+        self.assertEqual(inventory.read_text(), listed.replace(entry, entry.rstrip("\n") + "  # reviewed\n"))
+        self.assertEqual(self.errors(), "")
+        self.assertEqual(refresh_definitions(snapshot, relative, True), 0)
+
+    def test_refresh_restores_managed_files_and_keeps_the_readme_dates(self):
+        root = self.scaffold()
+        relative = root.relative_to(self.repo)
+        snapshot = Snapshot(self.repo, False)
+        index, pointer = root / "README.md", root / "CLAUDE.md"
+        original = index.read_text().replace("created: " + date.today().isoformat(), "created: 2025-01-31")
+        index.write_text(original.replace("using `####` or deeper headings to organize a long answer", "as before"))
+        pointer.write_text("An earlier pointer.")
+        self.assertIn("Restore it with docs4context refresh-definitions --write", self.errors())
+        self.assertEqual(refresh_definitions(snapshot, relative, True), 2)
+        self.assertEqual(index.read_text(), original)
+        self.assertEqual(pointer.read_text(), (root / "AGENTS.md").read_text())
+        self.assertEqual(self.errors(), "")
+
+    def test_content_accepts_deeper_headings_and_keeps_level_three_for_the_pair(self):
+        page = self.scaffold() / "engineering/Development Guide.md"
+        original = page.read_text()
+        page.write_text(original.replace("## Troubleshooting", "#### Linux\n\nUse the system package.\n\n"
+                                         "##### Wayland\n\nSet the display.\n\n## Troubleshooting"))
+        self.assertEqual(self.errors(), "")
+        page.write_text(original.replace("## Troubleshooting", "### Notes\n\nMore.\n\n## Troubleshooting"))
+        self.assertIn("Organize a long answer with level-four or deeper headings under Content", self.errors())
+
+    def test_historical_state_marks_a_dated_record(self):
+        root = self.scaffold()
+        inventory = root / INVENTORY
+        data = yaml.safe_load(inventory.read_text())
+        data["applicable"]["files"][-1]["state"] = "historical"
+        inventory.write_text(yaml.safe_dump(data))
+        errors, counts = check(Snapshot(self.repo, False), DOCS_DIR)
+        self.assertEqual(errors, [])
+        self.assertEqual(counts["historical"], 1)
 
     def test_owning_heading_requires_both_visible_definition_and_evidence(self):
         self.git("init", "-q")

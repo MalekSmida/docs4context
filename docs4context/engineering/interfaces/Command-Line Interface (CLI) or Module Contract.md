@@ -1,7 +1,7 @@
 ---
 definition: Specifies public commands or module entry points, inputs, outputs, and errors.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Command-Line Interface (CLI) or Module Contract
@@ -20,7 +20,7 @@ The installed `docs4context` command operates in the caller’s working director
 | --- | --- |
 | `docs4context init` | Create a worked documentation set in the consumer repository. |
 | `docs4context hook enable/disable/status` | Install, remove or inspect the local pre-commit hook in a Git working tree. Status prints the path and ownership. |
-| `docs4context refresh-definitions [--write]` | Print a unified diff for existing catalog headings. Pass `--write` to apply the catalog questions in the working tree. Each section needs its Definition and Content headings before refreshing. |
+| `docs4context refresh-definitions [--write]` | Print a unified diff of catalog-owned text: level-one titles, front-matter definitions, the questions under existing catalog headings, inventory definitions, and the managed README and agent pointers. Pass `--write` to apply it in the working tree. Each section needs its Definition and Content headings before refreshing. |
 | `docs4context check [--show-omissions]` | Validate the documentation and its references. On success, the optional report lists omitted documents and sections of existing pages with their reasons. |
 | `docs4context example PATH` | Print the packaged Markdown page at the given collection-relative path. |
 | `docs4context example --all --output DIR` | Export the complete worked documentation and its supporting files to a new or empty directory relative to the caller, or to an absolute path. |
@@ -51,9 +51,9 @@ What values are returned, and what side effects can callers observe?
 
 | Output | Effect |
 | --- | --- |
-| Initialization summary on stdout | Prints the path to the new documentation index. The index includes editing instructions. The optional agent pointer beside it links to those instructions. |
+| Initialization summary on stdout | Prints the path to the new documentation index. The index includes editing instructions. The optional `AGENTS.md` and `CLAUDE.md` pointers beside it link to those instructions. |
 | Already-initialized message on stdout | Returns success with existing edits and deletions preserved. Run `check` to detect a missing file. |
-| Validation summary on stdout | Reports the root and document counts by state or applicability. Checking reads files without modifying them. |
+| Validation summary on stdout | Reports the root and document counts by state or applicability. When a migration ledger exists, a further line counts its entries by disposition and the recorded sources that can now be deleted. Checking reads files without modifying them. |
 | Diagnostics on stderr | Identify an inventory error, a conflicting destination, or a documentation error. |
 
 ## Usage
@@ -75,7 +75,7 @@ docs4context hook enable
 
 Commit the staged documentation to exercise the local hook. It checks the Git index before every commit. [Hook setup](<../../customer-success/User Guide.md#administration>)
 
-For adopted documentation, first migrate renamed pages, headings and inventory entries. Review `docs4context refresh-definitions`, apply with `--write`, then validate and stage the diff. The refresh preserves front matter, answers and omission records. For omitted sections, copy the catalog question reported by `check` into the existing inventory entry.
+For adopted documentation, first migrate renamed pages, headings and inventory entries. Review `docs4context refresh-definitions`, apply with `--write`, then validate and stage the diff. The refresh preserves dates, answers, states and omission reasons, and rewrites only the definition scalars in the inventory.
 
 ## Errors and compatibility
 
