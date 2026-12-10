@@ -587,18 +587,49 @@ class ValidationTests(unittest.TestCase):
         pointer.unlink()
         titled = runbook.read_text()
         runbook.write_text(titled.replace("# Operator Runbook - Refund submission\n", "# Operator Runbook\n"))
+        # The first catalog named these sections differently, and other pages linked to their anchors.
+        plan, pricing = root / "platform/Backup and Recovery Plan.md", root / "product/Pricing & Packaging.md"
+        dictionary = root / "data/Data Dictionary.md"
+        renamed = {plan: plan.read_text(), pricing: pricing.read_text(), dictionary: dictionary.read_text()}
+        plan.write_text(renamed[plan].replace("## Recovery\n", "## Restore and failover\n")
+                        .replace("## Reconstitution\n", "## Integrity\n"))
+        self.assertIn("(ToS).md#price-payment-and-delivery>", renamed[pricing])
+        pricing.write_text(renamed[pricing].replace("#price-payment-and-delivery>", "#plans-and-commitments>"))
+        dictionary.write_text(renamed[dictionary].replace("## Business rules\n", "## Derivations\n"))
+        omission = {"path": "data/Data Dictionary.md", "section": "Derivations",
+                    "definition": "How are calculated field values derived?", "reason": "No field is calculated."}
         self.assertEqual(self.errors(), f"{relative / INVENTORY}: this documentation follows catalog 1 and the "
                          f"installed kit provides catalog {CATALOG['version']}. Run docs4context upgrade to preview "
                          "the changes, then docs4context upgrade --write.")
         with redirect_stdout(StringIO()) as preview:
-            self.assertEqual(upgrade(snapshot, relative), 3)
+            self.assertEqual(upgrade(snapshot, relative), 6)
         self.assertIn(f"Would add {relative / 'CLAUDE.md'}.", preview.getvalue())
+        self.assertIn("-## Restore and failover\n+## Recovery\n", preview.getvalue())
         self.assertFalse(pointer.exists())
         with redirect_stdout(StringIO()):
-            self.assertEqual(upgrade(snapshot, relative, True), 3)
+            self.assertEqual(upgrade(snapshot, relative, True), 6)
             self.assertEqual(inventory.read_text(), current)
             self.assertEqual(runbook.read_text(), titled)
+            for page, text in renamed.items():
+                self.assertEqual(page.read_text(), text)
             self.assertEqual(self.errors(), "")
+        # An omission recorded under an old heading follows the rename, and keeps its reason.
+        data = yaml.safe_load(current)
+        data["not_applicable"]["sections"].append(omission)
+        del data["catalog"]
+        inventory.write_text(yaml.safe_dump(data, sort_keys=False))
+        section = dictionary.read_text()
+        start = section.index("## Business rules\n")
+        dictionary.write_text(section[:start])
+        with redirect_stdout(StringIO()):
+            upgrade(snapshot, relative, True)
+        entry = yaml.safe_load(inventory.read_text())["not_applicable"]["sections"][-1]
+        self.assertEqual(entry, omission | {"section": "Business rules",
+                                            "definition": "Which rules constrain a value or derive it from others?"})
+        self.assertEqual(self.errors(), "")
+        dictionary.write_text(section)
+        inventory.write_text(current)
+        with redirect_stdout(StringIO()):
             # The step ran for this version, so a pointer the team removes later stays removed.
             pointer.unlink()
             self.assertEqual(upgrade(snapshot, relative, True), 0)

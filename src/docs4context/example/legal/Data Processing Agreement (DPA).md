@@ -1,5 +1,5 @@
 ---
-definition: Documents data processing agreement for legal documenting customer processing arrangements.
+definition: Records the roles, instructions, processing scope and safeguards agreed between a controller and a processor.
 created: 2026-11-30
 updated: 2026-12-01
 ---

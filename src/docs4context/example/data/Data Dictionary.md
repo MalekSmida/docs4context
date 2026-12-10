@@ -1,30 +1,30 @@
 ---
 definition: Defines the fields and values shared by data producers and consumers.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Data Dictionary
 
-## Datasets
+## Data objects
 
 ### Definition
 
-Which datasets exist, and who owns them?
+Which data objects exist, what does each hold, and who owns it?
 
 ### Content
 
-| Dataset | Owner |
-| --- | --- |
-| Booking ledger | Marketplace Engineering owns captured totals and eligibility. |
-| Refund instructions | Payments Engineering owns submission attempts and settlement receipts. |
-| Statement matches | Finance owns daily matching exceptions. |
+| Data object | Definition | Owner |
+| --- | --- | --- |
+| Booking ledger | Captured totals and payout eligibility for each booking. | Marketplace Engineering |
+| Refund instructions | Submission attempts and settlement receipts for each refund. | Payments Engineering |
+| Statement matches | Daily matches between processor statements and ledger entries, with their exceptions. | Finance |
 
-## Fields
+## Data elements
 
 ### Definition
 
-What does each field mean, what are its type and unit, and can it be null?
+What does each data element mean, what are its type and unit, and can it be null?
 
 ### Content
 
@@ -35,11 +35,11 @@ What does each field mean, what are its type and unit, and can it be null?
 | settled_at | Time of verified settlement event | UTC timestamp | instant | yes, until confirmation |
 | provider_reference | Statement reference assigned by processor | string | movement | yes, before receipt |
 
-## Enumerations
+## Reference data
 
 ### Definition
 
-What does each enumerated value mean?
+What does each allowed value of a classification or status mean?
 
 ### Content
 
@@ -49,11 +49,24 @@ What does each enumerated value mean?
 | settled | Verified settlement receipt has been applied. |
 | blocked | Host payout cannot be released on this booking. |
 
-## Derivations
+## Missing data and quality codes
 
 ### Definition
 
-How are calculated field values derived?
+Which codes mark a missing, unknown or unreliable value?
+
+### Content
+
+| Code | Meaning |
+| --- | --- |
+| `settled_at` is null | Settlement has not been verified. The refund is pending, not failed. |
+| `provider_reference` is null | The processor has not issued a receipt for the movement yet. |
+
+## Business rules
+
+### Definition
+
+Which rules constrain a value or derive it from others?
 
 ### Content
 

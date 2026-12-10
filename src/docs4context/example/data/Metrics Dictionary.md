@@ -1,5 +1,5 @@
 ---
-definition: Documents metrics dictionary for analysts maintaining shared business definitions.
+definition: Defines shared business metrics with their grain, formula, owner and interpretation rules.
 created: 2026-11-30
 updated: 2026-12-01
 ---

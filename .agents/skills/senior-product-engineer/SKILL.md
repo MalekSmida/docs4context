@@ -17,6 +17,7 @@ Use the [Docs4Context documentation](../../../docs4context/README.md) for curren
 
 - Use the relevant acceptance case to choose the smallest change that delivers the outcome.
 - Keep each documentation rule in the catalog. Use the same rule when checking a seeded example and a documentation set edited by a user.
+- Prefer a Mermaid diagram wherever a section’s answer is a flow, a state change, a structure or a schedule. This applies to the catalog rule for a new or changed section and to every page you write. Make the diagram detailed: name the actors, label the arrows and show each decision condition. Follow it with the text, steps or table that explains it, and combine both in the catalog rule so a page cannot satisfy the section with a bare picture. Leave a section as text or a table when a diagram would only restate a list.
 - When a section calls for a diagram, check its kind and its location under the owning heading. Report the path, section, and correction a writer can make.
 - Preserve existing documents during initialization. For hook changes, exercise a real commit with different staged and working-tree content.
 - Verify the requested change through its normal entry point. State which behavior the check demonstrated and identify any proposal the work leaves open.

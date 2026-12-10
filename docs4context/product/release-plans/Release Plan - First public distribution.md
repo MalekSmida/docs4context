@@ -1,5 +1,5 @@
 ---
-definition: Documents release plan for product coordinating a customer release.
+definition: Coordinates the scope, audience, milestones and decision gates of a customer-facing release.
 created: 2026-12-01
 updated: 2026-12-01
 ---

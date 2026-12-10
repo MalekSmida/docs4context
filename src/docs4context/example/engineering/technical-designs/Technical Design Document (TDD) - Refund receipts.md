@@ -1,5 +1,5 @@
 ---
-definition: Documents technical design document (tdd) for engineers designing an implementation.
+definition: Describes how a change will be implemented, covering affected components, interactions, data and interfaces, verification and rollout.
 created: 2026-11-30
 updated: 2026-12-01
 ---

@@ -1,5 +1,5 @@
 ---
-definition: Documents user persona for designers defining a research-backed user profile.
+definition: Profiles a research-backed type of user with its context, goals, behaviors and pain points.
 created: 2026-11-30
 updated: 2026-12-01
 ---

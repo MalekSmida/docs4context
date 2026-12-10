@@ -1,5 +1,5 @@
 ---
-definition: Documents experiment report for analysts evaluating a product experiment.
+definition: Reports the hypothesis, design, results and decision of a product experiment.
 created: 2026-12-01
 updated: 2026-12-01
 ---

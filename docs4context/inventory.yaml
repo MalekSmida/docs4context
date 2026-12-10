@@ -18,16 +18,16 @@ applicable:
     definition: Defines domain vocabulary and distinctions used by the team.
     state: current
   - path: product/Product Strategy.md
-    definition: Documents product strategy for product leadership choosing customers and investments.
+    definition: States which customers and problems the product prioritizes, the investments it makes or defers, and the evidence that would change them.
     state: current
   - path: product/prds/Product Requirements Document (PRD) - Adopting repository documentation.md
-    definition: Documents product requirements document (prd) for product teams proposing a material capability.
+    definition: Specifies the problem, intended outcome, requirements and success measures of a proposed product capability.
     state: current
   - path: product/Product Roadmap.md
-    definition: Documents product roadmap for product sequencing investments across horizons.
+    definition: Sequences intended product outcomes across time horizons with their owners, delivery status and dependencies.
     state: current
   - path: product/release-plans/Release Plan - First public distribution.md
-    definition: Documents release plan for product coordinating a customer release.
+    definition: Coordinates the scope, audience, milestones and decision gates of a customer-facing release.
     state: current
   - path: marketing/Positioning & Messaging.md
     definition: Defines the audience, alternatives and evidence behind customer-facing claims.
@@ -42,7 +42,7 @@ applicable:
     definition: Traces a user outcome across steps, actors, and handoffs.
     state: current
   - path: design/accessibility-audits/Accessibility Audit - Terminal diagnostics.md
-    definition: Documents accessibility audit for designers reviewing accessibility evidence.
+    definition: Records the scope, method, findings and remediation of an accessibility evaluation.
     state: current
   - path: engineering/architecture/System Architecture Document (SAD).md
     definition: Explains system boundaries, building blocks, critical interactions and design constraints.
@@ -78,7 +78,7 @@ applicable:
     definition: Records user-visible changes and compatibility across versions.
     state: current
   - path: engineering/technical-designs/Technical Design Document (TDD) - Staged documentation validation.md
-    definition: Documents technical design document (tdd) for engineers designing an implementation.
+    definition: Describes how a change will be implemented, covering affected components, interactions, data and interfaces, verification and rollout.
     state: current
   - path: data/Database Design.md
     definition: Describes stored entities, their relationships, and integrity constraints.
@@ -96,13 +96,13 @@ applicable:
     definition: Identifies assets, trust boundaries, threats, and mitigations.
     state: current
   - path: security/Information Security Policy.md
-    definition: Documents information security policy for teams protecting information assets.
+    definition: States which information assets are protected, the controls required, who is accountable and how exceptions are approved.
     state: current
   - path: security/Vulnerability Management Policy.md
-    definition: Documents vulnerability management policy for security teams tracking software exposure.
+    definition: Defines how vulnerabilities are reported, prioritized, remediated and verified as closed.
     state: current
   - path: security/Incident Response Plan (IRP).md
-    definition: Documents security incident response plan for security responders handling suspected compromise.
+    definition: Defines how a suspected security compromise is declared, contained, investigated and communicated.
     state: current
   - path: platform/Release and Rollback.md
     definition: Describes how to package, verify, distribute, and recover a release.
@@ -116,7 +116,7 @@ applicable:
 not_applicable:
   files:
   - path: engineering/rfcs/Request for Comments (RFC) - *.md
-    definition: Documents request for comments (rfc) for engineers seeking feedback on a proposed change.
+    definition: Proposes a change for review, compares the alternatives, and records the open questions and the decision reached.
     reason: No engineering proposal is currently open for comment.
   - path: product/Pricing & Packaging.md
     definition: Documents pricing units, entitlements, and billing rules.
@@ -161,43 +161,43 @@ not_applicable:
     definition: Defines backup and restoration procedures for owned state or services.
     reason: Consumers retain their documentation in their own repositories. The kit operates no backup store or recoverable service.
   - path: design/research-reports/User Experience (UX) Research Report - *.md
-    definition: Documents ux research report for researchers reporting a completed study.
+    definition: Reports the method, evidence, findings and recommendations of a completed user research study.
     reason: The project has no completed participant sessions or observations to report.
   - path: design/personas/User Persona - *.md
-    definition: Documents user persona for designers defining a research-backed user profile.
+    definition: Profiles a research-backed type of user with its context, goals, behaviors and pain points.
     reason: Public desk research does not establish a recurring user profile across independent participants.
   - path: design/Design System.md
-    definition: Documents design system for designers maintaining shared interface conventions.
+    definition: Defines the shared foundations, components and usage rules of the product interface.
     reason: The CLI uses standard terminal output and the documentation uses Markdown. The project maintains no shared UI component, token or interaction library.
   - path: platform/Service Level Objectives (SLOs).md
-    definition: Documents service level objectives (slos) for operators maintaining a service-level target.
+    definition: Sets measurable reliability targets for critical user journeys and the response when an error budget is spent.
     reason: The CLI runs on consumer machines and operates no hosted service or on-call rotation.
   - path: platform/postmortems/Incident Postmortem - *.md
-    definition: Documents incident postmortem for responders reviewing a customer-impacting incident.
+    definition: Reviews a customer-impacting incident, covering its impact, timeline, causes, response and corrective actions.
     reason: There is no identified customer-impacting operational incident to reconstruct for this locally executed tool.
   - path: data/Metrics Dictionary.md
-    definition: Documents metrics dictionary for analysts maintaining shared business definitions.
+    definition: Defines shared business metrics with their grain, formula, owner and interpretation rules.
     reason: Check-summary counters and benchmark timings are technical outputs. The project collects no shared business metrics or adoption time series.
   - path: data/Dashboard Specification.md
-    definition: Documents dashboard specification for analysts publishing a shared operational report.
+    definition: Specifies a shared dashboard with its audience, the decisions it supports, its views and filters, and the source and freshness of its data.
     reason: The project publishes check results per invocation. It operates no shared reporting dashboard.
   - path: data/experiments/Experiment Report - *.md
-    definition: Documents experiment report for analysts evaluating a product experiment.
+    definition: Reports the hypothesis, design, results and decision of a product experiment.
     reason: There is no completed controlled product experiment.
   - path: legal/dpias/Data Protection Impact Assessment (DPIA) - *.md
-    definition: Documents data protection impact assessment (dpia) for teams assessing privacy risks of a processing change.
+    definition: Assesses the necessity, risks and safeguards of a processing activity that is likely to affect people’s privacy.
     reason: The current CLI and package distribution introduce no identified customer-data processing change for a project impact assessment.
   - path: legal/Record of Processing Activities (RoPA).md
-    definition: Documents record of processing activities for privacy owners maintaining a processing inventory.
+    definition: Inventories personal data processing activities with their purposes, data subjects, recipients, transfers and retention.
     reason: The local tool runs inside each consumer repository. There is no operated customer-data processing activity or recruited research cohort in this project.
   - path: legal/Data Processing Agreement (DPA).md
-    definition: Documents data processing agreement for legal documenting customer processing arrangements.
+    definition: Records the roles, instructions, processing scope and safeguards agreed between a controller and a processor.
     reason: The project distributes a local tool and has no identified agreement to process a customer’s data on their behalf.
   - path: legal/Terms of Service (ToS).md
-    definition: Documents terms of service for legal maintaining customer service terms.
+    definition: Summarizes the published customer terms, covering the service, permitted use, commitments and how customers end the relationship.
     reason: Local installation has no service account, hosted workspace or customer service terms administered by the project.
   - path: legal/Privacy Notice.md
-    definition: Documents privacy notice for privacy owners explaining personal data use.
+    definition: Summarizes the published privacy notice, covering what personal data is collected and why, who receives it, how long it is kept and how people exercise their rights.
     reason: The CLI transmits no usage telemetry and the project runs no registration or participant intake. Review this scope if participant recruitment begins.
   - path: executive/Company Vision & Strategy Memo.md
     definition: Defines the company promise, intended customers, strategic bets and evidence for investment.
@@ -239,9 +239,13 @@ not_applicable:
     definition: Guides support staff through evidence collection, triage, escalation and closure.
     reason: The maintainer triages GitHub Issues directly using the contributor intake instructions and the User Guide. There is no separate support handoff.
   - path: design/research-plans/User Experience (UX) Research Plan - *.md
-    definition: Documents ux research plan for researchers planning a study.
+    definition: Sets the decision, participants, method and analysis approach of a user research study before it runs.
     reason: Participant recruitment and a moderated study are deferred. Product Strategy records the open adoption question.
   sections:
+  - path: data/Data Dictionary.md
+    section: Missing data and quality codes
+    definition: Which codes mark a missing, unknown or unreliable value?
+    reason: The catalog and the inventory use no code for a missing or unknown value. An absent entry is an error that check reports.
   - path: engineering/Configuration Reference.md
     section: Feature flags
     definition: "Which flags enable or disable behavior at runtime?"

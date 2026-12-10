@@ -22,7 +22,7 @@ Docs4Context starts with the decision a viewer needs to make and connects each d
 
 ### Data Dictionary
 
-Docs4Context separates dataset ownership from field meanings, allowed values and derivations so a data consumer can interpret a value without reading the producer’s code. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/data/Data Dictionary.md>)
+The sections follow the contents the guidance lists: data objects, properties of data elements, reference data, missing-data and quality codes, and business rules. Entity-relationship diagrams stay in the Database Design page. [USGS guidance on data dictionaries](https://www.usgs.gov/data-management/data-dictionaries)
 
 ### Data Lifecycle
 
@@ -50,7 +50,7 @@ Docs4Context puts the definition of each metric beside the exclusions and reconc
 
 ### Accessibility Audit
 
-W3C WAI’s evaluation guidance informs the scope, method and reporting of findings. The kit pairs each remediation with a retest. [W3C WAI evaluation guidance](https://www.w3.org/WAI/test-evaluate/)
+The page follows the template’s executive summary, scope of review, review process, and results and recommended actions. The kit records the reviewers under the review process and adds remediation and retest. [W3C template for accessibility evaluation reports](https://www.w3.org/WAI/test-evaluate/report-template/)
 
 ### Customer Journey Map
 
@@ -119,7 +119,7 @@ Docs4Context follows a contributor’s first successful change through setup, ve
 
 ### Domain Model
 
-Docs4Context connects each concept’s responsibility to a business invariant and the mechanism that enforces it. The optional class diagram expresses relationships among those concepts. [Docs4Context worked example](<src/docs4context/example/engineering/architecture/Domain Model.md>)
+Docs4Context connects each concept’s responsibility to a business invariant and the mechanism that enforces it. The class diagram expresses relationships among those concepts. [Docs4Context worked example](<src/docs4context/example/engineering/architecture/Domain Model.md>)
 
 - **Unified Modeling Language (UML) class diagram**. UML supplies associations and multiplicities. The kit asks authors to use them to explain one business rule. [OMG UML specification](https://www.omg.org/spec/UML/2.5.1/)
 
@@ -135,7 +135,7 @@ Docs4Context groups each outside dependency with the data it receives, its authe
 
 ### Quality Attributes and Risks
 
-The outline combines arc42’s quality requirements, quality scenarios and risks. The kit links each trade-off to a decision and asks for a measurable response to each stimulus. [arc42 template overview](https://arc42.org/overview/)
+The sections follow arc42’s quality requirements overview, quality scenarios, and risks and technical debt. The kit asks for a measurable response in each scenario and adds trade-offs, linking each to a decision. [arc42 quality requirements and risks](https://docs.arc42.org/section-10/)
 
 ### Release Notes
 
@@ -143,7 +143,7 @@ Keep a Changelog informs the dated release entries and grouping of user-visible 
 
 ### Request for Comments (RFC)
 
-Docs4Context asks reviewers to compare a proposal with its alternatives, inspect the before-and-after behavior and resolve open questions before recording a decision. [Docs4Context worked example](<src/docs4context/example/engineering/rfcs/Request for Comments (RFC) - Refund receipts.md>)
+The page follows the template’s sections. The kit asks for a diagram in the reference-level explanation and adds a Decision section, because the page also records the outcome of the review. [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md)
 
 ### Runtime Interactions
 
@@ -200,7 +200,7 @@ The ICO assessment process informs the processing description, necessity assessm
 
 ### Privacy Notice
 
-The kit groups the ICO’s privacy information topics by what a reader wants to know about their data, who receives it, how long it is kept and how to make a request. [ICO guidance on the right to be informed](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/)
+Article 13 lists the information a person receives when their data is collected. The kit groups those items into sections. The published notice remains the authoritative text. [UK GDPR Article 13](https://www.legislation.gov.uk/eur/2016/679/article/13)
 
 ### Privacy and Controls
 
@@ -212,7 +212,7 @@ The kit groups processing activities, recipients, transfers, retention and safeg
 
 ### Terms of Service (ToS)
 
-Docs4Context designed this summary to help a reader find permitted uses, commercial commitments and a route for closure or questions. [Docs4Context worked example](<src/docs4context/example/legal/Terms of Service (ToS).md>)
+The sections follow the standard terms’ service, restrictions, payment, termination, warranty and liability topics. The provider, price, cancellation and complaint items follow the information that Schedule 2 of the UK Consumer Contracts Regulations 2013 requires before a consumer contract. The kit copies no clause text, and the published terms remain authoritative. [Common Paper Cloud Service Agreement](https://commonpaper.com/standards/cloud-service-agreement/)
 
 ## Marketing
 
@@ -264,7 +264,7 @@ The EPA’s SOP guidance informs purpose, preparation, procedural steps, quality
 
 ### Backup and Recovery Plan
 
-Docs4Context ties each recovery objective to a backup, a restore procedure, an integrity check and evidence from the last exercise. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/platform/Backup and Recovery Plan.md>)
+The plan follows the guide’s activation and notification, recovery and reconstitution phases. The kit records the guide’s supporting information as recovery objectives and a backup inventory, and adds the evidence from the last exercise. [NIST SP 800-34 Rev. 1 contingency plan](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)
 
 ### Capacity and Cost
 
@@ -314,7 +314,7 @@ Docs4Context organized this outline around what has shipped. Scope, capability l
 
 ### Domain Glossary
 
-Docs4Context gives each term a meaning and an example, then reserves a separate place for aliases and easily confused terms. [Worked example from Docs4Context’s original inventory](<src/docs4context/example/product/Domain Glossary.md>)
+arc42 asks for a table of terms and definitions. The kit adds an example for each term and a separate section for aliases and easily confused terms. [arc42 glossary](https://docs.arc42.org/section-12/)
 
 ### Pricing & Packaging
 
@@ -328,7 +328,9 @@ Atlassian’s guidance informs the objectives, user stories, requirements and su
 
 ### Product Roadmap
 
-Docs4Context groups outcomes by theme and records delivery status and dependencies so readers can distinguish a commitment from an investigation. [Docs4Context worked example](<src/docs4context/example/product/Product Roadmap.md>)
+The guidance says a roadmap shows what the team is trying to achieve and what it is not doing, uses fixed time periods, is clear about priority, and explains who maintains it. The kit turns each point into a section and adds delivery status and dependencies. [GOV.UK Service Manual on developing a roadmap](https://www.gov.uk/service-manual/agile-delivery/developing-a-roadmap)
+
+- **User story map**. A story map arranges user activities and tasks in narrative order and slices them into releases. The kit records the map as a table. [Jeff Patton on story mapping](https://jpattonassociates.com/the-new-backlog/)
 
 ### Product Strategy
 
@@ -346,7 +348,7 @@ Docs4Context organized this page around the life of an identity, from authentica
 
 ### Incident Response Plan (IRP)
 
-Docs4Context groups security incident decisions into activation, investigation and containment, then communication and review. The outline keeps role assignments close to the decisions they own. [Docs4Context worked example](<src/docs4context/example/security/Incident Response Plan (IRP).md>)
+IR-8 lists what an incident response plan contains: the structure of the response capability, reportable incidents, information sharing, metrics, and review and approval. The kit adds the containment and investigation procedure with its diagram. [NIST SP 800-53 Rev. 5, control IR-8](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
 
 ### Information Security Policy
 
@@ -372,7 +374,9 @@ The catalog review on 1 December 2026 found no third-party template text, illust
 - **Architecture.** The kit uses arc42 concepts in four independently organized pages. Its diagrams and examples are original. Adaptations of the arc42 template, including its structure, are subject to CC BY-SA 4.0. [arc42 license FAQ](https://faq.arc42.org/questions/A-2/)
 - **Decision records.** The kit credits Michael Nygard for the familiar ADR fields and supplies its own questions and decisions. Cognitect dedicated the cited article to the public domain under CC0. [Article and dedication](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
 - **Defect and privacy records.** The kit uses its own fields and fictional examples. The ISTQB syllabus limits reuse of extracts to noncommercial purposes. Check the applicable terms before copying text from ISTQB or the ICO. [ISTQB notice, page 2](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=2) · [ICO terms](https://ico.org.uk/global/copyright-and-re-use-of-materials/)
+- **Outlines aligned on 10 December 2026.** Nine outlines use the section names of their sources, with the kit’s own questions and fictional examples and no copied body text. The Rust RFC template is dual-licensed under MIT and Apache-2.0. NIST publications are public information, and USGS guidance is in the US public domain. UK legislation and the GOV.UK Service Manual are under the Open Government Licence v3.0. The Common Paper Cloud Service Agreement is under CC BY 4.0. Check the W3C document licence before copying text from the evaluation report template.
 
-Of 46 external URLs, the review compared 39 directly and inspected four through public web versions.
+Of the 46 external URLs cited at that review, it compared 39 directly and inspected four through public web versions.
 The GitLab data-team page, ICO guidance index and ICO DPIA overview were unavailable for direct comparison.
+A further review on 10 December 2026 replaced 34 document references in the catalog with sources opened that day. Where the table above names such a source for a structure, the outline follows it. Otherwise the reference is further reading. The ICO and ISO sites refused automated access during that review, so their pages were not read again.
 The DPIA outline was checked against the ICO’s [published procedure](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/data-protection-impact-assessments-dpias/how-do-we-do-a-dpia/).

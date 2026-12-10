@@ -1,7 +1,7 @@
 ---
 definition: Documents external dependencies, exchanged data, and failure behavior.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # External Integrations
@@ -13,6 +13,17 @@ updated: 2026-12-01
 Which external providers are used, for what purpose, and who owns each relationship?
 
 ### Content
+
+```mermaid
+flowchart LR
+    guest[Guest] --> fakebnb[fakebnb marketplace]
+    host[Host] --> fakebnb
+    fakebnb -->|charges, refunds and payouts| processor[Payment processor]
+    processor -->|settlement callbacks and statements| fakebnb
+    fakebnb -->|booking and cancellation receipts| notify[Notification service]
+    fakebnb -->|approved photos and purge requests| cdn[Media CDN]
+    cdn -->|purge acknowledgements| fakebnb
+```
 
 | Provider | Purpose | Owner |
 | --- | --- | --- |

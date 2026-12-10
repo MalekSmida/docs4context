@@ -1,5 +1,5 @@
 ---
-definition: Documents ux research plan for researchers planning a study.
+definition: Sets the decision, participants, method and analysis approach of a user research study before it runs.
 created: 2026-11-30
 updated: 2026-12-01
 ---

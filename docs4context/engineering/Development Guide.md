@@ -1,7 +1,7 @@
 ---
 definition: Explains how to prepare, run and verify the local development environment.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Development Guide
@@ -109,5 +109,17 @@ What causes each common symptom, and how can a contributor resolve it?
 Who proposes, reviews, authorizes and integrates changes, and how do contributors verify completion?
 
 ### Content
+
+```mermaid
+flowchart LR
+    main[Update main] --> worktree[Create a task branch in a linked worktree]
+    worktree --> change[Change code, catalog, example and project pages together]
+    change --> verify[Run the tests, docs4context check and the diagram check]
+    verify --> stage[Stage the task files and read the staged diff]
+    stage --> pr[Push and open a pull request against main]
+    pr --> review{Maintainer authorizes the merge?}
+    review -->|Changes requested| change
+    review -->|Yes| merge[Merge, verify main and remove the worktree]
+```
 
 External contributors push a task branch to their fork and open a pull request against this project’s `main`. The [contributor guide](../../CONTRIBUTING.md) walks through a first change. Maintainers working in the shared checkout use a linked worktree from an updated `main`. Review and stage the intended files, validate the staged documentation, then open a pull request. The maintainer authorizes merge. Verify the resulting main revision and clean up the worktree after integration. [Repository Git workflow](../../.agents/references/git-workflow.md)

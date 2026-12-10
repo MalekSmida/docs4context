@@ -1,7 +1,7 @@
 ---
 definition: Defines the actors, rules, and observable outcomes of a product capability.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Capability Specification - Listing publication
@@ -36,6 +36,15 @@ What must be true before the capability can be used?
 What happens, step by step, when the capability succeeds?
 
 ### Content
+
+```mermaid
+flowchart TD
+    draft[Save a private draft and preview the price breakdown] --> submit[Submit a fixed revision for review]
+    submit --> review{Revision approved?}
+    review -->|Yes| publish[Publish the approved revision]
+    review -->|No| exception[Follow the exceptions below]
+    publish --> search[Open its available dates to search]
+```
 
 1. Save a private draft and preview the guest-facing price breakdown.
 2. Submit a fixed revision for review.

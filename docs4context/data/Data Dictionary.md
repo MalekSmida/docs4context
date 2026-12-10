@@ -1,39 +1,39 @@
 ---
 definition: Defines the fields and values shared by data producers and consumers.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Data Dictionary
 
-## Datasets
+## Data objects
 
 ### Definition
 
-Which datasets exist, and who owns them?
+Which data objects exist, what does each hold, and who owns it?
 
 ### Content
 
-| Dataset | Owner |
-| --- | --- |
-| Catalog and section rules | Kit maintainers |
-| documentation inventory | Consumer team |
+| Data object | Definition | Owner |
+| --- | --- | --- |
+| Catalog and section rules | The packaged document types with their paths, titles, definitions, section questions and content rules, plus the ordered upgrade steps. | Kit maintainers |
+| Documentation inventory | One project’s record of adopted pages with their states, and of omitted documents and sections with their reasons. | Consumer team |
 
-## Fields
+## Data elements
 
 ### Definition
 
-What does each field mean, what are its type and unit, and can it be null?
+What does each data element mean, what are its type and unit, and can it be null?
 
 ### Content
 
 [Configuration fields](<../engineering/Configuration Reference.md#settings>) · [Inventory field validation](../../src/docs4context/omissions.py)
 
-## Enumerations
+## Reference data
 
 ### Definition
 
-What does each enumerated value mean?
+What does each allowed value of a classification or status mean?
 
 ### Content
 
@@ -42,11 +42,11 @@ What does each enumerated value mean?
 | example | Demonstrates a subject using fictional facts. |
 | current | Author identifies the content as describing current behavior. |
 
-## Derivations
+## Business rules
 
 ### Definition
 
-How are calculated field values derived?
+Which rules constrain a value or derive it from others?
 
 ### Content
 

@@ -1,5 +1,5 @@
 ---
-definition: Documents information security policy for teams protecting information assets.
+definition: States which information assets are protected, the controls required, who is accountable and how exceptions are approved.
 created: 2026-11-30
 updated: 2026-12-01
 ---

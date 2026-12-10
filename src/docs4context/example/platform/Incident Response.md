@@ -1,7 +1,7 @@
 ---
 definition: Defines the response to incidents affecting customers of a service.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Incident Response
@@ -40,6 +40,17 @@ Who handles each response role, and which channels do they use?
 How is an incident detected, addressed and resolved?
 
 ### Content
+
+```mermaid
+flowchart TD
+    detect[Alert or support escalation] --> confirm[Confirm the affected booking cohort and the earliest unsubmitted instruction]
+    confirm --> assign[Assign incident, payments and communication owners]
+    assign --> freeze[Freeze unsafe replays]
+    freeze --> update[Publish the next update time]
+    update --> recovered{Recovery reconciles against the statement?}
+    recovered -->|No| update
+    recovered -->|Yes| review[Review open cases]
+```
 
 1. Confirm affected booking cohort and earliest unsubmitted instruction.
 2. Assign incident, payments and communication owners. Freeze unsafe replays.

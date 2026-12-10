@@ -1,7 +1,7 @@
 ---
 definition: Defines the actors, rules, and observable outcomes of a product capability.
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Capability Specification - Direct booking blocks
@@ -37,6 +37,19 @@ What must be true before the capability can be used?
 What happens, step by step, when the capability succeeds?
 
 ### Content
+
+```mermaid
+flowchart TD
+    inquiry[Host receives a direct inquiry] --> request[Host selects the dates and requests a block]
+    request --> check{Every night in the range is free?}
+    check -->|No| refuse[Commit nothing]
+    check -->|Yes| commit[Commit the block for every night and show its reference]
+    commit --> publish[Publish the calendar revision to search]
+    publish --> outcome{Direct booking goes ahead?}
+    outcome -->|Yes| keep[Host confirms the dates directly]
+    outcome -->|No| release[Host releases the block by reference]
+    release --> republish[Republish only the nights that are free]
+```
 
 1. The host receives a direct inquiry. While the parties discuss dates, nothing changes in fakebnb.
 2. When ready to accept, the host selects the dates and requests a block. The owning store checks the full range and commits every night or none.

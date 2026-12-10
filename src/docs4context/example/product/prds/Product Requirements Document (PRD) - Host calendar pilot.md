@@ -1,5 +1,5 @@
 ---
-definition: Documents product requirements document (prd) for product teams proposing a material capability.
+definition: Specifies the problem, intended outcome, requirements and success measures of a proposed product capability.
 created: 2026-12-01
 updated: 2026-12-01
 ---

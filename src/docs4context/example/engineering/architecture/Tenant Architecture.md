@@ -86,4 +86,4 @@ Which controls govern privileged operations across tenants, and what evidence sh
 | Refund inquiry | Require linked support case and log the read | [Audit trail](<../../security/Secrets and Audit.md>) |
 | Cross-account export | Privacy operator verifies identity and redacts counterpart data | [Lifecycle](<../../data/Data Lifecycle.md>) |
 | Harbor Homes case | Staff authenticate with MFA. The case grant binds the agent, PM-07 and one booking. Expiry revokes the read. | [IAM permissions](<../../security/Identity and Access Management (IAM).md>) |
-| PM-07 restore | Restore into an isolated PM-07 target using its key and replay deletion records before traffic resumes. | [Recovery gates](<../../platform/Backup and Recovery Plan.md#restore-and-failover>) |
+| PM-07 restore | Restore into an isolated PM-07 target using its key and replay deletion records before traffic resumes. | [Recovery gates](<../../platform/Backup and Recovery Plan.md#recovery>) |

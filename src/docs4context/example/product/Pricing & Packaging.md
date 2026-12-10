@@ -31,7 +31,7 @@ What does each plan include, and what allowance applies?
 | Plan | Entitlement | Allowance |
 | --- | --- | --- |
 | Standard listing | Publish and accept eligible bookings | No subscription charge. |
-| Harbor Homes contracted placement | Dedicated private reservation storage, key and recovery copies for tenant PM-07 | Applies to its assigned listings. Guests pay the same published booking fees. [Contract scope](<../legal/Terms of Service (ToS).md#plans-and-commitments>) |
+| Harbor Homes contracted placement | Dedicated private reservation storage, key and recovery copies for tenant PM-07 | Applies to its assigned listings. Guests pay the same published booking fees. [Contract scope](<../legal/Terms of Service (ToS).md#price-payment-and-delivery>) |
 | Confirmed guest | View receipt and track original-payment refunds | One captured total per booking. |
 
 ## Billing rules

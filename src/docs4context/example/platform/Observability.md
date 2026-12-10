@@ -1,7 +1,7 @@
 ---
 definition: Documents service monitoring signals, alerts, and dashboards.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Observability
@@ -27,9 +27,20 @@ Which signals indicate service health, and where are they measured?
 
 ### Definition
 
-Where can an operator find the evidence needed to diagnose service health?
+How do signals travel from workloads to dashboards, logs and traces, and where can an operator find the evidence needed to diagnose service health?
 
 ### Content
+
+```mermaid
+flowchart LR
+    booking[Booking service] -->|booking, refund and provider references| events[Operational events]
+    worker[Refund worker] -->|submission and settlement results| events
+    processor[Payment processor] -->|callbacks| worker
+    events --> signals[Health signals by provider and creation cohort]
+    events --> cases[Restricted case view]
+    signals --> dashboard[Operations dashboard]
+    signals --> alerts[Alerts]
+```
 
 [Operations dashboard](<../data/Dashboard Specification.md>) groups by provider and creation cohort. Follow an individual booking using its booking, refund and provider references in the restricted case view.
 

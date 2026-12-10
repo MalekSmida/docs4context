@@ -1,7 +1,7 @@
 ---
 definition: Documents critical behaviors, risk coverage and how to run checks.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Test Plan
@@ -83,4 +83,4 @@ What triggers operational acceptance testing, where does it run, what counts as 
 | Worker credential rotation | Processor sandbox | A new refund receives an acknowledgement and a replay produces one instruction. | Payments on-call | Retain the redacted acknowledgement and the matching ledger row. |
 | Support ownership transfer | Staging | The receiving operator detects a stalled refund and reaches the correct escalation route. | Platform on-call | [Transition checklist](<../platform/transitions/Transition Checklist - Refund worker support.md>) |
 | Holiday traffic rehearsal | Synthetic staging load for ten minutes, with a three-minute projector pause | Expected conflicts cause zero losing charges. The projector converges after duplicate delivery. The recovery gates pass on the affected placement. | Booking and Discovery | [Rehearsal figures](<../platform/Capacity and Cost.md#capacity-evidence>) |
-| Dedicated-store recovery | Isolated EU restore target | Match the deletion watermark, scope the key and reconcile live claims before enabling traffic. | Platform and Privacy | [Restore and failover](<../platform/Backup and Recovery Plan.md#restore-and-failover>) |
+| Dedicated-store recovery | Isolated EU restore target | Match the deletion watermark, scope the key and reconcile live claims before enabling traffic. | Platform and Privacy | [Recovery](<../platform/Backup and Recovery Plan.md#recovery>) |

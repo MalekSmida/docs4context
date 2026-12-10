@@ -1,7 +1,7 @@
 ---
 definition: Explains how to prepare, run and verify the local development environment.
 created: 2026-11-28
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Development Guide
@@ -91,5 +91,16 @@ What causes each common symptom, and how can a contributor resolve it?
 Who proposes, reviews, authorizes and integrates changes, and how do contributors verify completion?
 
 ### Content
+
+```mermaid
+flowchart LR
+    change[Engineer opens a change with a synthetic cancellation case] --> verify[Attach the verification result]
+    verify --> money{Changes refund or payout eligibility?}
+    money -->|Yes| payments[Payments reviewer approves]
+    money -->|No| review[Team reviewer approves]
+    payments --> accept[Release owner confirms operational acceptance]
+    review --> accept
+    accept --> expose[Expose the change and record the decision in the Release Plan]
+```
 
 Booking or Payments Engineering opens a reviewed change with a synthetic cancellation case and its verification result. Changes to refund or payout eligibility require a Payments reviewer. The release owner confirms operational acceptance before exposing the change and records the decision in the [Release Plan](<../product/release-plans/Release Plan - Refund visibility.md>).
