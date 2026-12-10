@@ -98,8 +98,8 @@ def load_migration(snapshot, root, documents):
     return sources, entries
 
 
-def check_migration(snapshot, root, documents, links):
-    """Report unrecorded sources and pages that still depend on a source due to leave."""
+def check_migration(snapshot, root, documents):
+    """Report legacy files that have no recorded disposition."""
     path = root / MIGRATION
     try:
         sources, entries = load_migration(snapshot, root, documents)
@@ -112,12 +112,6 @@ def check_migration(snapshot, root, documents, links):
                 relative = source.relative_to(root.parent)
                 errors.append(f"{path} → entries: add {relative} with a disposition "
                               f"({', '.join(DISPOSITIONS)}).")
-    for page, targets in sorted(links.items()):
-        for target in sorted(targets):
-            disposition = entries.get(target, "pending")
-            if disposition != "pending":
-                errors.append(f"{page} → Reference: {target} is recorded as {disposition} in {path}. "
-                              "Carry the content this page needs into the page, then remove the link.")
     return errors
 
 

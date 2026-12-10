@@ -58,16 +58,13 @@ class MigrationLedgerTests(unittest.TestCase):
             (self.legacy / name).unlink()
         self.assertEqual(self.errors(), "")
 
-    def test_pages_may_link_only_to_pending_sources(self):
+    def test_a_link_to_a_deleted_source_fails_as_any_missing_file(self):
         self.ledger(self.complete())
         page = self.root / PAGE
-        original = page.read_text()
-        page.write_text(original + "\n[Restore](../../docs/ops/restore.md)\n")
+        page.write_text(page.read_text() + "\n[Setup](../../docs/setup.md)\n")
         self.assertEqual(self.errors(), "")
-        for name, disposition in (("setup.md", "moved"), ("ops/audit-2025.md", "archived"), ("empty.md", "dropped")):
-            with self.subTest(disposition=disposition):
-                page.write_text(original + f"\n[Legacy](../../docs/{name})\n")
-                self.assertIn(f"{PAGE} → Reference: docs/{name} is recorded as {disposition}", self.errors())
+        (self.legacy / "setup.md").unlink()
+        self.assertIn(f"{PAGE} → Reference: Missing file for '../../docs/setup.md'", self.errors())
 
     def test_entries_are_exact_and_archives_are_pinned(self):
         moved, pending, archived, dropped = self.complete()

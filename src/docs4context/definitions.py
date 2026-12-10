@@ -14,7 +14,8 @@ import yaml
 
 from .examples import example_page, validation_command
 from .omissions import expected_title, match_role
-from .repository import CATALOG, INVENTORY, ROLES_BY_PATH
+from .omissions import read_inventory
+from .repository import CATALOG, EXAMPLES, INVENTORY, ROLES_BY_PATH, write_new_files
 from .validation import check_managed_file, is_subheading, parse_page, plain
 
 
@@ -175,3 +176,37 @@ def refresh_definitions(snapshot, root, write=False):
         finally:
             temporary.unlink(missing_ok=True)
     return len(changes)
+
+
+def upgrade(snapshot, root, write=False):
+    """Bring documentation written for an earlier catalog to the installed one.
+
+    Each catalog version lists the changes that cannot be derived from the catalog itself.
+    They run once, in order, so skipping releases needs no extra work. The refresh that
+    follows restores every catalog-owned title and definition.
+    """
+    path = root / INVENTORY
+    current = read_inventory(snapshot, path).get("catalog", 1)
+    target = CATALOG["version"]
+    if current > target:
+        raise ValueError(f"{path}: written for catalog {current}, newer than this kit's catalog {target}. "
+                         "Use the kit version recorded in README.md.")
+    added = [root / name for step in CATALOG["upgrades"] if step["version"] > current
+             for name in step.get("add", []) if not snapshot.exists(root / name)]
+    for file in added:
+        print(f"{'Added' if write else 'Would add'} {file}.")
+    if write:
+        write_new_files(snapshot.repo, {file: (EXAMPLES / file.name).read_bytes() for file in added})
+    changed = refresh_definitions(snapshot, root, write)
+    if current != target:
+        print(f"{'Recorded' if write else 'Would record'} catalog {target} in {path}.")
+        if write:
+            file = snapshot.repo / path
+            text = file.read_text(encoding="utf-8")
+            stamp = f"catalog: {target}"
+            if re.search(r"(?m)^catalog:.*$", text):
+                text = re.sub(r"(?m)^catalog:.*$", stamp, text, count=1)
+            else:
+                text = re.sub(r"(?m)^(format:.*)$", lambda line: f"{line[1]}\n{stamp}", text, count=1)
+            file.write_text(text, encoding="utf-8")
+    return len(added) + changed + (current != target)

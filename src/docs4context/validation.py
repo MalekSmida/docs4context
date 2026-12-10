@@ -356,7 +356,7 @@ def check_managed_file(snapshot, path, errors):
             return False
     if actual != template:
         errors.append(f"{path}: Docs4Context manages this file. Restore it with "
-                      "docs4context refresh-definitions --write using the same kit installation.")
+                      "docs4context upgrade --write using the same kit installation.")
         return True
     return False
 
@@ -365,9 +365,13 @@ def check(snapshot, root, inventory=None):
     errors = []
     counts = Counter()
     documents = set()
-    links = {}
     if inventory is None:
         inventory = load_inventory(snapshot, root)
+    if inventory.catalog != CATALOG["version"]:
+        action = ("Run docs4context upgrade to preview the changes, then docs4context upgrade --write."
+                  if inventory.catalog < CATALOG["version"] else "Use the kit version recorded in README.md.")
+        return [f"{root / INVENTORY}: this documentation follows catalog {inventory.catalog} and the "
+                f"installed kit provides catalog {CATALOG['version']}. {action}"], counts
     by_role = defaultdict(list)
     evidence = set()
     referenced = set()
@@ -426,7 +430,6 @@ def check(snapshot, root, inventory=None):
                 relative = str(path.relative_to(root))
                 doc.validate(role, inventory, relative)
                 referenced.update(doc.references)
-                links[path] = doc.references
                 errors.extend(doc.errors)
                 if relative in inventory.states:
                     counts[inventory.states[relative]] += 1
@@ -440,7 +443,7 @@ def check(snapshot, root, inventory=None):
     for relative in sorted(set(inventory.states) - {str(p.relative_to(root)) for p in documents}):
         errors.append(f"{root / INVENTORY} → applicable.files → {relative}: remove the stale entry or restore the catalog document.")
     if snapshot.exists(root / MIGRATION):
-        errors.extend(check_migration(snapshot, root, documents, links))
+        errors.extend(check_migration(snapshot, root, documents))
     counts["omitted files/families"] = len(inventory.omitted_files)
     counts["omitted sections"] = sum(map(len, inventory.omitted_sections.values()))
     return errors, counts

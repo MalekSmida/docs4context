@@ -57,12 +57,12 @@ entries:
 
 | Disposition | Meaning | Required fields |
 | --- | --- | --- |
-| `pending` | Not yet migrated. Pages may still link to the file. | None |
+| `pending` | Not yet migrated. | None |
 | `moved` | Every detail a reader needs now lives in the listed pages. | `destinations`, each an existing catalog page |
 | `archived` | The file is kept unchanged outside the documentation. | `location` as a web URL, and `reason`. A GitHub or GitLab file link names a full commit. |
 | `dropped` | The content is intentionally discarded. | `reason` |
 
-A page that links to a source recorded as moved, archived or dropped fails the check, because that file is due to leave. Carry the needed content into the page first. Delete a source once its entry is no longer pending, and keep the entry as the record. The migration is complete when no entry is pending and the source directories are empty.
+Delete a source once its entry is no longer pending, and keep the entry as the record. A deleted file can still be named in a sentence. A link to it fails the check like any other missing file, so carry the content a page needs into the page before deleting its source. The migration is complete when no entry is pending and the source directories are empty.
 
 For documentation at the repository root, add the following pointers to the existing root files as appropriate.
 
@@ -124,6 +124,7 @@ Every catalog page, including the index and each concrete family instance, gets 
 
 ```yaml
 format: 1
+catalog: 2
 applicable:
   files:
     - path: engineering/Configuration Reference.md
@@ -152,9 +153,11 @@ Use Mermaid or linked local `.mmd` files for diagrams. Under **Entity–relation
 
 A passing check verifies document definitions, titles, section structure, content types, visible states and local file references. Reviewers assess the accuracy of claims and whether the same case agrees across pages. Try explaining [the guest’s €594 refund](<../../src/docs4context/example/customer-success/User Guide.md>) and tracing it through [settlement and reconciliation](<../../src/docs4context/example/platform/runbooks/Operator Runbook - Booking reconciliation.md>).
 
-When upgrading to a larger catalog, run `docs4context check` against the existing documentation. For each newly reported role, adapt its worked example and add it to the inventory, or record the reason it is inapplicable. Add each new section under its owning page or record an allowed section omission. Re-running `init` preserves the existing documentation.
+The inventory records the catalog version the documentation follows in its `catalog` field. After installing a newer kit, `docs4context check` reports the difference. Run `docs4context upgrade` to preview the changes and `docs4context upgrade --write` to apply them. Each catalog version carries its own ordered changes, such as a new managed file, so an upgrade across several releases is still one command. The upgrade then refreshes the catalog-owned titles and definitions and records the new version. It leaves answers, dates, states and reasons as written.
 
-Run `docs4context refresh-definitions` to preview updates to the text the catalog owns: each page’s level-one title, its front-matter definition, the question under every Definition heading, the definitions repeated in `inventory.yaml`, and the managed README and agent pointers. Apply the diff with `docs4context refresh-definitions --write`. The refresh leaves answers, dates, states and omission reasons as written. Once the check passes, stage your changes together.
+After upgrading to a larger catalog, run `docs4context check` against the existing documentation. For each newly reported role, adapt its worked example and add it to the inventory, or record the reason it is inapplicable. Add each new section under its owning page or record an allowed section omission. Re-running `init` preserves the existing documentation.
+
+`docs4context upgrade` includes this refresh. To run it alone, use `docs4context refresh-definitions` to preview updates to the text the catalog owns: each page’s level-one title, its front-matter definition, the question under every Definition heading, the definitions repeated in `inventory.yaml`, and the managed README and agent pointers. Apply the diff with `docs4context refresh-definitions --write`. The refresh leaves answers, dates, states and omission reasons as written. Once the check passes, stage your changes together.
 
 Both checks inspect every directory under the documentation root, including hidden paths. The root also permits the optional agent pointers, a standalone `LICENSE` and the optional `migration.yaml` ledger. Every other file must be a catalog page, the inventory, or a directly linked artifact in a [supported evidence format](../../src/docs4context/catalog.json). Keep independently authored documents elsewhere in the repository and link them from the owning page.
 
@@ -213,8 +216,8 @@ What can a user do about each symptom they see?
 | --- | --- |
 | Diagnostic names a stale omission | Remove the entry if the restored subject applies. |
 | A valid local edit still fails before commit | Stage the repaired file and its references. |
-| Diagnostic says the kit manages the README or a pointer | Run `docs4context refresh-definitions --write` with the installed version. |
-| Diagnostic says a source is recorded as moved, archived or dropped | Carry the content the page needs into the page, then remove the link to the legacy file. |
+| Diagnostic says the documentation follows an earlier catalog | Run `docs4context upgrade`, review the preview, then run `docs4context upgrade --write`. |
+| Diagnostic says the kit manages the README or a pointer | Run `docs4context upgrade --write` with the installed version. |
 
 ## Support
 

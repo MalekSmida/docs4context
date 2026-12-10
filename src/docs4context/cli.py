@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path, PurePosixPath
 
-from .definitions import refresh_definitions
+from .definitions import refresh_definitions, upgrade
 from .examples import example_page, export_examples, initialize
 from .hooks import local_hook
 from .migration import migration_summary
@@ -69,6 +69,8 @@ def main(argv=None):
     check_cmd.add_argument("--show-omissions", action="store_true", help="List omitted documents and sections with their reasons")
     refresh = commands.add_parser("refresh-definitions", help="Preview updates to catalog-owned titles and definitions")
     refresh.add_argument("--write", action="store_true", help="Write refreshed titles and definitions to the working tree")
+    upgrade_cmd = commands.add_parser("upgrade", help="Preview the changes that bring the documentation to the installed catalog")
+    upgrade_cmd.add_argument("--write", action="store_true", help="Apply the upgrade to the working tree")
     example = commands.add_parser("example", help="Read or export packaged examples offline")
     selection = example.add_mutually_exclusive_group(required=True)
     selection.add_argument("path", nargs="?", help="Markdown document path relative to the example docs")
@@ -93,6 +95,11 @@ def main(argv=None):
             print(initialize(Path.cwd()))
             return 0
         snapshot, root = documentation_snapshot()
+        if args.command == "upgrade":
+            count = upgrade(snapshot, root, args.write)
+            print(f"{count} change(s) {'applied' if args.write else 'pending'}."
+                  + ("" if args.write or not count else " Apply them with docs4context upgrade --write."))
+            return 0
         if args.command == "refresh-definitions":
             if not snapshot.exists(root / INVENTORY):
                 raise ValueError(f"{root / INVENTORY}: missing document inventory.")

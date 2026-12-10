@@ -16,7 +16,7 @@ import yaml
 from docs4context.repository import CATALOG, DOCS_DIR, INVENTORY, PACKAGE, Snapshot
 from docs4context.examples import initialize
 from docs4context.validation import check, diagram_fits, parse_page
-from docs4context.definitions import refresh_definitions
+from docs4context.definitions import refresh_definitions, upgrade
 
 
 def replace_contract(api, replacement):
@@ -568,11 +568,46 @@ class ValidationTests(unittest.TestCase):
         original = index.read_text().replace("created: " + date.today().isoformat(), "created: 2025-01-31")
         index.write_text(original.replace("using `####` or deeper headings to organize a long answer", "as before"))
         pointer.write_text("An earlier pointer.")
-        self.assertIn("Restore it with docs4context refresh-definitions --write", self.errors())
+        self.assertIn("Restore it with docs4context upgrade --write", self.errors())
         self.assertEqual(refresh_definitions(snapshot, relative, True), 2)
         self.assertEqual(index.read_text(), original)
         self.assertEqual(pointer.read_text(), (root / "AGENTS.md").read_text())
         self.assertEqual(self.errors(), "")
+
+    def test_upgrade_runs_each_catalog_step_once_and_records_the_version(self):
+        root = self.scaffold()
+        relative = root.relative_to(self.repo)
+        snapshot = Snapshot(self.repo, False)
+        inventory, pointer = root / INVENTORY, root / "CLAUDE.md"
+        runbook = root / "platform/runbooks/Operator Runbook - Refund submission.md"
+        current = inventory.read_text()
+        self.assertIn(f"\ncatalog: {CATALOG['version']}\n", current)
+        # Documentation written with the first catalog: no version, no pointer, generic family titles.
+        inventory.write_text(current.replace(f"catalog: {CATALOG['version']}\n", ""))
+        pointer.unlink()
+        titled = runbook.read_text()
+        runbook.write_text(titled.replace("# Operator Runbook - Refund submission\n", "# Operator Runbook\n"))
+        self.assertEqual(self.errors(), f"{relative / INVENTORY}: this documentation follows catalog 1 and the "
+                         f"installed kit provides catalog {CATALOG['version']}. Run docs4context upgrade to preview "
+                         "the changes, then docs4context upgrade --write.")
+        with redirect_stdout(StringIO()) as preview:
+            self.assertEqual(upgrade(snapshot, relative), 3)
+        self.assertIn(f"Would add {relative / 'CLAUDE.md'}.", preview.getvalue())
+        self.assertFalse(pointer.exists())
+        with redirect_stdout(StringIO()):
+            self.assertEqual(upgrade(snapshot, relative, True), 3)
+            self.assertEqual(inventory.read_text(), current)
+            self.assertEqual(runbook.read_text(), titled)
+            self.assertEqual(self.errors(), "")
+            # The step ran for this version, so a pointer the team removes later stays removed.
+            pointer.unlink()
+            self.assertEqual(upgrade(snapshot, relative, True), 0)
+        self.assertFalse(pointer.exists())
+        self.assertEqual(self.errors(), "")
+        inventory.write_text(current.replace(f"catalog: {CATALOG['version']}", "catalog: 99"))
+        self.assertIn("Use the kit version recorded in README.md", self.errors())
+        with self.assertRaisesRegex(ValueError, "newer than this kit"):
+            upgrade(snapshot, relative, True)
 
     def test_content_accepts_deeper_headings_and_keeps_level_three_for_the_pair(self):
         page = self.scaffold() / "engineering/Development Guide.md"

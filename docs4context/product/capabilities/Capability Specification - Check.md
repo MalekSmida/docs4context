@@ -36,7 +36,7 @@ What happens, step by step, when the capability succeeds?
 
 1. Locate `docs4context/` under the working directory.
 2. Check each role, family filename and title, full document definition, creation and update dates, sections, local references, and inventory coverage.
-3. When `migration.yaml` exists, require a disposition for every file under its source directories and reject page links to sources that are no longer pending.
+3. When `migration.yaml` exists, require a disposition for every file under its source directories.
 4. Return counts on success, followed by migration progress when a ledger exists. If any omissions exist, suggest reviewing them when the project scope changes. With `--show-omissions`, list each document or family path, each omitted heading on its existing page, and the recorded reasons from the selected snapshot.
 5. For an unexplained absence, identify the document or heading to add, point to a packaged example when available, and offer an omission entry when the catalog allows one.
 
@@ -58,7 +58,7 @@ Enumerate the entire documentation directory, including nested and hidden paths.
 | A page is labeled example or historical | Apply the same structural checks as for current pages. |
 | A family page omits its subject from the level-one title | Report the expected title, formed from the catalog title and the filename subject. |
 | A legacy file under a ledger source has no entry | Report its path and the available dispositions. |
-| A page links to a source recorded as moved, archived or dropped | Report the page and the source, and ask the author to carry the content into the page. |
+| The inventory records an earlier catalog version than the installed kit | Report both versions and the upgrade command, and stop before checking pages. |
 | An archived entry links to a branch on GitHub or GitLab | Ask for a link pinned to a full commit. |
 
 ## Exceptions

@@ -20,6 +20,7 @@ The installed `docs4context` command operates in the caller’s working director
 | --- | --- |
 | `docs4context init` | Create a worked documentation set in the consumer repository. |
 | `docs4context hook enable/disable/status` | Install, remove or inspect the local pre-commit hook in a Git working tree. Status prints the path and ownership. |
+| `docs4context upgrade [--write]` | Preview the changes that bring documentation written for an earlier catalog to the installed one: files each skipped catalog version adds, the refresh below, and the catalog version recorded in the inventory. Pass `--write` to apply them in the working tree. |
 | `docs4context refresh-definitions [--write]` | Print a unified diff of catalog-owned text: level-one titles, front-matter definitions, the questions under existing catalog headings, inventory definitions, and the managed README and agent pointers. Pass `--write` to apply it in the working tree. Each section needs its Definition and Content headings before refreshing. |
 | `docs4context check [--show-omissions]` | Validate the documentation and its references. On success, the optional report lists omitted documents and sections of existing pages with their reasons. |
 | `docs4context example PATH` | Print the packaged Markdown page at the given collection-relative path. |
@@ -75,7 +76,7 @@ docs4context hook enable
 
 Commit the staged documentation to exercise the local hook. It checks the Git index before every commit. [Hook setup](<../../customer-success/User Guide.md#administration>)
 
-For adopted documentation, first migrate renamed pages, headings and inventory entries. Review `docs4context refresh-definitions`, apply with `--write`, then validate and stage the diff. The refresh preserves dates, answers, states and omission reasons, and rewrites only the definition scalars in the inventory.
+After installing a newer kit, review `docs4context upgrade`, apply with `--write`, then validate and stage the diff. The refresh preserves dates, answers, states and omission reasons, and rewrites only the definition scalars in the inventory.
 
 ## Errors and compatibility
 
