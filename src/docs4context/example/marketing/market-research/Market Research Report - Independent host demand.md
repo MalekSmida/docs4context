@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Market Research Report
+# Market Research Report - Independent host demand
 
 ## Research question and market boundary
 

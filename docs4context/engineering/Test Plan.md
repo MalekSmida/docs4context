@@ -1,7 +1,7 @@
 ---
 definition: Documents critical behaviors, risk coverage and how to run checks.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Test Plan
@@ -37,6 +37,9 @@ Which reproducible check covers each material risk, what result is expected, whe
 | An agent runs a different validator from the generator | Initialize from a GitHub distribution and an indexed package. Verify the generated check command selects the resolved commit or package version. | CLI maintainer | [Regression suite](../../tests/test_validation.py) |
 | Damage to existing files | Initialize against two conflicting destinations, retry after resolving them, edit a page, and initialize again. On POSIX, also try a symlinked destination. | Repository initializer | [Regression suite](../../tests/test_validation.py) |
 | Worked booking schema permits contradictory outcomes | Execute the SQL from a freshly initialized Database Design page in SQLite. Overlapping nights, a duplicate checkout key, a held result without a booking, a conflicting calendar revision and a wrong refund amount must all fail. | Example maintainer | [Database constraints](<../../src/docs4context/example/data/Database Design.md#integrity>) · [Regression suite](../../tests/test_validation.py) |
+| A migration retires a legacy file whose detail was never carried over | Record four sources with each disposition. Omit an entry, link an archive to a branch, delete a source a page still links to, and add an unstaged source. The check names each problem and the staged snapshot ignores the unstaged file. | Migration validator | [Migration regressions](../../tests/test_migration.py) |
+| An upgrade across catalog versions repeats or skips a change | Remove the recorded version, the pointer and a family title from a fresh scaffold. Check reports only the upgrade instruction. Upgrade, then delete the pointer and upgrade again. The pointer stays deleted and nothing changes. | CLI maintainer | [Regression suite](../../tests/test_validation.py) |
+| A catalog upgrade leaves titles, definitions or the inventory stale | Change a family title, a folded front-matter definition and an inventory definition that carries a comment. Refresh and expect the page restored and only the inventory scalar changed. | CLI maintainer | [Regression suite](../../tests/test_validation.py) |
 | A refresh could overwrite authored content | Preview and apply a catalog question update, compare the answer bytes and line endings, then refresh again and expect zero changes. | CLI maintainer | [Regression suite](../../tests/test_validation.py) |
 | A section passes with the wrong evidence | Leave only the definition in a prose section, move a diagram to another heading, substitute isolated nodes for a package dependency, omit the actor boundary or positioning axes, change a required column, or point an API contract at a README. | Document validator | [Regression suite](../../tests/test_validation.py) |
 | An omission goes unnoticed | Check controlled definitions, duplicate entries, restored subjects, and scope within a family. | Catalog and inventory validator | [Regression suite](../../tests/test_validation.py) |

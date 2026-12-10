@@ -5,9 +5,10 @@ import subprocess
 import sys
 from pathlib import Path, PurePosixPath
 
-from .definitions import refresh_definitions
+from .definitions import refresh_definitions, upgrade
 from .examples import example_page, export_examples, initialize
 from .hooks import local_hook
+from .migration import migration_summary
 from .omissions import load_inventory
 from .repository import DOCS_DIR, INVENTORY, Snapshot, repository_root
 from .validation import check
@@ -38,6 +39,10 @@ def check_documentation(snapshot, root, show_omissions=False):
                   "to review these items and their reasons.")
     elif show_omissions:
         print("No documents or sections are marked not applicable.")
+    documents = {root / name for name in inventory.states}
+    progress = migration_summary(snapshot, root, documents)
+    if progress:
+        print(progress)
     return 0
 
 
@@ -62,8 +67,10 @@ def main(argv=None):
     commands.add_parser("init", help="Create the docs4context/ folder in the current directory")
     check_cmd = commands.add_parser("check", help="Validate the documentation in docs4context/")
     check_cmd.add_argument("--show-omissions", action="store_true", help="List omitted documents and sections with their reasons")
-    refresh = commands.add_parser("refresh-definitions", help="Preview updates to visible section definitions")
-    refresh.add_argument("--write", action="store_true", help="Write refreshed section definitions to the working tree")
+    refresh = commands.add_parser("refresh-definitions", help="Preview updates to catalog-owned titles and definitions")
+    refresh.add_argument("--write", action="store_true", help="Write refreshed titles and definitions to the working tree")
+    upgrade_cmd = commands.add_parser("upgrade", help="Preview the changes that bring the documentation to the installed catalog")
+    upgrade_cmd.add_argument("--write", action="store_true", help="Apply the upgrade to the working tree")
     example = commands.add_parser("example", help="Read or export packaged examples offline")
     selection = example.add_mutually_exclusive_group(required=True)
     selection.add_argument("path", nargs="?", help="Markdown document path relative to the example docs")
@@ -88,11 +95,16 @@ def main(argv=None):
             print(initialize(Path.cwd()))
             return 0
         snapshot, root = documentation_snapshot()
+        if args.command == "upgrade":
+            count = upgrade(snapshot, root, args.write)
+            print(f"{count} change(s) {'applied' if args.write else 'pending'}."
+                  + ("" if args.write or not count else " Apply them with docs4context upgrade --write."))
+            return 0
         if args.command == "refresh-definitions":
             if not snapshot.exists(root / INVENTORY):
                 raise ValueError(f"{root / INVENTORY}: missing document inventory.")
             count = refresh_definitions(snapshot, root, args.write)
-            print(f"{count} page(s) {'updated' if args.write else 'would change'}.")
+            print(f"{count} file(s) {'updated' if args.write else 'would change'}.")
             return 0
         return check_documentation(snapshot, root, args.show_omissions)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:

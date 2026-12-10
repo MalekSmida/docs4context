@@ -4,7 +4,7 @@ created: 2026-12-01
 updated: 2026-12-01
 ---
 
-# Competitive Analysis Report
+# Competitive Analysis Report - Repository documentation tools
 
 ## Decision and comparison set
 

@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# User Experience (UX) Research Report
+# User Experience (UX) Research Report - Refund visibility
 
 ## Research question and method
 

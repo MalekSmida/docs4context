@@ -12,7 +12,9 @@ from markdown_it import MarkdownIt
 from markdown_it.tree import SyntaxTreeNode
 
 from .examples import example_hint, example_page, validation_command
-from .omissions import InventoryLoader, load_inventory, match_role, missing_hint
+from .migration import MIGRATION, check_migration
+from .omissions import (STATE_CHOICES, InventoryLoader, expected_title, load_inventory, match_role,
+                        missing_hint)
 from .repository import CATALOG, INVENTORY, ROLES_BY_PATH, local_target
 
 MARKDOWN = MarkdownIt("commonmark").enable("table")
@@ -268,8 +270,9 @@ class Document:
 
     def validate(self, role, inventory, relative):
         self.references = check_links(self.snapshot, self.path, self.tree.children, self.errors)
-        if self.titles != [role["title"]]:
-            self.error("Title", f"Use exactly one level-one title: {role['title']}.")
+        title = expected_title(role, relative)
+        if self.titles != [title]:
+            self.error("Title", f"Use exactly one level-one title: {title}.")
         if set(self.meta) != {"definition", "created", "updated"}:
             self.error("Front matter", "Use only definition, created and updated.")
         if self.meta.get("definition") != role["definition"]:
@@ -311,8 +314,9 @@ class Document:
                                     "Follow it with ### Content.")
                 continue
             blocks = blocks[3:]
-            if any(block.type == "heading" for block in blocks):
-                self.error(heading, "Keep exactly one Definition and one Content subsection.")
+            if any(block.type == "heading" and block.tag == "h3" for block in blocks):
+                self.error(heading, "Keep exactly one Definition and one Content subsection. "
+                                    "Organize a long answer with level-four or deeper headings under Content.")
             rule = spec["content"]
             if not self.fits(rule, blocks):
                 self.error(heading, f"Expected {describe(rule)}. {spec['definition']}")
@@ -339,6 +343,7 @@ def describe(rule):
 
 
 def check_managed_file(snapshot, path, errors):
+    """Compare a kit-managed file with its template and return whether it differs."""
     template = example_page(path.name)
     actual = snapshot.read(path).replace("\r\n", "\n")
     if path.name == "README.md":
@@ -348,10 +353,12 @@ def check_managed_file(snapshot, path, errors):
         template = re.sub(date_field, r"\1: <date>", template)
         pinned = template.replace("`docs4context check`", f"`{validation_command()} check`")
         if actual == pinned:
-            return
+            return False
     if actual != template:
-        errors.append(f"{path}: Docs4Context manages this file. Restore {path.name} from a fresh "
-                      "docs4context init in a temporary directory using the same kit installation.")
+        errors.append(f"{path}: Docs4Context manages this file. Restore it with "
+                      "docs4context upgrade --write using the same kit installation.")
+        return True
+    return False
 
 
 def check(snapshot, root, inventory=None):
@@ -360,6 +367,11 @@ def check(snapshot, root, inventory=None):
     documents = set()
     if inventory is None:
         inventory = load_inventory(snapshot, root)
+    if inventory.catalog != CATALOG["version"]:
+        action = ("Run docs4context upgrade to preview the changes, then docs4context upgrade --write."
+                  if inventory.catalog < CATALOG["version"] else "Use the kit version recorded in README.md.")
+        return [f"{root / INVENTORY}: this documentation follows catalog {inventory.catalog} and the "
+                f"installed kit provides catalog {CATALOG['version']}. {action}"], counts
     by_role = defaultdict(list)
     evidence = set()
     referenced = set()
@@ -370,7 +382,9 @@ def check(snapshot, root, inventory=None):
             continue
         if path == root / INVENTORY:
             continue
-        if path == root / CATALOG["agent_pointer"]:
+        if path == root / MIGRATION and snapshot.exists(path):
+            continue
+        if path in {root / name for name in CATALOG["agent_pointers"]}:
             try:
                 check_managed_file(snapshot, path, errors)
                 pointer = SyntaxTreeNode(MARKDOWN.parse(snapshot.read(path)))
@@ -421,13 +435,15 @@ def check(snapshot, root, inventory=None):
                     counts[inventory.states[relative]] += 1
                 else:
                     errors.append(f"{root / INVENTORY} → applicable.files: add {relative} with its "
-                                  f"definition ({role['definition']}) and state (example or current).")
+                                  f"definition ({role['definition']}) and state ({STATE_CHOICES}).")
             except (ValueError, OSError) as exc:
                 errors.append(f"{path}: {exc}")
     for path in sorted(evidence - referenced):
         errors.append(f"{path}: link this supporting artifact from its owning page or move it outside {root}.")
     for relative in sorted(set(inventory.states) - {str(p.relative_to(root)) for p in documents}):
         errors.append(f"{root / INVENTORY} → applicable.files → {relative}: remove the stale entry or restore the catalog document.")
+    if snapshot.exists(root / MIGRATION):
+        errors.extend(check_migration(snapshot, root, documents))
     counts["omitted files/families"] = len(inventory.omitted_files)
     counts["omitted sections"] = sum(map(len, inventory.omitted_sections.values()))
     return errors, counts

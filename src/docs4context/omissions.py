@@ -8,6 +8,11 @@ import yaml
 from .repository import INVENTORY, ROLES_BY_PATH
 
 
+# A historical page is a dated record kept as written, not a description of current behavior.
+STATES = ("example", "current", "historical")
+STATE_CHOICES = "example, current or historical"
+
+
 class InventoryLoader(yaml.SafeLoader):
     def construct_mapping(self, node, deep=False):
         mapping = super().construct_mapping(node, deep)
@@ -18,6 +23,7 @@ class InventoryLoader(yaml.SafeLoader):
 
 @dataclass
 class DocumentInventory:
+    catalog: int = 1
     states: dict[str, str] = field(default_factory=dict)
     omitted_files: dict[str, str] = field(default_factory=dict)
     omitted_sections: dict[str, dict[str, str]] = field(default_factory=dict)
@@ -59,6 +65,16 @@ def match_role(roles, file):
             if subject.strip():
                 return role
     return None
+
+
+def expected_title(role, file):
+    """Return the level-one title: the catalog title, plus the subject of a family instance."""
+    family = PurePosixPath(role["path"]).name
+    if "*" not in family:
+        return role["title"]
+    prefix, _, suffix = family.partition("*")
+    subject = PurePosixPath(file).name.removeprefix(prefix).removesuffix(suffix)
+    return f"{role['title']} - {subject}"
 
 
 def document_role(roles, file, where):
@@ -110,8 +126,11 @@ def read_inventory(snapshot, path):
         raise ValueError(f"{path}: expected format field.")
     if type(data["format"]) is not int or data["format"] != 1:
         raise ValueError(f"{path}: unsupported inventory format. Expected format: 1.")
-    if set(data) != {"format", "applicable", "not_applicable"}:
+    if set(data) - {"catalog"} != {"format", "applicable", "not_applicable"}:
         raise ValueError(f"{path}: expected format, applicable and not_applicable.")
+    # An inventory written before catalog versions existed follows catalog 1.
+    if type(data.get("catalog", 1)) is not int or data.get("catalog", 1) < 1:
+        raise ValueError(f"{path}: catalog must be a positive whole number.")
     return data
 
 
@@ -125,14 +144,14 @@ def load_inventory(snapshot, root):
     if not isinstance(omitted, dict) or set(omitted) != {"files", "sections"}:
         raise ValueError(f"{path} → not_applicable: expected files and sections.")
 
-    inventory = DocumentInventory()
+    inventory = DocumentInventory(catalog=data.get("catalog", 1))
     for item, where in entries(applicable, "files", {"path", "definition", "state"}, f"{path} → applicable"):
         file = item["path"]
         require_definition(item, document_role(ROLES_BY_PATH, file, where)["definition"], where)
         if file in inventory.states:
             raise ValueError(f"{where}: duplicate file entry.")
-        if item["state"] not in ("example", "current"):
-            raise ValueError(f"{where}: state must be example or current.")
+        if item["state"] not in STATES:
+            raise ValueError(f"{where}: state must be {STATE_CHOICES}.")
         inventory.states[file] = item["state"]
 
     where_omitted = f"{path} → not_applicable"

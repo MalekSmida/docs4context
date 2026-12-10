@@ -4,7 +4,7 @@ created: 2026-12-01
 updated: 2026-12-01
 ---
 
-# Product Requirements Document (PRD)
+# Product Requirements Document (PRD) - Adopting repository documentation
 
 ## Problem and opportunity
 
