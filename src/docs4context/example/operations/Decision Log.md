@@ -1,5 +1,5 @@
 ---
-definition: Records marketing decisions, their evidence, accountable owners and superseding decisions.
+definition: Records material decisions with their evidence, accountable owners and superseding decisions.
 created: 2026-11-30
 updated: 2026-12-01
 ---

@@ -12,6 +12,11 @@ PACKAGE = Path(__file__).parent
 EXAMPLES = PACKAGE / "example"
 CATALOG = json.loads((PACKAGE / "catalog.json").read_text(encoding="utf-8"))
 ROLES_BY_PATH = {role["path"]: role for role in CATALOG["documents"]}
+# Sections that left the catalog, by document path, with the page that now owns their content.
+REMOVED_SECTIONS = {}
+for _step in CATALOG["upgrades"]:
+    for _path, _sections in _step.get("remove_sections", {}).items():
+        REMOVED_SECTIONS.setdefault(_path, {}).update(_sections)
 DOCS_DIR = PurePosixPath("docs4context")
 INVENTORY = "inventory.yaml"
 

@@ -40,7 +40,7 @@ Which contracts are authoritative, and how will persisted data change?
 
 ### Content
 
-[Booking contract](<../interfaces/Application Programming Interface (API) Specification.md>) · [Refund lifecycle and fields](<../../data/Data Dictionary.md>)
+[Booking contract](<../interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md>) · [Refund lifecycle and fields](<../../data/Data Dictionary.md>)
 
 ## Verification and rollout
 

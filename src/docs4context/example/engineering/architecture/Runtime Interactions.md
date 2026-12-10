@@ -70,7 +70,7 @@ sequenceDiagram
   Search->>Search: Mark night unavailable and invalidate affected queries
 ```
 
-The diagram shows the commit order in this example. If the first transaction rolls back, the waiting transaction can claim the night. Only the guest holding the committed claim can proceed to payment. A retry of CK-A by its original guest returns HLD-8801 and the original deadline. [HTTP contract](<../interfaces/Application Programming Interface (API) Specification.md>)
+The diagram shows the commit order in this example. If the first transaction rolls back, the waiting transaction can claim the night. Only the guest holding the committed claim can proceed to payment. A retry of CK-A by its original guest returns HLD-8801 and the original deadline. [HTTP contract](<../interfaces/api-specifications/Application Programming Interface (API) Specification - Booking.md>)
 
 ## Failure handling
 

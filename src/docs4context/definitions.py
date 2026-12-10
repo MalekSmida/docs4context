@@ -13,9 +13,10 @@ from tempfile import NamedTemporaryFile
 import yaml
 
 from .examples import example_page, validation_command
+from .moves import move_pages
 from .omissions import expected_title, match_role
 from .omissions import read_inventory
-from .repository import CATALOG, EXAMPLES, INVENTORY, ROLES_BY_PATH, write_new_files
+from .repository import CATALOG, EXAMPLES, INVENTORY, REMOVED_SECTIONS, ROLES_BY_PATH, write_new_files
 from .validation import check_managed_file, is_subheading, parse_page, plain
 
 
@@ -83,6 +84,8 @@ def refreshed_page(text, role, relative, renamed=None):
             newline = "\r\n" if lines[start].endswith("\r\n") else "\n"
             heading = renamed[heading]
             edits.append((start, stop, f"## {heading}{newline}"))
+        if heading in REMOVED_SECTIONS.get(role["path"], {}):
+            continue        # check tells the author where this content belongs now
         if heading not in role["sections"] or heading in seen:
             raise ValueError(f"Resolve unknown or duplicate heading {heading!r} before refreshing.")
         seen.add(heading)
@@ -218,8 +221,9 @@ def upgrade(snapshot, root, write=False):
     """Bring documentation written for an earlier catalog to the installed one.
 
     Each catalog version lists the changes that cannot be derived from the catalog itself:
-    managed files to add and section headings to rename. They run once, in order, so skipping
-    releases needs no extra work. The refresh restores every catalog-owned title and definition.
+    managed files to add, pages to move and section headings to rename. They run once, in order,
+    so skipping releases needs no extra work. The refresh restores every catalog-owned title
+    and definition.
     """
     path = root / INVENTORY
     current = read_inventory(snapshot, path).get("catalog", 1)
@@ -241,6 +245,7 @@ def upgrade(snapshot, root, write=False):
         print(f"{'Added' if write else 'Would add'} {file}.")
     if write:
         write_new_files(snapshot.repo, {file: (EXAMPLES / file.name).read_bytes() for file in added})
+    moved = move_pages(snapshot, root, steps, write)
     changed = refresh_definitions(snapshot, root, write, renames)
     if current != target:
         print(f"{'Recorded' if write else 'Would record'} catalog {target} in {path}.")
@@ -253,4 +258,4 @@ def upgrade(snapshot, root, write=False):
             else:
                 text = re.sub(r"(?m)^(format:.*)$", lambda line: f"{line[1]}\n{stamp}", text, count=1)
             file.write_text(text, encoding="utf-8")
-    return len(added) + changed + (current != target)
+    return len(added) + moved + changed + (current != target)

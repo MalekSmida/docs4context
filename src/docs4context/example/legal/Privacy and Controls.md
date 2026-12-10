@@ -31,7 +31,7 @@ Which commitments apply, what is their scope, and where are they recorded?
 | Source | Scope |
 | --- | --- |
 | [Privacy notice](<Privacy Notice.md>) | Guest and host accounts. |
-| [Processing schedule](<Data Processing Agreement (DPA).md>) | Contracted processors handling transactional messages. |
+| [Processing schedule](<dpas/Data Processing Agreement (DPA) - Notification processor.md>) | Contracted processors handling transactional messages. |
 | [Harbor Homes storage schedule](<Terms of Service (ToS).md#price-payment-and-delivery>) | PM-07 private reservations, replicas, keys and recovery copies. Approved public listing fields and authorized processor exchanges have separate scopes. |
 
 ## Controls

@@ -38,7 +38,7 @@ applicable:
   - path: marketing/competitive-analysis/Competitive Analysis Report - Repository documentation tools.md
     definition: Compares direct competitors and substitutes using dated evidence and common criteria to inform a strategic decision.
     state: current
-  - path: design/Customer Journey Map.md
+  - path: design/journey-maps/Customer Journey Map - Documentation author.md
     definition: Traces a user outcome across steps, actors, and handoffs.
     state: current
   - path: design/accessibility-audits/Accessibility Audit - Terminal diagnostics.md
@@ -148,7 +148,7 @@ not_applicable:
   - path: engineering/architecture/Tenant Architecture.md
     definition: Describes how tenant identities, resources, and operations are isolated.
     reason: A process checks one local repository and has no tenant identity or shared tenant resources.
-  - path: engineering/interfaces/Application Programming Interface (API) Specification.md
+  - path: engineering/interfaces/api-specifications/Application Programming Interface (API) Specification - *.md
     definition: Specifies a synchronous service API and its consumer contract.
     reason: The supported interface is a local CLI. The kit serves no network API.
   - path: engineering/interfaces/Events and Messaging.md
@@ -164,7 +164,7 @@ not_applicable:
     definition: Documents customer data handling and privacy or contractual controls.
     reason: The kit operates on local repository files and runs no customer data service or processor.
   - path: platform/Service Catalog.md
-    definition: Defines service ownership, objectives, and support commitments.
+    definition: Defines service ownership, critical functions and support commitments.
     reason: The kit is a locally executed tool with no hosted service or on-call support commitment.
   - path: platform/Observability.md
     definition: Documents service monitoring signals, alerts, and dashboards.
@@ -194,9 +194,9 @@ not_applicable:
     definition: Reviews a customer-impacting incident, covering its impact, timeline, causes, response and corrective actions.
     reason: There is no identified customer-impacting operational incident to reconstruct for this locally executed tool.
   - path: data/Metrics Dictionary.md
-    definition: Defines shared business metrics with their grain, formula, owner and interpretation rules.
+    definition: Defines shared business metrics with their grain, formula, window, owner and interpretation rules.
     reason: Check-summary counters and benchmark timings are technical outputs. The project collects no shared business metrics or adoption time series.
-  - path: data/Dashboard Specification.md
+  - path: data/dashboards/Dashboard Specification - *.md
     definition: Specifies a shared dashboard with its audience, the decisions it supports, its views and filters, and the source and freshness of its data.
     reason: The project publishes check results per invocation. It operates no shared reporting dashboard.
   - path: data/experiments/Experiment Report - *.md
@@ -208,7 +208,7 @@ not_applicable:
   - path: legal/Record of Processing Activities (RoPA).md
     definition: Inventories personal data processing activities with their purposes, data subjects, recipients, transfers and retention.
     reason: The local tool runs inside each consumer repository. There is no operated customer-data processing activity or recruited research cohort in this project.
-  - path: legal/Data Processing Agreement (DPA).md
+  - path: legal/dpas/Data Processing Agreement (DPA) - *.md
     definition: Records the roles, instructions, processing scope and safeguards agreed between a controller and a processor.
     reason: The project distributes a local tool and has no identified agreement to process a customer’s data on their behalf.
   - path: legal/Terms of Service (ToS).md
@@ -226,17 +226,17 @@ not_applicable:
   - path: marketing/plans/Marketing Plan - *.md
     definition: Sets objectives, activities, resources and decision criteria for an accountable marketing initiative.
     reason: There is no committed marketing campaign with an owner, activities and a measurement window.
-  - path: marketing/procedures/Standard Operating Procedure (SOP) - *.md
-    definition: Specifies how to perform, verify and record a recurring marketing operation.
+  - path: operations/procedures/Standard Operating Procedure (SOP) - *.md
+    definition: Specifies how to perform, verify and record a recurring operation.
     reason: The kit has no recurring marketing operations or marketing publishing accounts.
-  - path: marketing/Decision Log.md
-    definition: Records marketing decisions, their evidence, accountable owners and superseding decisions.
+  - path: operations/Decision Log.md
+    definition: Records material decisions with their evidence, accountable owners and superseding decisions.
     reason: The comparison supports a product demonstration. The project has no sequence of channel, campaign or budget decisions to track.
-  - path: marketing/progress-reports/Progress Report - *.md
+  - path: operations/progress-reports/Progress Report - *.md
     definition: Reports work completed in a defined period, observed results, blockers and the next decisions.
     reason: There is no marketing delivery program with reporting periods or a sponsor.
-  - path: marketing/audits/Audit Report - *.md
-    definition: Records the scope, criteria, evidence, findings and follow-up of a marketing audit.
+  - path: operations/audits/Audit Report - *.md
+    definition: Records the scope, criteria, evidence, findings and follow-up of an audit.
     reason: The project publishes no marketing channel assets evaluated against campaign or content criteria.
   - path: legal/Cookie Notice.md
     definition: Explains device storage, its purposes, duration, providers and the choices available to visitors.

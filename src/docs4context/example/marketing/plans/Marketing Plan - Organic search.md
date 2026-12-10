@@ -47,5 +47,5 @@ What is the source of each measure, when is it reviewed, and what threshold call
 
 | Measure | Source | Review | Decision |
 | --- | --- | --- | --- |
-| Stale price examples | [Price audit](<../audits/Audit Report - Destination prices.md>) | Before publication and weekly | Hold the affected page if its displayed total differs from the current quote. |
+| Stale price examples | [Price audit](<../../operations/audits/Audit Report - Destination prices.md>) | Before publication and weekly | Hold the affected page if its displayed total differs from the current quote. |
 | Confirmed bookings within seven days | [Metrics Dictionary](<../../data/Metrics Dictionary.md>) | After the June cohort matures | Keep spend capped until Finance can reconcile net contribution. |

@@ -1,5 +1,5 @@
 ---
-definition: Records the scope, criteria, evidence, findings and follow-up of a marketing audit.
+definition: Records the scope, criteria, evidence, findings and follow-up of an audit.
 created: 2026-11-30
 updated: 2026-12-01
 ---

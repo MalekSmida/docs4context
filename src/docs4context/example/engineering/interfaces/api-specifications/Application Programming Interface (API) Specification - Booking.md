@@ -4,7 +4,7 @@ created: 2026-11-30
 updated: 2026-12-01
 ---
 
-# Application Programming Interface (API) Specification
+# Application Programming Interface (API) Specification - Booking
 
 ## Consumers and access
 
@@ -28,7 +28,7 @@ Where is the machine-readable API contract?
 
 ### Content
 
-The [booking OpenAPI contract](<contracts/OpenAPI Specification - Booking.yaml>) defines the cancellation response, authorization failure and check-in conflict.
+The [booking OpenAPI contract](<../contracts/OpenAPI Specification - Booking.yaml>) defines the cancellation response, authorization failure and check-in conflict.
 
 The same contract defines `POST /listings/{id}/holds`. Check-in is inclusive and check-out is exclusive. Successful creation returns the hold ID and UTC expiry. The holder can proceed to payment before expiry.
 
@@ -91,7 +91,7 @@ Cache-Control: no-store
 {"hold_id":"HLD-8801","expires_at":"2026-08-01T12:10:00Z"}
 ```
 
-The concurrent CK-B request for those dates returns `409 {"code":"dates_unavailable"}`. Search never learns the winning guest’s identity. [Transaction ordering](<../architecture/Runtime Interactions.md#sequence-diagram>)
+The concurrent CK-B request for those dates returns `409 {"code":"dates_unavailable"}`. Search never learns the winning guest’s identity. [Transaction ordering](<../../architecture/Runtime Interactions.md#sequence-diagram>)
 
 ## Request sequence
 

@@ -10,16 +10,16 @@ updated: 2026-12-10
 
 ### Definition
 
-Which single metric expresses the value customers receive, and which input metrics drive it?
+Which single metric expresses the value customers receive, which input metrics drive it, and why does each matter?
 
 ### Content
 
-| Metric | Role | Definition |
+| Metric | Role | Why it matters |
 | --- | --- | --- |
-| Completed stays | North Star | Confirmed stays that reach check-in without a host cancellation, counted per week. |
-| Eligible checkout sessions | Input | Sessions that reach checkout with available dates and a quoted total. |
-| Hold-to-payment conversion | Input | Share of ten-minute holds that end in a captured charge. |
-| Repeat booking rate | Input | Share of guests who book again within 180 days of a completed stay. |
+| Completed stays | North Star | A completed stay is the value that both the guest and the host came for. |
+| Checkout conversion | Input | It shows whether a guest who finds an available home can finish booking it. |
+| Timely refund submission | Input | A guest whose stay was cancelled can rebook only when the refund is under way. |
+| Repeat booking rate | Input | It shows whether the promise of a confirmed stay was kept. |
 
 The [Metrics Dictionary](<Metrics Dictionary.md>) owns the formula and exclusions of each metric.
 

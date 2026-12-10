@@ -1,7 +1,7 @@
 ---
-definition: Defines shared business metrics with their grain, formula, owner and interpretation rules.
+definition: Defines shared business metrics with their grain, formula, window, owner and interpretation rules.
 created: 2026-11-30
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # Metrics Dictionary
@@ -10,17 +10,19 @@ updated: 2026-12-01
 
 ### Definition
 
-What is the grain, formula and owner of each measure?
+What are the grain, formula, measurement window and owner of each metric?
 
 ### Content
 
-| Metric | Grain | Definition | Owner |
-| --- | --- | --- | --- |
-| Checkout conversion | Eligible checkout session | Sessions producing a paid confirmed booking within seven days / eligible checkout sessions | Analytics |
-| Timely refund submission | One host cancellation | First acknowledged submission within ten minutes / all eligible host cancellations | Payments |
-| Guest net after cancellation | Booking and currency | Captured amount minus settled refund amount | Finance |
-| Proposed pilot conflict-related cancellations per 100 confirmed stays | Distinct confirmed marketplace booking | 100 × bookings the host cancels before check-in due to accepting the same nights directly / all confirmed bookings in the enrolled hosts’ confirmation cohort. | Product Analytics and Support |
-| Proposed pilot hosts maintaining availability at day 30 | Distinct enrolled host | Enrolled hosts with a deliberate calendar correction or a dated diary check confirming accuracy in days 24–30 / all enrolled hosts. Report count and percentage. | Host Research |
+| Metric | Grain | Formula | Window | Owner |
+| --- | --- | --- | --- | --- |
+| Checkout conversion | Eligible checkout session | Sessions producing a paid confirmed booking within seven days / eligible checkout sessions | Seven days from session start | Analytics |
+| Timely refund submission | One host cancellation | First acknowledged submission within ten minutes / all eligible host cancellations | Rolling 28 days | Payments |
+| Guest net after cancellation | Booking and currency | Captured amount minus settled refund amount | At each settlement | Finance |
+| Proposed pilot conflict-related cancellations per 100 confirmed stays | Distinct confirmed marketplace booking | 100 × bookings the host cancels before check-in due to accepting the same nights directly / all confirmed bookings in the enrolled hosts’ confirmation cohort. | Equal 30-day windows before and after each host’s activation | Product Analytics and Support |
+| Proposed pilot hosts maintaining availability at day 30 | Distinct enrolled host | Enrolled hosts with a deliberate calendar correction or a dated diary check confirming accuracy in days 24–30 / all enrolled hosts. Report count and percentage. | Days 24–30 after activation | Host Research |
+| Completed stays | Confirmed booking | Confirmed stays that reach check-in without a host cancellation | Calendar week | Product |
+| Repeat booking rate | Guest with a completed stay | Guests who confirm another stay within 180 days / guests with a completed stay | 180 days from check-in | Product |
 
 ## Exclusions and reconciliation
 

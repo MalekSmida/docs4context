@@ -99,7 +99,7 @@ What evidence supports the documented behavior?
 
 ### Content
 
-[Host journey](<../../design/Customer Journey Map.md>) · [Permissions](<../../security/Identity and Access Management (IAM).md>)
+[Host journey](<../../design/journey-maps/Customer Journey Map - Guest stay.md>) · [Permissions](<../../security/Identity and Access Management (IAM).md>)
 
 ## State machine diagram
 
