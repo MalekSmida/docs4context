@@ -15,7 +15,8 @@ Which revisions have been released, and where is the release record?
 ### Content
 
 - 0.1.0, released on 1 December 2026: the initial CLI, catalog and fakebnb examples. [Release record](https://github.com/MalekSmida/docs4context/releases/tag/v0.1.0)
-- 0.2.0 is awaiting release. It carries catalog version 2, and the candidate version is declared in [pyproject.toml](../../pyproject.toml).
+- 0.2.0, released on 10 December 2026 from commit f02d2aa: catalog version 2, the migration ledger and the `upgrade` command. [Release record](https://github.com/MalekSmida/docs4context/releases/tag/v0.2.0) · [PyPI](https://pypi.org/project/docs4context/0.2.0/)
+- Before publication, the 0.2.0 wheel was exercised on Linux with Python 3.14.4 in a clean environment: initialization at a repository root and in a nested directory, example export, real commits through the installed hook, and an upgrade of documentation created by 0.1.0. The verification workflow ran the suite against the installed wheel on Python 3.10.
 
 ## User-visible changes
 
