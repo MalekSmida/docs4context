@@ -18,7 +18,7 @@ Documentation = "https://github.com/MalekSmida/docs4context/tree/main/docs4conte
 Issues = "https://github.com/MalekSmida/docs4context/issues"
 
 [project.optional-dependencies]
-dev = ["termaid==0.14.1"]
+dev = ["termaid==0.16.0"]
 
 [project.scripts]
 docs4context = "docs4context.cli:main"
